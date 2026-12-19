@@ -27,23 +27,23 @@ const GUIDES = [
         ],
     },
     {
-        title: 'Cara Melapor lewat Bot WhatsApp',
+        title: 'Cara Melapor lewat Bot WhatsApp (0882022131402)',
         icon: MessageCircle,
         steps: [
-            'Buka Bot WhatsApp resmi Laporin+ dan kirim pesan "Lapor".',
+            'Simpan atau buka WhatsApp resmi Laporin+ di nomor 0882022131402 lalu kirim pesan "Lapor" atau "Halo".',
             'Pilih kategori masalah dari daftar menu yang dikirimkan bot.',
             'Kirim deskripsi singkat, bagikan pin lokasi (Share Location), dan lampirkan foto.',
             'Pilih mode anonim jika diperlukan, konfirmasi laporan, dan simpan nomor tiket Anda.',
         ],
     },
     {
-        title: 'Cara Melapor lewat Bot Telegram',
+        title: 'Cara Melapor lewat Bot Telegram (Laporin Plus)',
         icon: Send,
         steps: [
-            'Mulai percakapan dengan Bot Telegram Laporin+ menggunakan perintah /start.',
-            'Gunakan tombol interaktif untuk memilih kategori dan tingkat urgensi.',
-            'Kirim lokasi dan foto bukti kejadian.',
-            'Bot akan menerbitkan nomor tiket dan mengirimkan notifikasi pembaruan status otomatis.',
+            'Cari dan mulai percakapan dengan Bot Telegram "Laporin Plus" menggunakan perintah /start.',
+            'Ikuti panduan interaktif untuk memilih kategori dan tingkat urgensi.',
+            'Kirim lokasi kejadian dan deskripsi singkat masalah Anda.',
+            'Bot akan menerbitkan nomor tiket dan mengirimkan notifikasi pembaruan status secara otomatis.',
         ],
     },
     {

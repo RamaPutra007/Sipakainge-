@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\PublicComplaintController;
+use App\Http\Controllers\Api\V1\Webhooks\TelegramWebhookController;
+use App\Http\Controllers\Api\V1\Webhooks\WhatsAppWebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -16,6 +18,13 @@ Route::prefix('v1')->group(function (): void {
         ->middleware('throttle:30,1');
     Route::get('/locations/map', [PublicComplaintController::class, 'mapLocations']);
     Route::get('/reports/summary', [PublicComplaintController::class, 'summary']);
+
+    // Bot Webhooks
+    Route::get('/webhooks/whatsapp', [WhatsAppWebhookController::class, 'verify']);
+    Route::post('/webhooks/whatsapp', [WhatsAppWebhookController::class, 'handle'])
+        ->middleware('whatsapp.signature');
+    Route::post('/webhooks/telegram', [TelegramWebhookController::class, 'handle'])
+        ->middleware('telegram.secret');
 
     // Authentication
     Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
@@ -45,6 +54,20 @@ Route::prefix('v1')->group(function (): void {
 
         // Super Admin endpoints
         Route::get('/dashboard/super-admin', [DashboardController::class, 'superAdmin'])
+            ->middleware('role:super_admin');
+        Route::post('/super-admin/staff-users', [DashboardController::class, 'createStaffUser'])
+            ->middleware('role:super_admin');
+        Route::delete('/super-admin/staff-users/{staffUser}', [DashboardController::class, 'deleteStaffUser'])
+            ->middleware('role:super_admin');
+        Route::patch('/super-admin/staff-users/{staffUser}/status', [DashboardController::class, 'toggleStaffUserStatus'])
+            ->middleware('role:super_admin');
+        Route::post('/super-admin/integrations', [DashboardController::class, 'updateIntegrations'])
+            ->middleware('role:super_admin');
+        Route::post('/super-admin/integrations/test', [DashboardController::class, 'testIntegration'])
+            ->middleware('role:super_admin');
+        Route::post('/super-admin/integrations/telegram/webhook', [DashboardController::class, 'setTelegramWebhook'])
+            ->middleware('role:super_admin');
+        Route::post('/super-admin/integrations/simulate', [DashboardController::class, 'simulateBotMessage'])
             ->middleware('role:super_admin');
     });
 });

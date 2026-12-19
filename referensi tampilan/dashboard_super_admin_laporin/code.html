@@ -1,0 +1,288 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="id"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Dashboard Super Admin — Laporin+ Kota Makassar</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#faf8ff",
+            "on-surface-variant": "#3e4947",
+            "inverse-on-surface": "#eef0ff",
+            "on-background": "#131b2e",
+            "secondary": "#855300",
+            "primary-container": "#0f766e",
+            "secondary-container": "#fea619",
+            "background": "#faf8ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#72361b",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#9cf2e8",
+            "surface-variant": "#dae2fd",
+            "primary": "#005c55",
+            "on-surface": "#131b2e",
+            "surface-dim": "#d2d9f4",
+            "on-secondary-fixed": "#2a1700",
+            "on-secondary-fixed-variant": "#653e00",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#00504a",
+            "surface-tint": "#006a63",
+            "on-tertiary-container": "#ffe5db",
+            "secondary-fixed": "#ffddb8",
+            "surface-container-highest": "#dae2fd",
+            "outline": "#6e7977",
+            "tertiary": "#7f4025",
+            "on-secondary-container": "#684000",
+            "primary-fixed-dim": "#80d5cb",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#370e00",
+            "outline-variant": "#bdc9c6",
+            "on-primary-container": "#a3faef",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f2f3ff",
+            "surface-container-high": "#e2e7ff",
+            "tertiary-fixed": "#ffdbce",
+            "secondary-fixed-dim": "#ffb95f",
+            "on-primary-fixed": "#00201d",
+            "inverse-surface": "#283044",
+            "surface-container": "#eaedff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#80d5cb"
+          },
+          fontFamily: {
+            "label-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          fontSize: {
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #faf8ff; color: #131b2e; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .ambient-shadow { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest border-b border-outline-variant/60">
+    <div class="flex justify-between items-center w-full max-w-[430px] mx-auto px-4 h-16">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+          <i class="w-5 h-5" data-lucide="shield-check" stroke-width="2"></i>
+        </div>
+        <div>
+          <span class="text-headline-md font-headline-md font-bold text-primary tracking-tight block leading-none">Laporin+</span>
+          <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-on-surface text-surface text-[10px] font-semibold tracking-wide uppercase">Super Admin</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button aria-label="Notifikasi Sistem" class="relative flex items-center justify-center w-10 h-10 rounded-lg text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <i class="w-5 h-5" data-lucide="bell" stroke-width="1.8"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+        </button>
+        <div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center text-label-md font-bold">
+          SA
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[430px] mx-auto px-4 pt-5 pb-24 space-y-6">
+    <!-- Greeting & System Health -->
+    <section class="space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-label-md font-label-md text-on-surface-variant">Pusat Kendali Kota Makassar</p>
+          <h1 class="text-headline-lg font-headline-lg text-on-surface mt-0.5">Ringkasan Sistem</h1>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-semibold shrink-0">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          Sistem Normal
+        </span>
+      </div>
+
+      <!-- Primary KPI 2x2 Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant ambient-shadow space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm text-on-surface-variant font-medium">Total Laporan</span>
+            <i class="w-4 h-4 text-primary" data-lucide="layers" stroke-width="1.8"></i>
+          </div>
+          <p class="text-headline-lg font-bold text-on-surface tabular-nums">12.480</p>
+          <p class="text-label-sm text-primary-container font-medium">+142 minggu ini</p>
+        </div>
+
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant ambient-shadow space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm text-on-surface-variant font-medium">Kepatuhan SLA</span>
+            <i class="w-4 h-4 text-primary" data-lucide="gauge" stroke-width="1.8"></i>
+          </div>
+          <p class="text-headline-lg font-bold text-on-surface tabular-nums">94,2%</p>
+          <p class="text-label-sm text-primary-container font-medium">Target ≥ 90%</p>
+        </div>
+
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant ambient-shadow space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm text-on-surface-variant font-medium">OPD Terhubung</span>
+            <i class="w-4 h-4 text-secondary" data-lucide="building-2" stroke-width="1.8"></i>
+          </div>
+          <p class="text-headline-lg font-bold text-on-surface tabular-nums">18 Dinas</p>
+          <p class="text-label-sm text-on-surface-variant">15 Kecamatan aktif</p>
+        </div>
+
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant ambient-shadow space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm text-on-surface-variant font-medium">Eskalasi Darurat</span>
+            <i class="w-4 h-4 text-error" data-lucide="alert-octagon" stroke-width="1.8"></i>
+          </div>
+          <p class="text-headline-lg font-bold text-error tabular-nums">7 Tiket</p>
+          <p class="text-label-sm text-on-surface-variant">Melewati batas 4 jam</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Admin Actions -->
+    <section class="space-y-3">
+      <h2 class="text-headline-sm font-headline-sm text-on-surface">Aksi Cepat Tata Kelola</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <button class="flex items-center gap-2.5 p-3.5 rounded-xl bg-primary-container text-on-primary text-label-md font-semibold active:scale-95 transition-transform" type="button">
+          <i class="w-4 h-4 shrink-0" data-lucide="user-plus" stroke-width="2"></i>
+          <span>Kelola Akun OPD</span>
+        </button>
+        <button class="flex items-center gap-2.5 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-label-md font-semibold active:scale-95 transition-transform" type="button">
+          <i class="w-4 h-4 text-primary shrink-0" data-lucide="sliders-horizontal" stroke-width="2"></i>
+          <span>Atur SLA &amp; Kategori</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Performa OPD Terbaik & Perlu Perhatian -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-headline-sm font-headline-sm text-on-surface">Kinerja OPD Makassar</h2>
+        <a class="text-label-md font-semibold text-primary" href="#opd">Lihat Semua</a>
+      </div>
+
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant ambient-shadow divide-y divide-outline-variant/60">
+        <div class="p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-label-lg text-on-surface font-semibold truncate">Dinas PU Kota Makassar</p>
+            <p class="text-label-sm text-on-surface-variant">112 aktif • Rata-rata 2,1 jam</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-semibold tabular-nums shrink-0">96% SLA</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-label-lg text-on-surface font-semibold truncate">Dinas Lingkungan Hidup</p>
+            <p class="text-label-sm text-on-surface-variant">84 aktif • Rata-rata 2,8 jam</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-semibold tabular-nums shrink-0">92% SLA</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-label-lg text-on-surface font-semibold truncate">Dinas Perhubungan (PJU)</p>
+            <p class="text-label-sm text-on-surface-variant">64 aktif • 5 tiket eskalasi</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-semibold tabular-nums shrink-0">79% SLA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit Log Aktivitas Terbaru -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-headline-sm font-headline-sm text-on-surface">Log Audit Sistem</h2>
+        <span class="text-label-sm text-on-surface-variant">Hari ini</span>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0 mt-0.5">
+            <i class="w-4 h-4" data-lucide="alert-triangle" stroke-width="2"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-body-md font-medium text-on-surface">Eskalasi otomatis tiket #LPR-2026-089</p>
+            <p class="text-label-sm text-on-surface-variant">Diteruskan ke Kepala Bidang Dinas PU • 10 menit lalu</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center shrink-0 mt-0.5">
+            <i class="w-4 h-4" data-lucide="shield" stroke-width="2"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-body-md font-medium text-on-surface">Penambahan 2 Admin OPD Kec. Manggala</p>
+            <p class="text-label-sm text-on-surface-variant">Oleh Super Admin • 1 jam lalu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav aria-label="Navigasi Bawah Super Admin" class="fixed bottom-0 inset-x-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+    <div class="grid grid-cols-5 items-center h-16 max-w-[430px] mx-auto px-1">
+      <a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-primary font-semibold" href="#">
+        <span class="flex items-center justify-center px-3 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant">
+          <i class="w-5 h-5" data-lucide="layout-dashboard" stroke-width="2.2"></i>
+        </span>
+        <span class="text-[11px] leading-tight">Ringkasan</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary" href="#opd">
+        <i class="w-5 h-5" data-lucide="building-2" stroke-width="1.8"></i>
+        <span class="text-[11px] leading-tight font-medium">OPD</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary" href="#pengguna">
+        <i class="w-5 h-5" data-lucide="users" stroke-width="1.8"></i>
+        <span class="text-[11px] leading-tight font-medium">Pengguna</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary" href="#audit">
+        <i class="w-5 h-5" data-lucide="file-clock" stroke-width="1.8"></i>
+        <span class="text-[11px] leading-tight font-medium">Audit</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary" href="#profil">
+        <i class="w-5 h-5" data-lucide="user-cog" stroke-width="1.8"></i>
+        <span class="text-[11px] leading-tight font-medium">Akun</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+
+</body></html>

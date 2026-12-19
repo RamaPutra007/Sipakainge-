@@ -104,7 +104,7 @@ export default function HomePage() {
     return (
         <PublicLayout>
             {/* Hero Section */}
-            <section className="relative overflow-hidden bg-background pt-10 pb-14 md:pt-14 md:pb-20">
+            <section className="relative overflow-hidden bg-background pt-6 pb-10 md:pt-14 md:pb-20">
                 <div className="pointer-events-none absolute inset-0 opacity-40">
                     <div className="absolute -right-24 -top-24 size-96 rounded-full bg-primary/15 blur-3xl" />
                     <div className="absolute -left-24 top-1/2 size-72 rounded-full bg-amber-300/20 blur-3xl" />
@@ -215,13 +215,13 @@ export default function HomePage() {
 
                         {/* Right Column: Civic Photo */}
                         <div className="lg:col-span-5">
-                            <div className="relative overflow-hidden rounded-xl border border-border bg-surface-dim shadow-lg">
+                            <div className="overflow-hidden rounded-xl border border-border bg-surface-dim shadow-lg">
                                 <img
-                                    src="/images/hero-makassar.png"
+                                    src="/images/hero.png"
                                     alt="Petugas pelayanan publik dan warga Kota Makassar berkolaborasi di sekitar Pantai Losari"
-                                    className="h-[320px] w-full object-cover sm:h-[380px]"
+                                    className="block h-auto w-full object-contain"
                                 />
-                                <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-xl border border-border bg-background/95 p-4 shadow-md backdrop-blur-sm">
+                                <div className="flex items-center gap-3 border-t border-border bg-background/95 p-4">
                                     <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                                         <CheckCircle2
                                             className="size-5"
@@ -263,33 +263,33 @@ export default function HomePage() {
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 md:gap-6">
                         <Card className="border-border bg-card shadow-sm">
-                            <CardContent className="flex flex-col justify-between gap-4 p-5 md:p-6">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-sm font-medium text-muted-foreground">
+                            <CardContent className="flex flex-col justify-between gap-3 p-4 md:gap-4 md:p-6">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-xs font-medium text-muted-foreground md:text-sm">
                                         Total Laporan Masuk
                                     </span>
-                                    <div className="flex size-10 items-center justify-center rounded-lg bg-surface-container text-primary">
+                                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-container text-primary md:size-10">
                                         <Inbox
-                                            className="size-5"
+                                            className="size-4 md:size-5"
                                             aria-hidden="true"
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <p className="font-display text-3xl font-bold text-foreground">
+                                    <p className="font-display text-2xl font-bold text-foreground md:text-3xl">
                                         {loadingData
                                             ? '...'
                                             : summary
-                                              ? summary.total.toLocaleString(
+                                                ? summary.total.toLocaleString(
                                                     'id-ID',
                                                 )
-                                              : '-'}
+                                                : '-'}
                                     </p>
-                                    <p className="mt-1 flex items-center gap-1 text-xs font-medium text-primary">
+                                    <p className="mt-1 flex items-center gap-1 text-[11px] font-medium text-primary md:text-xs">
                                         <TrendingUp
-                                            className="size-3.5"
+                                            className="size-3.5 shrink-0"
                                             aria-hidden="true"
                                         />
                                         <span>+142 laporan minggu ini</span>
@@ -299,29 +299,29 @@ export default function HomePage() {
                         </Card>
 
                         <Card className="border-border bg-card shadow-sm">
-                            <CardContent className="flex flex-col justify-between gap-4 p-5 md:p-6">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-sm font-medium text-muted-foreground">
+                            <CardContent className="flex flex-col justify-between gap-3 p-4 md:gap-4 md:p-6">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-xs font-medium text-muted-foreground md:text-sm">
                                         Dalam Penanganan
                                     </span>
-                                    <div className="flex size-10 items-center justify-center rounded-lg bg-amber-100 text-secondary">
+                                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-secondary md:size-10">
                                         <Clock
-                                            className="size-5"
+                                            className="size-4 md:size-5"
                                             aria-hidden="true"
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <p className="font-display text-3xl font-bold text-foreground">
+                                    <p className="font-display text-2xl font-bold text-foreground md:text-3xl">
                                         {loadingData
                                             ? '...'
                                             : summary
-                                              ? summary.in_progress.toLocaleString(
+                                                ? summary.in_progress.toLocaleString(
                                                     'id-ID',
                                                 )
-                                              : '-'}
+                                                : '-'}
                                     </p>
-                                    <p className="mt-1 text-xs text-muted-foreground">
+                                    <p className="mt-1 text-[11px] text-muted-foreground md:text-xs">
                                         Sedang ditindaklanjuti petugas
                                     </p>
                                 </div>
@@ -329,29 +329,29 @@ export default function HomePage() {
                         </Card>
 
                         <Card className="border-border bg-card shadow-sm">
-                            <CardContent className="flex flex-col justify-between gap-4 p-5 md:p-6">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-sm font-medium text-muted-foreground">
+                            <CardContent className="flex flex-col justify-between gap-3 p-4 md:gap-4 md:p-6">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-xs font-medium text-muted-foreground md:text-sm">
                                         Selesai
                                     </span>
-                                    <div className="flex size-10 items-center justify-center rounded-lg bg-green-100 text-brand-accent">
+                                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-green-100 text-brand-accent md:size-10">
                                         <CheckCircle2
-                                            className="size-5"
+                                            className="size-4 md:size-5"
                                             aria-hidden="true"
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <p className="font-display text-3xl font-bold text-foreground">
+                                    <p className="font-display text-2xl font-bold text-foreground md:text-3xl">
                                         {loadingData
                                             ? '...'
                                             : summary
-                                              ? summary.resolved.toLocaleString(
+                                                ? summary.resolved.toLocaleString(
                                                     'id-ID',
                                                 )
-                                              : '-'}
+                                                : '-'}
                                     </p>
-                                    <p className="mt-1 text-xs font-medium text-primary">
+                                    <p className="mt-1 text-[11px] font-medium text-primary md:text-xs">
                                         95,6% tingkat penyelesaian
                                     </p>
                                 </div>
@@ -359,23 +359,23 @@ export default function HomePage() {
                         </Card>
 
                         <Card className="border-border bg-card shadow-sm">
-                            <CardContent className="flex flex-col justify-between gap-4 p-5 md:p-6">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-sm font-medium text-muted-foreground">
+                            <CardContent className="flex flex-col justify-between gap-3 p-4 md:gap-4 md:p-6">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-xs font-medium text-muted-foreground md:text-sm">
                                         Rata-rata Respons
                                     </span>
-                                    <div className="flex size-10 items-center justify-center rounded-lg bg-surface-container text-primary">
+                                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-container text-primary md:size-10">
                                         <Zap
-                                            className="size-5"
+                                            className="size-4 md:size-5"
                                             aria-hidden="true"
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <p className="font-display text-3xl font-bold text-foreground">
+                                    <p className="font-display text-2xl font-bold text-foreground md:text-3xl">
                                         2,4 Jam
                                     </p>
-                                    <p className="mt-1 text-xs text-muted-foreground">
+                                    <p className="mt-1 text-[11px] text-muted-foreground md:text-xs">
                                         Target SLA urgensi tinggi ≤ 24 jam
                                     </p>
                                 </div>
@@ -410,12 +410,13 @@ export default function HomePage() {
                                     </div>
                                     <div className="space-y-1">
                                         <h3 className="font-display text-lg font-semibold text-foreground">
-                                            Bot WhatsApp Laporin+
+                                            Bot WhatsApp (0882022131402)
                                         </h3>
                                         <p className="text-sm text-muted-foreground">
-                                            Alur terpandu singkat: pilih
-                                            kategori, kirim foto, bagikan lokasi,
-                                            dan opsi pelaporan anonim.
+                                            Kirim &quot;Lapor&quot; ke WhatsApp
+                                            0882022131402: pilih kategori, kirim
+                                            foto, bagikan pin lokasi, dan opsi
+                                            pelaporan anonim.
                                         </p>
                                     </div>
                                 </div>
@@ -442,12 +443,12 @@ export default function HomePage() {
                                     </div>
                                     <div className="space-y-1">
                                         <h3 className="font-display text-lg font-semibold text-foreground">
-                                            Bot Telegram Laporin+
+                                            Bot Telegram (Laporin Plus)
                                         </h3>
                                         <p className="text-sm text-muted-foreground">
-                                            Gunakan tombol interaktif Telegram
-                                            untuk melapor dan mengecek nomor
-                                            tiket kapan saja.
+                                            Cari &quot;Laporin Plus&quot; di
+                                            Telegram untuk melapor cepat dan
+                                            memantau nomor tiket kapan saja.
                                         </p>
                                     </div>
                                 </div>
@@ -472,7 +473,7 @@ export default function HomePage() {
                     <h2 className="mb-6 font-display text-2xl font-bold text-foreground">
                         Kategori Laporan Populer
                     </h2>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 md:gap-4">
                         {POPULAR_CATEGORIES.map((category) => {
                             const Icon = category.icon;
 
@@ -480,7 +481,7 @@ export default function HomePage() {
                                 <Link
                                     key={category.name}
                                     to={`/lacak?kategori=${encodeURIComponent(category.name)}`}
-                                    className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    className="flex flex-col items-center gap-3 rounded-xl border border-border bg-card p-4 text-center shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:text-left"
                                 >
                                     <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                         <Icon

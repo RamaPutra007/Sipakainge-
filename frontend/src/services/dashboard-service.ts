@@ -37,6 +37,30 @@ export type AdminDashboardData = {
     }>;
 };
 
+export type IntegrationKey = 'whatsapp' | 'telegram' | 'map' | 'database';
+
+export type IntegrationItem = {
+    key: IntegrationKey;
+    name: string;
+    status: string;
+    active: boolean;
+    webhook_path?: string;
+    configured_fields?: Record<string, boolean>;
+};
+
+export type StaffUserItem = {
+    id: number;
+    name: string;
+    email: string;
+    phone: string | null;
+    role: 'admin' | 'officer';
+    is_active: boolean;
+    department: {
+        id: number;
+        name: string;
+    } | null;
+};
+
 export type SuperAdminDashboardData = {
     settings: Array<{
         key: string;
@@ -49,10 +73,13 @@ export type SuperAdminDashboardData = {
         admin: number;
         super_admin: number;
     };
-    integrations: Array<{
+    staff_users: StaffUserItem[];
+    departments: Array<{
+        id: number;
         name: string;
-        status: string;
     }>;
+    recent_complaints: Complaint[];
+    integrations: IntegrationItem[];
 };
 
 export async function fetchCitizenDashboard(): Promise<CitizenDashboardData> {
@@ -123,4 +150,86 @@ export async function fetchSuperAdminDashboard(): Promise<SuperAdminDashboardDat
         throw new Error('Respons dashboard super admin tidak valid.');
     }
     return res.data.data;
+}
+
+export async function updateSuperAdminIntegrations(
+    channel: 'whatsapp' | 'telegram',
+    settings: Record<string, string>,
+): Promise<string> {
+    const res = await api.post<{ message?: string }>(
+        '/super-admin/integrations',
+        { channel, settings },
+    );
+    return res.data?.message ?? 'Konfigurasi berhasil disimpan.';
+}
+
+export async function testSuperAdminIntegration(
+    key: IntegrationKey,
+): Promise<{ ok: boolean; message: string }> {
+    const res = await api.post<{ data?: { ok: boolean; message: string } }>(
+        '/super-admin/integrations/test',
+        { key },
+    );
+    return (
+        res.data?.data ?? {
+            ok: false,
+            message: 'Respons uji koneksi tidak valid.',
+        }
+    );
+}
+
+export async function setTelegramWebhook(
+    publicUrl?: string,
+): Promise<{ ok: boolean; message: string }> {
+    const res = await api.post<{ data?: { ok: boolean; message: string } }>(
+        '/super-admin/integrations/telegram/webhook',
+        { public_url: publicUrl || undefined },
+    );
+    return (
+        res.data?.data ?? {
+            ok: false,
+            message: 'Respons aktivasi webhook tidak valid.',
+        }
+    );
+}
+
+export async function simulateBotMessage(
+    channel: 'whatsapp' | 'telegram',
+    message: string,
+): Promise<string> {
+    const res = await api.post<{ data?: { reply: string } }>(
+        '/super-admin/integrations/simulate',
+        { channel, message },
+    );
+    return res.data?.data?.reply ?? 'Tidak ada balasan.';
+}
+
+export async function createStaffUser(payload: {
+    name: string;
+    email: string;
+    phone?: string;
+    password: string;
+    role: 'admin' | 'officer';
+    department_id?: number | null;
+}): Promise<StaffUserItem> {
+    const res = await api.post<{ data: StaffUserItem }>(
+        '/super-admin/staff-users',
+        payload,
+    );
+    return res.data.data;
+}
+
+export async function toggleStaffUserStatus(
+    userId: number,
+    isActive: boolean,
+): Promise<StaffUserItem> {
+    const res = await api.patch<{ data: StaffUserItem }>(
+        `/super-admin/staff-users/${userId}/status`,
+        { is_active: isActive },
+    );
+    return res.data.data;
+}
+
+export async function deleteStaffUser(userId: number): Promise<void> {
+    await api.delete(`/super-admin/staff-users/${userId}`);
 }

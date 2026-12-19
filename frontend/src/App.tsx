@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { type ComponentType, lazy, Suspense } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from '@/components/features/error-boundary';
 import { ProtectedRoute } from '@/components/features/protected-route';
@@ -9,33 +9,65 @@ import {
 import { Button } from '@/components/ui/button';
 import PublicLayout from '@/layouts/public-layout';
 
-const HomePage = lazy(() => import('@/pages/public/home-page'));
-const TrackComplaintPage = lazy(
+function lazyWithRetry<T extends ComponentType<unknown>>(
+    factory: () => Promise<{ default: T }>,
+) {
+    return lazy(async () => {
+        const storageKey = 'laporin:chunk-reload';
+        try {
+            const mod = await factory();
+            sessionStorage.removeItem(storageKey);
+            return mod;
+        } catch (err) {
+            const message = err instanceof Error ? err.message : String(err);
+            const isChunkError =
+                message.includes('Failed to fetch dynamically imported module') ||
+                message.includes('Importing a module script failed') ||
+                message.includes('ChunkLoadError');
+
+            if (isChunkError && !sessionStorage.getItem(storageKey)) {
+                sessionStorage.setItem(storageKey, '1');
+                window.location.reload();
+                return new Promise<{ default: T }>(() => {});
+            }
+            throw err;
+        }
+    });
+}
+
+const HomePage = lazyWithRetry(() => import('@/pages/public/home-page'));
+const TrackComplaintPage = lazyWithRetry(
     () => import('@/pages/public/track-complaint-page'),
 );
-const PublicMapPage = lazy(() => import('@/pages/public/public-map-page'));
-const StatisticsPage = lazy(() => import('@/pages/public/statistics-page'));
-const GuideFaqPage = lazy(() => import('@/pages/public/guide-faq-page'));
+const PublicMapPage = lazyWithRetry(
+    () => import('@/pages/public/public-map-page'),
+);
+const StatisticsPage = lazyWithRetry(
+    () => import('@/pages/public/statistics-page'),
+);
+const GuideFaqPage = lazyWithRetry(
+    () => import('@/pages/public/guide-faq-page'),
+);
 
-const LoginPage = lazy(() => import('@/pages/auth/login-page'));
-const LogoutConfirmPage = lazy(
+const LoginPage = lazyWithRetry(() => import('@/pages/auth/login-page'));
+const LogoutConfirmPage = lazyWithRetry(
     () => import('@/pages/auth/logout-confirm-page'),
 );
 
-const CreateComplaintPage = lazy(
+const CreateComplaintPage = lazyWithRetry(
     () => import('@/pages/citizen/create-complaint-page'),
 );
-const CitizenDashboardPage = lazy(
+const CitizenDashboardPage = lazyWithRetry(
     () => import('@/pages/citizen/citizen-dashboard-page'),
 );
 
-const OfficerDashboardPage = lazy(
+const OfficerDashboardPage = lazyWithRetry(
     () => import('@/pages/staff/officer-dashboard-page'),
 );
-const AdminDashboardPage = lazy(
+const AdminDashboardPage = lazyWithRetry(
     () => import('@/pages/staff/admin-dashboard-page'),
 );
-const SuperAdminDashboardPage = lazy(
+const SuperAdminDashboardPage = lazyWithRetry(
     () => import('@/pages/staff/super-admin-dashboard-page'),
 );
 

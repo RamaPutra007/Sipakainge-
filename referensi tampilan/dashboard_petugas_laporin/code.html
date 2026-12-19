@@ -1,0 +1,235 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="id"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Dashboard Petugas — Laporin+ Kota Makassar</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#faf8ff",
+            "on-surface-variant": "#3e4947",
+            "on-background": "#131b2e",
+            "secondary": "#855300",
+            "primary-container": "#0f766e",
+            "secondary-container": "#fea619",
+            "background": "#faf8ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#72361b",
+            "primary-fixed": "#9cf2e8",
+            "surface-variant": "#dae2fd",
+            "primary": "#005c55",
+            "on-surface": "#131b2e",
+            "on-secondary-fixed": "#2a1700",
+            "on-secondary-fixed-variant": "#653e00",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#00504a",
+            "secondary-fixed": "#ffddb8",
+            "outline": "#6e7977",
+            "outline-variant": "#bdc9c6",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbce",
+            "secondary-fixed-dim": "#ffb95f",
+            "surface-container": "#eaedff",
+            "surface-container-lowest": "#ffffff"
+          },
+          fontFamily: {
+            "label-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          fontSize: {
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #faf8ff; color: #131b2e; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .ambient-shadow { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest border-b border-outline-variant/60">
+    <div class="flex justify-between items-center w-full max-w-[430px] mx-auto px-4 h-16">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+          <i class="w-5 h-5" data-lucide="shield-check" stroke-width="2"></i>
+        </div>
+        <div>
+          <span class="text-headline-md font-headline-md font-bold text-primary tracking-tight block leading-none">Laporin+</span>
+          <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-semibold tracking-wide uppercase">Petugas Lapangan</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-semibold">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          Bertugas
+        </span>
+        <button aria-label="Notifikasi Tugas" class="relative flex items-center justify-center w-10 h-10 rounded-lg text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <i class="w-5 h-5" data-lucide="bell" stroke-width="1.8"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[430px] mx-auto px-4 pt-5 pb-24 space-y-6">
+    <!-- Officer Welcome & Shift Metrics -->
+    <section class="space-y-3">
+      <div>
+        <p class="text-label-md text-on-surface-variant">Halo, Muh. Akbar (Tim Reaksi Cepat PU)</p>
+        <h1 class="text-headline-lg font-headline-lg text-on-surface mt-0.5">Tugas Lapangan Hari Ini</h1>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant ambient-shadow">
+          <span class="text-label-sm text-on-surface-variant block">Tugas Aktif</span>
+          <p class="text-headline-md font-bold text-secondary mt-1 tabular-nums">3</p>
+        </div>
+        <div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant ambient-shadow">
+          <span class="text-label-sm text-on-surface-variant block">Tuntas Hari Ini</span>
+          <p class="text-headline-md font-bold text-primary mt-1 tabular-nums">5</p>
+        </div>
+        <div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant ambient-shadow">
+          <span class="text-label-sm text-on-surface-variant block">Batas SLA</span>
+          <p class="text-headline-md font-bold text-error mt-1 tabular-nums">1j 20m</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Priority Task -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-headline-sm font-headline-sm text-on-surface">Prioritas Utama</h2>
+        <span class="text-label-sm font-semibold text-error">Tenggat 14:30 WITA</span>
+      </div>
+
+      <article class="bg-surface-container-lowest p-4 rounded-xl border-2 border-primary-container ambient-shadow space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-semibold">
+            <i class="w-3.5 h-3.5" data-lucide="alert-triangle" stroke-width="2"></i>
+            Darurat
+          </span>
+          <span class="text-label-sm font-semibold text-primary">#LPR-2026-089</span>
+        </div>
+
+        <div>
+          <h3 class="text-headline-sm text-on-surface">Pohon Tumbang Menutup Sebagian Jl. A. P. Pettarani</h3>
+          <p class="text-body-md text-on-surface-variant mt-1">Dahan pohon besar patah dan menghalangi jalur lambat di depan gedung perkantoran.</p>
+        </div>
+
+        <div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <i class="w-4 h-4 text-primary shrink-0" data-lucide="navigation" stroke-width="2"></i>
+            <span class="text-label-md text-on-surface truncate">Kec. Panakkukang • 1,8 km dari Anda</span>
+          </div>
+          <a class="text-label-sm font-semibold text-primary shrink-0" href="#rute">Buka Rute</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold active:scale-95 transition-transform" type="button">
+            <i class="w-4 h-4" data-lucide="camera" stroke-width="2"></i>
+            <span>Unggah Bukti</span>
+          </button>
+          <button class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg bg-secondary-container text-on-secondary-fixed text-label-md font-semibold active:scale-95 transition-transform" type="button">
+            <i class="w-4 h-4" data-lucide="check-circle-2" stroke-width="2"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Next Assigned Tasks -->
+    <section class="space-y-3">
+      <h2 class="text-headline-sm font-headline-sm text-on-surface">Daftar Tugas Berikutnya (2)</h2>
+
+      <div class="space-y-3">
+        <article class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant ambient-shadow space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-semibold">Tinggi</span>
+            <span class="text-label-sm text-outline">#LPR-2026-085</span>
+          </div>
+          <h3 class="text-label-lg text-on-surface font-semibold">Penutup Got Pecah di Jl. Boulevard</h3>
+          <div class="flex items-center justify-between text-label-sm text-on-surface-variant">
+            <span class="flex items-center gap-1.5"><i class="w-4 h-4 text-primary" data-lucide="map-pin" stroke-width="1.8"></i>Panakkukang (2,4 km)</span>
+            <a class="font-semibold text-primary" href="#detail">Mulai Tugas →</a>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant ambient-shadow space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-semibold">Sedang</span>
+            <span class="text-label-sm text-outline">#LPR-2026-079</span>
+          </div>
+          <h3 class="text-label-lg text-on-surface font-semibold">Trotoar Ambles Depan Pasar Senggol</h3>
+          <div class="flex items-center justify-between text-label-sm text-on-surface-variant">
+            <span class="flex items-center gap-1.5"><i class="w-4 h-4 text-primary" data-lucide="map-pin" stroke-width="1.8"></i>Wajo (4,1 km)</span>
+            <a class="font-semibold text-primary" href="#detail">Mulai Tugas →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav aria-label="Navigasi Bawah Petugas" class="fixed bottom-0 inset-x-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+    <div class="grid grid-cols-5 items-center h-16 max-w-[430px] mx-auto px-1">
+      <a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-primary font-semibold" href="#">
+        <span class="flex items-center justify-center px-3 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant">
+          <i class="w-5 h-5" data-lucide="clipboard-check" stroke-width="2.2"></i>
+        </span>
+        <span class="text-[11px] leading-tight">Tugas</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary" href="#peta">
+        <i class="w-5 h-5" data-lucide="map" stroke-width="1.8"></i>
+        <span class="text-[11px] leading-tight font-medium">Peta</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] -mt-4" href="#update">
+        <span class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-fixed shadow-md border-4 border-surface-container-lowest flex items-center justify-center active:scale-95 transition-transform">
+          <i class="w-6 h-6" data-lucide="camera" stroke-width="2.2"></i>
+        </span>
+        <span class="text-[11px] leading-tight font-semibold text-on-surface">Update</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary" href="#riwayat">
+        <i class="w-5 h-5" data-lucide="history" stroke-width="1.8"></i>
+        <span class="text-[11px] leading-tight font-medium">Riwayat</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary" href="#profil">
+        <i class="w-5 h-5" data-lucide="user" stroke-width="1.8"></i>
+        <span class="text-[11px] leading-tight font-medium">Akun</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+
+</body></html>

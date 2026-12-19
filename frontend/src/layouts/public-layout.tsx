@@ -1,22 +1,21 @@
 import {
     Bot,
-    Menu,
+    Home,
+    LogIn,
+    LogOut,
+    MapPin,
     MessageCircle,
+    Plus,
     PlusCircle,
+    Search,
     Send,
     ShieldCheck,
 } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { LogoutDialog } from '@/components/features/logout-dialog';
 import { Button } from '@/components/ui/button';
-import {
-    Sheet,
-    SheetContent,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from '@/components/ui/sheet';
 import { getDashboardPathForRole, useAuth } from '@/contexts/auth-context';
 import { cn } from '@/lib/utils';
 
@@ -42,12 +41,57 @@ type PublicLayoutProps = PropsWithChildren<{
 export default function PublicLayout({
     children,
     isAuthenticated: isAuthenticatedProp,
-    whatsappBotUrl = '#bot-wa',
-    telegramBotUrl = '#bot-telegram',
+    whatsappBotUrl = import.meta.env.VITE_WHATSAPP_BOT_URL ||
+        'https://wa.me/62882022131402?text=Lapor',
+    telegramBotUrl = import.meta.env.VITE_TELEGRAM_BOT_URL || '/panduan',
 }: PublicLayoutProps) {
     const { pathname } = useLocation();
     const { user } = useAuth();
     const [botMenuOpen, setBotMenuOpen] = useState(false);
+    const [logoutOpen, setLogoutOpen] = useState(false);
+
+    useEffect(() => {
+        const isEditableTarget = (target: EventTarget | null): boolean => {
+            if (!(target instanceof HTMLElement)) {
+                return false;
+            }
+            if (target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') {
+                return true;
+            }
+            if (target.tagName === 'INPUT') {
+                const inputType = (target as HTMLInputElement).type;
+                return ![
+                    'checkbox',
+                    'radio',
+                    'button',
+                    'submit',
+                    'reset',
+                    'file',
+                ].includes(inputType);
+            }
+            return target.isContentEditable;
+        };
+
+        const handleFocusIn = (e: FocusEvent) => {
+            if (isEditableTarget(e.target)) {
+                setBotMenuOpen(false);
+                if (window.innerWidth < 768 && e.target instanceof HTMLElement) {
+                    const el = e.target;
+                    window.setTimeout(() => {
+                        el.scrollIntoView({
+                            block: 'center',
+                            behavior: 'smooth',
+                        });
+                    }, 150);
+                }
+            }
+        };
+
+        document.addEventListener('focusin', handleFocusIn);
+        return () => {
+            document.removeEventListener('focusin', handleFocusIn);
+        };
+    }, []);
 
     const isAuthenticated = isAuthenticatedProp ?? Boolean(user);
     const dashboardHref = getDashboardPathForRole(user?.role);
@@ -95,12 +139,12 @@ export default function PublicLayout({
                         })}
                     </nav>
 
-                    {/* Trailing Actions */}
-                    <div className="flex items-center gap-2.5">
+                    {/* Trailing Actions (Desktop) */}
+                    <div className="hidden items-center gap-2.5 md:flex">
                         <Button
                             asChild
                             variant="outline"
-                            className="hidden min-h-[44px] border-primary text-primary hover:bg-primary/5 sm:inline-flex"
+                            className="min-h-[44px] border-primary px-4 text-sm font-semibold text-primary hover:bg-primary/5"
                         >
                             <Link
                                 to={isAuthenticated ? dashboardHref : '/masuk'}
@@ -121,69 +165,6 @@ export default function PublicLayout({
                                 <span>Buat Laporan</span>
                             </Link>
                         </Button>
-
-                        {/* Mobile Menu */}
-                        <Sheet>
-                            <SheetTrigger asChild>
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="icon"
-                                    aria-label="Buka menu navigasi"
-                                    className="size-11 md:hidden"
-                                >
-                                    <Menu className="size-5" aria-hidden="true" />
-                                </Button>
-                            </SheetTrigger>
-                            <SheetContent side="right" className="w-72">
-                                <SheetHeader>
-                                    <SheetTitle className="flex items-center gap-2 font-display text-primary">
-                                        <ShieldCheck
-                                            className="size-5"
-                                            aria-hidden="true"
-                                        />
-                                        <span>Laporin+</span>
-                                    </SheetTitle>
-                                </SheetHeader>
-                                <nav
-                                    aria-label="Navigasi Mobile"
-                                    className="mt-6 flex flex-col gap-1"
-                                >
-                                    {PUBLIC_NAV_ITEMS.map((item) => {
-                                        const active = pathname === item.href;
-
-                                        return (
-                                            <Link
-                                                key={item.href}
-                                                to={item.href}
-                                                className={cn(
-                                                    'flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium transition-colors',
-                                                    active
-                                                        ? 'bg-primary/10 font-semibold text-primary'
-                                                        : 'text-foreground hover:bg-surface-container',
-                                                )}
-                                            >
-                                                {item.label}
-                                            </Link>
-                                        );
-                                    })}
-                                    <div className="mt-4 border-t border-border pt-4">
-                                        <Link
-                                            to={
-                                                isAuthenticated
-                                                    ? dashboardHref
-                                                    : '/masuk'
-                                            }
-                                            className="flex min-h-[44px] items-center justify-center rounded-lg border border-primary text-sm font-semibold text-primary hover:bg-primary/5"
-                                        >
-                                            {isAuthenticated
-                                                ? 'Dashboard'
-                                                : 'Masuk ke Akun'}
-                                        </Link>
-                                    </div>
-                                </nav>
-                            </SheetContent>
-                        </Sheet>
                     </div>
                 </div>
             </header>
@@ -192,7 +173,7 @@ export default function PublicLayout({
             <main className="flex-1">{children}</main>
 
             {/* Footer */}
-            <footer className="border-t border-border bg-background">
+            <footer className="border-t border-border bg-background pb-24 md:pb-0">
                 <div className="mx-auto w-full max-w-[1200px] px-4 py-12 md:px-6">
                     <div className="grid gap-8 md:grid-cols-12">
                         <div className="space-y-3 md:col-span-5">
@@ -313,6 +294,14 @@ export default function PublicLayout({
                                     </li>
                                     <li>
                                         <a
+                                            href="mailto:laporinplus@gmail.com"
+                                            className="text-muted-foreground transition-colors hover:text-primary"
+                                        >
+                                            laporinplus@gmail.com
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a
                                             href="tel:112"
                                             className="font-semibold text-destructive hover:underline"
                                         >
@@ -334,7 +323,7 @@ export default function PublicLayout({
             </footer>
 
             {/* Floating Action Widget: Lapor via Bot */}
-            <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+            <div className="fixed bottom-20 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6">
                 {botMenuOpen && (
                     <div
                         id="bot-widget-menu"
@@ -369,15 +358,160 @@ export default function PublicLayout({
 
                 <Button
                     type="button"
+                    aria-label="Lapor via Bot"
                     aria-controls="bot-widget-menu"
                     aria-expanded={botMenuOpen}
                     onClick={() => setBotMenuOpen((prev) => !prev)}
-                    className="min-h-[48px] gap-2.5 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg hover:bg-primary-hover"
+                    className="size-12 rounded-full bg-primary p-0 text-primary-foreground shadow-lg hover:bg-primary-hover md:h-auto md:w-auto md:min-h-[48px] md:gap-2.5 md:px-5 md:text-sm"
                 >
                     <Bot className="size-5" aria-hidden="true" />
-                    <span>Lapor via Bot</span>
+                    <span className="hidden md:inline">Lapor via Bot</span>
                 </Button>
             </div>
+
+            {/* Mobile Bottom Navigation Bar */}
+            <nav
+                aria-label="Navigasi Bawah Mobile"
+                className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur-md md:hidden"
+            >
+                <div className="mx-auto grid h-16 max-w-[430px] grid-cols-5 items-center px-1">
+                    <Link
+                        to="/"
+                        aria-current={pathname === '/' ? 'page' : undefined}
+                        className={cn(
+                            'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                            pathname === '/'
+                                ? 'font-semibold text-primary'
+                                : 'text-muted-foreground hover:text-primary',
+                        )}
+                    >
+                        <span
+                            className={cn(
+                                'flex items-center justify-center rounded-full px-3 py-0.5',
+                                pathname === '/' && 'bg-primary/10 text-primary',
+                            )}
+                        >
+                            <Home className="size-5" aria-hidden="true" />
+                        </span>
+                        <span className="text-[11px] leading-tight">
+                            Beranda
+                        </span>
+                    </Link>
+
+                    <Link
+                        to="/peta"
+                        aria-current={pathname === '/peta' ? 'page' : undefined}
+                        className={cn(
+                            'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                            pathname === '/peta'
+                                ? 'font-semibold text-primary'
+                                : 'text-muted-foreground hover:text-primary',
+                        )}
+                    >
+                        <span
+                            className={cn(
+                                'flex items-center justify-center rounded-full px-3 py-0.5',
+                                pathname === '/peta' &&
+                                    'bg-primary/10 text-primary',
+                            )}
+                        >
+                            <MapPin className="size-5" aria-hidden="true" />
+                        </span>
+                        <span className="text-[11px] font-medium leading-tight">
+                            Peta
+                        </span>
+                    </Link>
+
+                    <Link
+                        to="/buat-laporan"
+                        aria-current={
+                            pathname === '/buat-laporan' ? 'page' : undefined
+                        }
+                        className="-mt-4 flex min-h-[44px] flex-col items-center justify-center gap-0.5"
+                    >
+                        <span className="flex size-12 items-center justify-center rounded-full border-4 border-background bg-[#FEA619] text-[#2A1700] shadow-md transition-transform active:scale-95">
+                            <Plus className="size-6" aria-hidden="true" />
+                        </span>
+                        <span className="text-[11px] font-semibold leading-tight text-foreground">
+                            Lapor
+                        </span>
+                    </Link>
+
+                    <Link
+                        to="/lacak"
+                        aria-current={
+                            pathname === '/lacak' ? 'page' : undefined
+                        }
+                        className={cn(
+                            'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                            pathname === '/lacak'
+                                ? 'font-semibold text-primary'
+                                : 'text-muted-foreground hover:text-primary',
+                        )}
+                    >
+                        <span
+                            className={cn(
+                                'flex items-center justify-center rounded-full px-3 py-0.5',
+                                pathname === '/lacak' &&
+                                    'bg-primary/10 text-primary',
+                            )}
+                        >
+                            <Search className="size-5" aria-hidden="true" />
+                        </span>
+                        <span className="text-[11px] font-medium leading-tight">
+                            Lacak
+                        </span>
+                    </Link>
+
+                    {isAuthenticated && pathname === dashboardHref ? (
+                        <button
+                            type="button"
+                            onClick={() => setLogoutOpen(true)}
+                            className="flex min-h-[44px] flex-col items-center justify-center gap-1 text-destructive transition-colors hover:opacity-80"
+                        >
+                            <LogOut className="size-5" aria-hidden="true" />
+                            <span className="text-[11px] font-medium leading-tight">
+                                Keluar
+                            </span>
+                        </button>
+                    ) : (
+                        <Link
+                            to={isAuthenticated ? dashboardHref : '/masuk'}
+                            aria-current={
+                                pathname ===
+                                (isAuthenticated ? dashboardHref : '/masuk')
+                                    ? 'page'
+                                    : undefined
+                            }
+                            className={cn(
+                                'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                pathname ===
+                                    (isAuthenticated ? dashboardHref : '/masuk')
+                                    ? 'font-semibold text-primary'
+                                    : 'text-muted-foreground hover:text-primary',
+                            )}
+                        >
+                            <span
+                                className={cn(
+                                    'flex items-center justify-center rounded-full px-3 py-0.5',
+                                    pathname ===
+                                        (isAuthenticated
+                                            ? dashboardHref
+                                            : '/masuk') &&
+                                        'bg-primary/10 text-primary',
+                                )}
+                            >
+                                <LogIn className="size-5" aria-hidden="true" />
+                            </span>
+                            <span className="text-[11px] font-medium leading-tight">
+                                {isAuthenticated ? 'Dashboard' : 'Masuk'}
+                            </span>
+                        </Link>
+                    )}
+                </div>
+            </nav>
+
+            <LogoutDialog open={logoutOpen} onOpenChange={setLogoutOpen} />
         </div>
     );
 }

@@ -45,7 +45,9 @@ export default function LoginPage() {
 
         try {
             const user = await login(identifier.trim(), password);
-            toast.success(`Selamat datang, ${user.name}!`);
+            toast.success(`Halo, ${user.name.split(' ')[0]}!`, {
+                duration: 1800,
+            });
             navigate(getDashboardPathForRole(user.role));
         } catch (err) {
             if (axios.isAxiosError(err)) {
@@ -63,8 +65,53 @@ export default function LoginPage() {
 
     return (
         <div className="flex min-h-screen flex-col bg-surface-neutral lg:flex-row">
-            {/* Left Panel */}
-            <section className="relative flex w-full flex-col justify-between overflow-hidden bg-primary p-6 text-primary-foreground md:p-12 lg:w-1/2 lg:p-16">
+            {/* Mobile Compact Header (mirrors masuk_mobile_laporin) */}
+            <header className="relative overflow-hidden bg-primary px-4 pb-10 pt-5 text-primary-foreground lg:hidden">
+                <div className="pointer-events-none absolute -left-16 -top-16 size-48 rounded-full bg-black/10" />
+                <div className="pointer-events-none absolute -bottom-20 -right-16 size-56 rounded-full bg-amber-400/15" />
+
+                <div className="relative z-10 mx-auto max-w-md space-y-5">
+                    <div className="flex items-center justify-between">
+                        <Link to="/" className="flex items-center gap-2.5">
+                            <div className="flex size-10 items-center justify-center rounded-xl bg-[#FEA619] text-[#2A1700] shadow-sm">
+                                <Megaphone
+                                    className="size-5"
+                                    aria-hidden="true"
+                                />
+                            </div>
+                            <div>
+                                <span className="block font-display text-lg font-bold leading-none tracking-tight">
+                                    Laporin+
+                                </span>
+                                <span className="mt-0.5 block text-[11px] text-primary-foreground/80">
+                                    Kota Makassar
+                                </span>
+                            </div>
+                        </Link>
+
+                        <Link
+                            to="/"
+                            className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-medium text-primary-foreground/90 hover:text-primary-foreground"
+                        >
+                            <ArrowLeft className="size-4" aria-hidden="true" />
+                            <span>Beranda</span>
+                        </Link>
+                    </div>
+
+                    <div className="space-y-1">
+                        <h1 className="font-display text-2xl font-bold leading-tight">
+                            Masuk ke Akun Anda
+                        </h1>
+                        <p className="text-xs leading-relaxed text-primary-foreground/85">
+                            Suara Anda membangun Makassar lebih cepat,
+                            transparan, dan terpantau.
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            {/* Desktop Left Panel */}
+            <section className="relative hidden w-full flex-col justify-between overflow-hidden bg-primary p-12 text-primary-foreground lg:flex lg:w-1/2 lg:p-16">
                 <div className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-black/10" />
                 <div className="pointer-events-none absolute -bottom-32 -right-24 size-96 rounded-full bg-amber-400/15" />
 
@@ -154,9 +201,9 @@ export default function LoginPage() {
             </section>
 
             {/* Right Panel: Login Form */}
-            <section className="flex w-full items-center justify-center p-6 md:p-12 lg:w-1/2">
-                <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
-                    <div className="space-y-1.5">
+            <section className="relative z-20 -mt-5 flex w-full flex-1 flex-col items-center px-4 pb-8 lg:mt-0 lg:w-1/2 lg:justify-center lg:p-12">
+                <div className="w-full max-w-md space-y-5 rounded-2xl border border-border bg-card p-5 shadow-md sm:p-8 lg:space-y-6 lg:shadow-sm">
+                    <div className="hidden space-y-1.5 lg:block">
                         <h2 className="font-display text-2xl font-bold text-foreground">
                             Masuk ke Akun Anda
                         </h2>
@@ -289,6 +336,51 @@ export default function LoginPage() {
                                 Lapor secara Anonim
                             </Link>
                         </p>
+                    </div>
+                </div>
+
+                {/* Mobile 3 Compact Trust Badges & Footer (mirrors masuk_mobile_laporin) */}
+                <div className="mt-5 w-full max-w-md space-y-4 lg:hidden">
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                        <div className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-3">
+                            <ShieldCheck
+                                className="size-5 text-primary"
+                                aria-hidden="true"
+                            />
+                            <span className="text-xs font-semibold text-foreground">
+                                Transparan
+                            </span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-3">
+                            <Zap
+                                className="size-5 text-primary"
+                                aria-hidden="true"
+                            />
+                            <span className="text-xs font-semibold text-foreground">
+                                Cepat
+                            </span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-3">
+                            <Shield
+                                className="size-5 text-primary"
+                                aria-hidden="true"
+                            />
+                            <span className="text-xs font-semibold text-foreground">
+                                Anonim
+                            </span>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+                        <span>
+                            © {new Date().getFullYear()} Laporin+ Makassar
+                        </span>
+                        <a
+                            href="tel:112"
+                            className="font-semibold text-destructive hover:underline"
+                        >
+                            Darurat: 112
+                        </a>
                     </div>
                 </div>
             </section>

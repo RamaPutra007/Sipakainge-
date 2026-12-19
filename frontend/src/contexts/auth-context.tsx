@@ -87,6 +87,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const logout = useCallback(async (): Promise<void> => {
         try {
             await api.post('/auth/logout');
+        } catch {
+            // Tetap hapus sesi lokal meski endpoint logout mengembalikan error/expired
         } finally {
             sessionStorage.removeItem(AUTH_TOKEN_KEY);
             setUser(null);

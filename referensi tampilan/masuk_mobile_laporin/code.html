@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Masuk (Mobile) — Laporin+ Kota Makassar</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#faf8ff",
+            "on-surface-variant": "#3e4947",
+            "on-background": "#131b2e",
+            "secondary": "#855300",
+            "primary-container": "#0f766e",
+            "secondary-container": "#fea619",
+            "background": "#faf8ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#9cf2e8",
+            "surface-variant": "#dae2fd",
+            "primary": "#005c55",
+            "on-surface": "#131b2e",
+            "on-secondary-fixed": "#2a1700",
+            "on-primary-fixed-variant": "#00504a",
+            "on-primary-container": "#a3faef",
+            "secondary-fixed": "#ffddb8",
+            "outline": "#6e7977",
+            "outline-variant": "#bdc9c6",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f2f3ff",
+            "surface-container": "#eaedff",
+            "surface-container-lowest": "#ffffff"
+          },
+          fontFamily: {
+            "label-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          fontSize: {
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #faf8ff; color: #131b2e; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .ambient-shadow { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Compact Mobile Brand Header -->
+  <header class="w-full bg-primary-container text-on-primary pt-4 pb-10 px-4 rounded-b-3xl relative overflow-hidden">
+    <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-primary opacity-40 pointer-events-none"></div>
+    <div class="max-w-[430px] mx-auto relative z-10 space-y-5">
+      <div class="flex items-center justify-between">
+        <a class="flex items-center gap-2.5" href="#">
+          <div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-on-secondary-fixed text-[22px]">campaign</span>
+          </div>
+          <div>
+            <span class="font-headline-md text-headline-md font-bold text-on-primary tracking-tight block leading-none">Laporin+</span>
+            <span class="font-label-sm text-label-sm text-on-primary-container block mt-0.5">Kota Makassar</span>
+          </div>
+        </a>
+        <a class="inline-flex items-center gap-1 font-label-md text-label-md text-on-primary-container hover:text-on-primary min-h-11 px-2" href="#beranda">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Beranda</span>
+        </a>
+      </div>
+
+      <div class="space-y-1">
+        <h1 class="font-headline-lg text-headline-lg text-on-primary">Masuk ke Akun Anda</h1>
+        <p class="font-body-md text-body-md text-on-primary-container">Suara Anda membangun Makassar lebih cepat, transparan, dan terpantau.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Login Card -->
+  <main class="flex-1 w-full max-w-[430px] mx-auto px-4 -mt-5 pb-8 flex flex-col gap-5 relative z-20">
+    <section class="bg-surface-container-lowest rounded-2xl border border-outline-variant ambient-shadow p-5 space-y-5">
+      <form class="flex flex-col gap-4" id="loginForm" onsubmit="event.preventDefault();">
+        <!-- Nomor HP atau Email -->
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md font-semibold text-on-surface" for="identifier">
+            Nomor HP atau Email
+          </label>
+          <input autocomplete="username" class="w-full min-h-12 px-3.5 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="identifier" name="identifier" placeholder="081234567890 atau nama@email.com" required type="text">
+        </div>
+
+        <!-- Kata Sandi -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <label class="font-label-md text-label-md font-semibold text-on-surface" for="password">
+              Kata Sandi
+            </label>
+            <a class="font-label-sm text-label-sm font-semibold text-primary hover:underline" href="#">
+              Lupa Kata Sandi?
+            </a>
+          </div>
+          <div class="relative flex items-center">
+            <input autocomplete="current-password" class="w-full min-h-12 pl-3.5 pr-12 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="password" name="password" placeholder="Masukkan kata sandi" required type="password">
+            <button aria-label="Tampilkan kata sandi" class="absolute right-1 min-w-11 min-h-11 flex items-center justify-center text-on-surface-variant hover:text-primary rounded-lg" id="togglePassword" type="button">
+              <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <button class="w-full min-h-12 px-5 py-3 bg-secondary-container hover:bg-secondary text-on-secondary-fixed hover:text-on-secondary font-label-lg text-label-lg rounded-lg shadow-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2 mt-1" type="submit">
+          <span>Masuk</span>
+          <span class="material-symbols-outlined text-[20px]">login</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="relative flex items-center">
+        <div class="flex-grow border-t border-outline-variant"></div>
+        <span class="flex-shrink mx-3 font-label-sm text-label-sm text-on-surface-variant">atau</span>
+        <div class="flex-grow border-t border-outline-variant"></div>
+      </div>
+
+      <!-- Secondary & Anonymous Options -->
+      <div class="flex flex-col gap-2.5">
+        <button class="w-full min-h-12 px-4 py-2.5 bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant text-on-surface font-label-md text-label-md font-semibold rounded-lg transition-all flex items-center justify-center gap-2.5 active:scale-[0.99]" type="button">
+          <span class="material-symbols-outlined text-[20px] text-primary">account_circle</span>
+          <span>Masuk dengan Google</span>
+        </button>
+
+        <a class="w-full min-h-12 px-4 py-2.5 bg-primary-fixed/40 hover:bg-primary-fixed/70 border border-primary/30 text-primary font-label-md text-label-md font-semibold rounded-xl transition-all flex items-center justify-center gap-2 active:scale-[0.99]" href="#buat-laporan">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          <span>Lanjut Lapor Tanpa Akun (Anonim)</span>
+        </a>
+      </div>
+
+      <!-- Register Link -->
+      <p class="text-center font-body-md text-body-md text-on-surface-variant pt-1">
+        Belum punya akun?
+        <a class="font-label-md text-label-md font-semibold text-primary hover:underline ml-1" href="#">Daftar Akun</a>
+      </p>
+    </section>
+
+    <!-- 3 Compact Trust Badges -->
+    <section class="grid grid-cols-3 gap-2 text-center">
+      <div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/80 flex flex-col items-center gap-1.5">
+        <span class="material-symbols-outlined text-[20px] text-primary">visibility</span>
+        <span class="font-label-sm text-label-sm font-semibold text-on-surface">Transparan</span>
+      </div>
+      <div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/80 flex flex-col items-center gap-1.5">
+        <span class="material-symbols-outlined text-[20px] text-primary">bolt</span>
+        <span class="font-label-sm text-label-sm font-semibold text-on-surface">Cepat</span>
+      </div>
+      <div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/80 flex flex-col items-center gap-1.5">
+        <span class="material-symbols-outlined text-[20px] text-primary">verified_user</span>
+        <span class="font-label-sm text-label-sm font-semibold text-on-surface">Anonim</span>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="pt-2 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm px-1">
+      <span>© 2025 Laporin+ Makassar</span>
+      <span class="font-semibold text-error">Darurat: 112</span>
+    </footer>
+  </main>
+
+  <script>
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+      eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+  </script>
+
+
+</body></html>

@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { AlertTriangle, CheckCircle2, Clock, Wrench } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ComplaintBadge } from '@/components/features/complaint-badge';
 import {
@@ -22,6 +23,8 @@ import {
 import type { ComplaintStatus } from '@/types';
 
 export default function OfficerDashboardPage() {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const activeTab = searchParams.get('tab');
     const [data, setData] = useState<OfficerDashboardData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
@@ -115,7 +118,15 @@ export default function OfficerDashboardPage() {
             <div className="space-y-6">
                 <div>
                     <h1 className="font-display text-2xl font-bold text-foreground">
-                        Dashboard &amp; Antrean Petugas
+                        {activeTab === 'tugas-saya'
+                            ? 'Tugas Saya'
+                            : activeTab === 'tinjau-verifikasi'
+                              ? 'Tinjau dan Verifikasi Laporan'
+                              : activeTab === 'detail-penanganan'
+                                ? 'Detail Penanganan Laporan'
+                                : activeTab === 'notifikasi'
+                                  ? 'Notifikasi Tugas Lapangan'
+                                  : 'Dashboard & Antrean Petugas'}
                     </h1>
                     <p className="text-sm text-muted-foreground">
                         Verifikasi laporan masuk, perbarui status penanganan,
@@ -129,73 +140,138 @@ export default function OfficerDashboardPage() {
                     <ErrorState onRetry={() => void load()} />
                 ) : (
                     <>
-                        {/* KPI */}
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        {/* KPI / Notifikasi Tugas */}
+                        {(activeTab === null || activeTab === 'notifikasi') && (
+                            <div
+                                id="notifikasi"
+                                className="scroll-mt-20 grid grid-cols-3 gap-2.5 sm:gap-4"
+                            >
                             <Card className="border-border bg-card">
-                                <CardContent className="flex items-center justify-between p-4">
-                                    <div>
-                                        <p className="text-xs text-muted-foreground">
+                                <CardContent className="flex items-center justify-between gap-2 p-3 sm:p-4">
+                                    <div className="min-w-0">
+                                        <p className="truncate text-[11px] text-muted-foreground sm:text-xs">
                                             Tugas Aktif
                                         </p>
-                                        <p className="font-display text-2xl font-bold">
+                                        <p className="mt-0.5 font-display text-lg font-bold text-secondary sm:text-2xl">
                                             {data.summary.total_active}
                                         </p>
                                     </div>
                                     <Wrench
-                                        className="size-5 text-primary"
+                                        className="hidden size-5 shrink-0 text-primary sm:block"
                                         aria-hidden="true"
                                     />
                                 </CardContent>
                             </Card>
                             <Card className="border-border bg-card">
-                                <CardContent className="flex items-center justify-between p-4">
-                                    <div>
-                                        <p className="text-xs text-muted-foreground">
-                                            Melewati SLA (Overdue)
+                                <CardContent className="flex items-center justify-between gap-2 p-3 sm:p-4">
+                                    <div className="min-w-0">
+                                        <p className="truncate text-[11px] text-muted-foreground sm:text-xs">
+                                            Overdue SLA
                                         </p>
-                                        <p className="font-display text-2xl font-bold text-destructive">
+                                        <p className="mt-0.5 font-display text-lg font-bold text-destructive sm:text-2xl">
                                             {data.summary.overdue}
                                         </p>
                                     </div>
                                     <AlertTriangle
-                                        className="size-5 text-destructive"
+                                        className="hidden size-5 shrink-0 text-destructive sm:block"
                                         aria-hidden="true"
                                     />
                                 </CardContent>
                             </Card>
                             <Card className="border-border bg-card">
-                                <CardContent className="flex items-center justify-between p-4">
-                                    <div>
-                                        <p className="text-xs text-muted-foreground">
-                                            Menunggu Verifikasi
+                                <CardContent className="flex items-center justify-between gap-2 p-3 sm:p-4">
+                                    <div className="min-w-0">
+                                        <p className="truncate text-[11px] text-muted-foreground sm:text-xs">
+                                            Verifikasi
                                         </p>
-                                        <p className="font-display text-2xl font-bold">
+                                        <p className="mt-0.5 font-display text-lg font-bold text-primary sm:text-2xl">
                                             {data.summary.pending_verification}
                                         </p>
                                     </div>
                                     <Clock
-                                        className="size-5 text-secondary"
+                                        className="hidden size-5 shrink-0 text-secondary sm:block"
                                         aria-hidden="true"
                                     />
                                 </CardContent>
                             </Card>
                         </div>
+                        )}
 
-                        {queue.length === 0 ? (
+                        {activeTab === 'notifikasi' && (
+                            <Card className="border-border bg-card">
+                                <CardHeader>
+                                    <CardTitle className="font-display text-base">
+                                        Daftar Tugas Perlu Perhatian (
+                                        {queue.length})
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-2.5">
+                                    {queue.map((item) => (
+                                        <button
+                                            key={item.id}
+                                            type="button"
+                                            onClick={() => {
+                                                setSelectedId(item.id);
+                                                setSearchParams({
+                                                    tab: 'detail-penanganan',
+                                                });
+                                            }}
+                                            className="flex w-full items-center justify-between gap-3 rounded-lg border border-border bg-surface-dim p-3 text-left hover:border-primary"
+                                        >
+                                            <div className="min-w-0">
+                                                <p className="font-mono text-xs font-bold text-primary">
+                                                    {item.ticket_number}
+                                                </p>
+                                                <p className="truncate text-sm font-medium text-foreground">
+                                                    {item.title}
+                                                </p>
+                                            </div>
+                                            <ComplaintBadge
+                                                type="urgency"
+                                                value={item.urgency}
+                                            />
+                                        </button>
+                                    ))}
+                                </CardContent>
+                            </Card>
+                        )}
+
+                        {activeTab !== 'notifikasi' &&
+                            (queue.length === 0 ? (
                             <EmptyState
                                 title="Antrean tugas kosong"
                                 description="Belum ada laporan yang ditugaskan ke instansi Anda."
                             />
                         ) : (
-                            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                                <div className="space-y-3 lg:col-span-5">
-                                    {queue.map((item) => (
+                            <div
+                                id="tugas-saya"
+                                className="scroll-mt-20 grid grid-cols-1 gap-6 lg:grid-cols-12"
+                            >
+                                {(activeTab === null ||
+                                    activeTab === 'tugas-saya' ||
+                                    activeTab === 'tinjau-verifikasi') && (
+                                <div
+                                    className={`space-y-3 ${activeTab === 'tugas-saya' ? 'lg:col-span-12' : 'lg:col-span-5'}`}
+                                >
+                                    {(activeTab === 'tinjau-verifikasi'
+                                        ? queue.filter(
+                                              (q) =>
+                                                  q.status === 'pending' ||
+                                                  q.status === 'verified',
+                                          )
+                                        : queue
+                                    ).map((item) => (
                                         <button
                                             key={item.id}
                                             type="button"
-                                            onClick={() =>
-                                                setSelectedId(item.id)
-                                            }
+                                            onClick={() => {
+                                                setSelectedId(item.id);
+                                                if (activeTab === 'tugas-saya') {
+                                                    setSearchParams({
+                                                        tab: 'detail-penanganan',
+                                                    });
+                                                }
+                                            }}
                                             className={`w-full rounded-xl border bg-card p-4 text-left transition-all ${
                                                 selected?.id === item.id
                                                     ? 'border-2 border-primary shadow-sm'
@@ -226,10 +302,20 @@ export default function OfficerDashboardPage() {
                                         </button>
                                     ))}
                                 </div>
+                                )}
 
-                                {selected && (
-                                    <Card className="border-border bg-card lg:col-span-7">
-                                        <CardHeader className="border-b border-border pb-4">
+                                {(activeTab === null ||
+                                    activeTab === 'tinjau-verifikasi' ||
+                                    activeTab === 'detail-penanganan') &&
+                                    selected && (
+                                    <Card
+                                        id="tinjau-verifikasi"
+                                        className={`scroll-mt-20 border-border bg-card ${activeTab === 'detail-penanganan' ? 'lg:col-span-12' : 'lg:col-span-7'}`}
+                                    >
+                                        <CardHeader
+                                            id="detail-penanganan"
+                                            className="scroll-mt-20 border-b border-border pb-4"
+                                        >
                                             <div className="flex flex-wrap items-center justify-between gap-2">
                                                 <span className="font-mono text-sm font-bold text-primary">
                                                     {selected.ticket_number}
@@ -382,7 +468,7 @@ export default function OfficerDashboardPage() {
                                     </Card>
                                 )}
                             </div>
-                        )}
+                        ))}
                     </>
                 )}
             </div>

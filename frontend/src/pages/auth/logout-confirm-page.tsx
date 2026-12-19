@@ -1,21 +1,28 @@
 import { CheckCircle2, LogOut } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { useAuth } from '@/contexts/auth-context';
+import { getDashboardPathForRole, useAuth } from '@/contexts/auth-context';
 import PublicLayout from '@/layouts/public-layout';
 
 export default function LogoutConfirmPage() {
-    const { logout } = useAuth();
+    const { user, logout } = useAuth();
     const [loggedOut, setLoggedOut] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    const cancelHref = user ? getDashboardPathForRole(user.role) : '/';
 
     async function handleLogout() {
         setSubmitting(true);
-        await logout();
-        setSubmitting(false);
-        setLoggedOut(true);
+        try {
+            await logout();
+            setLoggedOut(true);
+            toast.success('Anda telah keluar dari akun.');
+            window.location.replace('/');
+        } finally {
+            setSubmitting(false);
+        }
     }
 
     return (
@@ -92,7 +99,7 @@ export default function LogoutConfirmPage() {
                                         variant="outline"
                                         className="min-h-[44px]"
                                     >
-                                        <Link to="/">Batal</Link>
+                                        <Link to={cancelHref}>Batal</Link>
                                     </Button>
                                 </div>
                             </>

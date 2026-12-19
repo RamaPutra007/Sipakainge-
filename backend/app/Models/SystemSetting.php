@@ -16,4 +16,21 @@ class SystemSetting extends Model
         'value',
         'group',
     ];
+
+    public static function getIntegrationValue(string $key, mixed $fallback = null): ?string
+    {
+        $dbValue = static::query()
+            ->where('key', $key)
+            ->value('value');
+
+        if (is_string($dbValue) && trim($dbValue) !== '') {
+            return trim($dbValue);
+        }
+
+        if (is_string($fallback) && trim($fallback) !== '') {
+            return trim($fallback);
+        }
+
+        return null;
+    }
 }

@@ -11,7 +11,7 @@ createRoot(document.getElementById('root')!).render(
         <AuthProvider>
             <TooltipProvider delayDuration={0}>
                 <App />
-                <Toaster />
+                <Toaster position="top-center" duration={2500} />
             </TooltipProvider>
         </AuthProvider>
     </StrictMode>,
