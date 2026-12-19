@@ -139,6 +139,8 @@ export function UploadField({
                             <img
                                 src={item.url}
                                 alt={`Pratinjau bukti ${index + 1}`}
+                                loading="lazy"
+                                decoding="async"
                                 className="aspect-square w-full object-cover"
                             />
                             <Button
