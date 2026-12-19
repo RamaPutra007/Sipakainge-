@@ -39,10 +39,22 @@ export function AuthProvider({ children }: PropsWithChildren) {
     );
 
     useEffect(() => {
+        const handleUnauthorized = () => {
+            sessionStorage.removeItem(AUTH_TOKEN_KEY);
+            setUser(null);
+            setLoading(false);
+        };
+        window.addEventListener('auth:unauthorized', handleUnauthorized);
+
         const token = sessionStorage.getItem(AUTH_TOKEN_KEY);
         if (!token) {
             setLoading(false);
-            return;
+            return () => {
+                window.removeEventListener(
+                    'auth:unauthorized',
+                    handleUnauthorized,
+                );
+            };
         }
 
         void api
@@ -53,6 +65,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
                 setUser(null);
             })
             .finally(() => setLoading(false));
+
+        return () => {
+            window.removeEventListener('auth:unauthorized', handleUnauthorized);
+        };
     }, []);
 
     const login = useCallback(

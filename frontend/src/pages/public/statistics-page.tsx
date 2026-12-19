@@ -1,6 +1,12 @@
 import { BarChart3, Building2, CheckCircle2, Clock, Inbox } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { ErrorState, LoadingState } from '@/components/features/state-feedback';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import PublicLayout from '@/layouts/public-layout';
+import {
+    fetchPublicSummary,
+    type PublicSummary,
+} from '@/services/complaint-service';
 
 const CATEGORY_STATS = [
     { name: 'Jalan & Jembatan', total: 3420, percent: 85 },
@@ -39,6 +45,32 @@ const DEPARTMENT_PERFORMANCE = [
 ];
 
 export default function StatisticsPage() {
+    const [summary, setSummary] = useState<PublicSummary | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+
+    const load = useCallback(async () => {
+        setLoading(true);
+        setError(false);
+        try {
+            const res = await fetchPublicSummary();
+            setSummary(res);
+        } catch {
+            setError(true);
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        void load();
+    }, [load]);
+
+    const resolvedPct =
+        summary && summary.total > 0
+            ? `${((summary.resolved / summary.total) * 100).toFixed(1)}%`
+            : '0%';
+
     return (
         <PublicLayout>
             <div className="mx-auto w-full max-w-[1200px] space-y-8 px-4 py-8 md:px-6">
@@ -53,64 +85,73 @@ export default function StatisticsPage() {
                     </h1>
                     <p className="text-sm text-muted-foreground">
                         Ringkasan agregat kinerja penanganan pengaduan publik
-                        per kategori, kecamatan, dan OPD *(data ilustrasi
-                        sebelum terhubung ke API)*.
+                        per kategori, kecamatan, dan OPD.
                     </p>
                 </div>
 
                 {/* Top KPI */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <Card className="border-border bg-card shadow-sm">
-                        <CardContent className="flex items-center justify-between p-5">
-                            <div>
-                                <p className="text-xs font-medium text-muted-foreground">
-                                    Total Laporan Terverifikasi
-                                </p>
-                                <p className="mt-1 font-display text-2xl font-bold text-foreground">
-                                    12.480
-                                </p>
-                            </div>
-                            <Inbox
-                                className="size-6 text-primary"
-                                aria-hidden="true"
-                            />
-                        </CardContent>
-                    </Card>
+                {loading ? (
+                    <LoadingState rows={1} />
+                ) : error ? (
+                    <ErrorState onRetry={() => void load()} />
+                ) : (
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <Card className="border-border bg-card shadow-sm">
+                            <CardContent className="flex items-center justify-between p-5">
+                                <div>
+                                    <p className="text-xs font-medium text-muted-foreground">
+                                        Total Laporan Masuk
+                                    </p>
+                                    <p className="mt-1 font-display text-2xl font-bold text-foreground">
+                                        {(summary?.total ?? 0).toLocaleString(
+                                            'id-ID',
+                                        )}
+                                    </p>
+                                </div>
+                                <Inbox
+                                    className="size-6 text-primary"
+                                    aria-hidden="true"
+                                />
+                            </CardContent>
+                        </Card>
 
-                    <Card className="border-border bg-card shadow-sm">
-                        <CardContent className="flex items-center justify-between p-5">
-                            <div>
-                                <p className="text-xs font-medium text-muted-foreground">
-                                    Tingkat Penyelesaian
-                                </p>
-                                <p className="mt-1 font-display text-2xl font-bold text-brand-accent">
-                                    95,6%
-                                </p>
-                            </div>
-                            <CheckCircle2
-                                className="size-6 text-brand-accent"
-                                aria-hidden="true"
-                            />
-                        </CardContent>
-                    </Card>
+                        <Card className="border-border bg-card shadow-sm">
+                            <CardContent className="flex items-center justify-between p-5">
+                                <div>
+                                    <p className="text-xs font-medium text-muted-foreground">
+                                        Tingkat Penyelesaian
+                                    </p>
+                                    <p className="mt-1 font-display text-2xl font-bold text-brand-accent">
+                                        {resolvedPct}
+                                    </p>
+                                </div>
+                                <CheckCircle2
+                                    className="size-6 text-brand-accent"
+                                    aria-hidden="true"
+                                />
+                            </CardContent>
+                        </Card>
 
-                    <Card className="border-border bg-card shadow-sm">
-                        <CardContent className="flex items-center justify-between p-5">
-                            <div>
-                                <p className="text-xs font-medium text-muted-foreground">
-                                    Rata-rata Respons Awal
-                                </p>
-                                <p className="mt-1 font-display text-2xl font-bold text-foreground">
-                                    2,4 Jam
-                                </p>
-                            </div>
-                            <Clock
-                                className="size-6 text-secondary"
-                                aria-hidden="true"
-                            />
-                        </CardContent>
-                    </Card>
-                </div>
+                        <Card className="border-border bg-card shadow-sm">
+                            <CardContent className="flex items-center justify-between p-5">
+                                <div>
+                                    <p className="text-xs font-medium text-muted-foreground">
+                                        Dalam Penanganan
+                                    </p>
+                                    <p className="mt-1 font-display text-2xl font-bold text-foreground">
+                                        {(
+                                            summary?.in_progress ?? 0
+                                        ).toLocaleString('id-ID')}
+                                    </p>
+                                </div>
+                                <Clock
+                                    className="size-6 text-secondary"
+                                    aria-hidden="true"
+                                />
+                            </CardContent>
+                        </Card>
+                    </div>
+                )}
 
                 {/* Category & District */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

@@ -36,6 +36,9 @@ export default defineConfig({
                     if (id.includes('/axios/')) {
                         return 'vendor-http';
                     }
+                    if (id.includes('/@supabase/')) {
+                        return 'vendor-supabase';
+                    }
                     return undefined;
                 },
             },

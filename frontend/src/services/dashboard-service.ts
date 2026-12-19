@@ -56,16 +56,22 @@ export type SuperAdminDashboardData = {
 };
 
 export async function fetchCitizenDashboard(): Promise<CitizenDashboardData> {
-    const res = await api.get<{ data: CitizenDashboardData }>(
+    const res = await api.get<{ data?: CitizenDashboardData }>(
         '/dashboard/citizen',
     );
+    if (!res.data?.data || !Array.isArray(res.data.data.complaints)) {
+        throw new Error('Respons dashboard masyarakat tidak valid.');
+    }
     return res.data.data;
 }
 
 export async function fetchOfficerDashboard(): Promise<OfficerDashboardData> {
-    const res = await api.get<{ data: OfficerDashboardData }>(
+    const res = await api.get<{ data?: OfficerDashboardData }>(
         '/dashboard/officer',
     );
+    if (!res.data?.data || !Array.isArray(res.data.data.complaints)) {
+        throw new Error('Respons dashboard petugas tidak valid.');
+    }
     return res.data.data;
 }
 
@@ -86,7 +92,12 @@ export async function updateComplaintStatus(
 }
 
 export async function fetchAdminDashboard(): Promise<AdminDashboardData> {
-    const res = await api.get<{ data: AdminDashboardData }>('/dashboard/admin');
+    const res = await api.get<{ data?: AdminDashboardData }>(
+        '/dashboard/admin',
+    );
+    if (!res.data?.data || !Array.isArray(res.data.data.complaints)) {
+        throw new Error('Respons dashboard admin tidak valid.');
+    }
     return res.data.data;
 }
 
@@ -94,16 +105,22 @@ export async function assignComplaintDepartment(
     complaintId: number,
     departmentId: number,
 ): Promise<Complaint> {
-    const res = await api.post<{ data: Complaint }>(
+    const res = await api.post<{ data?: Complaint }>(
         `/admin/complaints/${complaintId}/assign`,
         { department_id: departmentId },
     );
+    if (!res.data?.data) {
+        throw new Error('Respons distribusi laporan tidak valid.');
+    }
     return res.data.data;
 }
 
 export async function fetchSuperAdminDashboard(): Promise<SuperAdminDashboardData> {
-    const res = await api.get<{ data: SuperAdminDashboardData }>(
+    const res = await api.get<{ data?: SuperAdminDashboardData }>(
         '/dashboard/super-admin',
     );
+    if (!res.data?.data || !Array.isArray(res.data.data.settings)) {
+        throw new Error('Respons dashboard super admin tidak valid.');
+    }
     return res.data.data;
 }

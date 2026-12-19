@@ -16,10 +16,14 @@ import {
     TrendingUp,
     Zap,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ComplaintCard } from '@/components/features/complaint-card';
-import { EmptyState } from '@/components/features/state-feedback';
+import {
+    EmptyState,
+    ErrorState,
+    LoadingState,
+} from '@/components/features/state-feedback';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -30,120 +34,6 @@ import {
     type PublicSummary,
 } from '@/services/complaint-service';
 import type { Complaint } from '@/types';
-
-const SAMPLE_RECENT_COMPLAINTS: Complaint[] = [
-    {
-        id: 1,
-        ticket_number: 'LPR-202604-000089',
-        title: 'Pohon Tumbang Menutup Sebagian Badan Jalan A. P. Pettarani',
-        description:
-            'Pohon berukuran besar tumbang akibat angin kencang dan menutup jalur lambat arah selatan.',
-        status: 'in_progress',
-        urgency: 'critical',
-        channel: 'web',
-        is_anonymous: false,
-        is_overdue: false,
-        sla_due_at: null,
-        submitted_at: '2026-04-18T08:15:00+08:00',
-        verified_at: '2026-04-18T08:30:00+08:00',
-        resolved_at: null,
-        rating: null,
-        rating_feedback: null,
-        duplicate_of_id: null,
-        category: {
-            id: 1,
-            department_id: 1,
-            name: 'Jalan & Jembatan',
-            slug: 'jalan-jembatan',
-            description: null,
-            icon: null,
-            default_urgency: 'high',
-            is_active: true,
-        },
-        location: {
-            id: 1,
-            complaint_id: 1,
-            region_id: null,
-            latitude: -5.1476,
-            longitude: 119.4327,
-            address_text: 'Jl. A. P. Pettarani, Panakkukang',
-        },
-    },
-    {
-        id: 2,
-        ticket_number: 'LPR-202604-000084',
-        title: 'Saluran Drainase Tersumbat Menimbulkan Genangan di Jl. Perintis',
-        description:
-            'Air meluap ke badan jalan setiap hujan deras karena saluran tertutup sedimen.',
-        status: 'on_hold',
-        urgency: 'high',
-        channel: 'whatsapp',
-        is_anonymous: true,
-        is_overdue: false,
-        sla_due_at: null,
-        submitted_at: '2026-04-17T14:20:00+08:00',
-        verified_at: '2026-04-17T16:00:00+08:00',
-        resolved_at: null,
-        rating: null,
-        rating_feedback: null,
-        duplicate_of_id: null,
-        category: {
-            id: 2,
-            department_id: 2,
-            name: 'Drainase & Banjir',
-            slug: 'drainase-banjir',
-            description: null,
-            icon: null,
-            default_urgency: 'high',
-            is_active: true,
-        },
-        location: {
-            id: 2,
-            complaint_id: 2,
-            region_id: null,
-            latitude: -5.1342,
-            longitude: 119.4882,
-            address_text: 'Jl. Perintis Kemerdekaan KM 9, Tamalanrea',
-        },
-    },
-    {
-        id: 3,
-        ticket_number: 'LPR-202604-000078',
-        title: 'Lampu Penerangan Jalan Umum Padam di Sekitar Jl. Penghibur',
-        description:
-            'Beberapa titik lampu jalan padam total sejak 2 malam terakhir.',
-        status: 'resolved',
-        urgency: 'medium',
-        channel: 'telegram',
-        is_anonymous: false,
-        is_overdue: false,
-        sla_due_at: null,
-        submitted_at: '2026-04-15T19:45:00+08:00',
-        verified_at: '2026-04-15T21:00:00+08:00',
-        resolved_at: '2026-04-16T17:10:00+08:00',
-        rating: 5,
-        rating_feedback: 'Cepat ditangani oleh petugas.',
-        duplicate_of_id: null,
-        category: {
-            id: 3,
-            department_id: 3,
-            name: 'Lampu Jalan (PJU)',
-            slug: 'lampu-jalan',
-            description: null,
-            icon: null,
-            default_urgency: 'medium',
-            is_active: true,
-        },
-        location: {
-            id: 3,
-            complaint_id: 3,
-            region_id: null,
-            latitude: -5.1436,
-            longitude: 119.4071,
-            address_text: 'Jl. Penghibur, Ujung Pandang',
-        },
-    },
-];
 
 const POPULAR_CATEGORIES = [
     {
@@ -173,26 +63,30 @@ export default function HomePage() {
     const [ticketQuery, setTicketQuery] = useState('');
     const [searchFeedback, setSearchFeedback] = useState<string | null>(null);
     const [summary, setSummary] = useState<PublicSummary | null>(null);
-    const [recentComplaints, setRecentComplaints] = useState<Complaint[]>(
-        SAMPLE_RECENT_COMPLAINTS,
-    );
+    const [recentComplaints, setRecentComplaints] = useState<Complaint[]>([]);
+    const [loadingData, setLoadingData] = useState(true);
+    const [loadError, setLoadError] = useState(false);
+
+    const loadHomeData = useCallback(async () => {
+        setLoadingData(true);
+        setLoadError(false);
+        try {
+            const [sum, items] = await Promise.all([
+                fetchPublicSummary(),
+                fetchPublicComplaints(),
+            ]);
+            setSummary(sum);
+            setRecentComplaints(items.slice(0, 3));
+        } catch {
+            setLoadError(true);
+        } finally {
+            setLoadingData(false);
+        }
+    }, []);
 
     useEffect(() => {
-        void fetchPublicSummary()
-            .then(setSummary)
-            .catch(() => {
-                // Keep fallback display when API is not running
-            });
-        void fetchPublicComplaints()
-            .then((items) => {
-                if (items.length > 0) {
-                    setRecentComplaints(items.slice(0, 3));
-                }
-            })
-            .catch(() => {
-                // Keep fallback display when API is not running
-            });
-    }, []);
+        void loadHomeData();
+    }, [loadHomeData]);
 
     function handleTicketSearch(e: React.FormEvent) {
         e.preventDefault();
@@ -359,8 +253,8 @@ export default function HomePage() {
                                 Transparansi Kinerja Real-Time
                             </h2>
                             <p className="mt-1 text-sm text-muted-foreground">
-                                Ringkasan penanganan laporan warga Kota Makassar
-                                *(data contoh sebelum terhubung API)*.
+                                Ringkasan penanganan laporan warga Kota
+                                Makassar.
                             </p>
                         </div>
                         <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground sm:self-auto">
@@ -385,11 +279,13 @@ export default function HomePage() {
                                 </div>
                                 <div>
                                     <p className="font-display text-3xl font-bold text-foreground">
-                                        {summary
-                                            ? summary.total.toLocaleString(
-                                                  'id-ID',
-                                              )
-                                            : '12.480'}
+                                        {loadingData
+                                            ? '...'
+                                            : summary
+                                              ? summary.total.toLocaleString(
+                                                    'id-ID',
+                                                )
+                                              : '-'}
                                     </p>
                                     <p className="mt-1 flex items-center gap-1 text-xs font-medium text-primary">
                                         <TrendingUp
@@ -417,11 +313,13 @@ export default function HomePage() {
                                 </div>
                                 <div>
                                     <p className="font-display text-3xl font-bold text-foreground">
-                                        {summary
-                                            ? summary.in_progress.toLocaleString(
-                                                  'id-ID',
-                                              )
-                                            : '318'}
+                                        {loadingData
+                                            ? '...'
+                                            : summary
+                                              ? summary.in_progress.toLocaleString(
+                                                    'id-ID',
+                                                )
+                                              : '-'}
                                     </p>
                                     <p className="mt-1 text-xs text-muted-foreground">
                                         Sedang ditindaklanjuti petugas
@@ -445,11 +343,13 @@ export default function HomePage() {
                                 </div>
                                 <div>
                                     <p className="font-display text-3xl font-bold text-foreground">
-                                        {summary
-                                            ? summary.resolved.toLocaleString(
-                                                  'id-ID',
-                                              )
-                                            : '11.940'}
+                                        {loadingData
+                                            ? '...'
+                                            : summary
+                                              ? summary.resolved.toLocaleString(
+                                                    'id-ID',
+                                                )
+                                              : '-'}
                                     </p>
                                     <p className="mt-1 text-xs font-medium text-primary">
                                         95,6% tingkat penyelesaian
@@ -621,7 +521,11 @@ export default function HomePage() {
                         </Button>
                     </div>
 
-                    {recentComplaints.length === 0 ? (
+                    {loadingData ? (
+                        <LoadingState rows={3} />
+                    ) : loadError ? (
+                        <ErrorState onRetry={() => void loadHomeData()} />
+                    ) : recentComplaints.length === 0 ? (
                         <EmptyState
                             title="Belum ada laporan"
                             description="Jadilah warga pertama yang melaporkan masalah di sekitar Anda."
