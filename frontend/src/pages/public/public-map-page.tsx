@@ -1,8 +1,15 @@
-import { ExternalLink, Filter, MapPin, Navigation, Search } from 'lucide-react';
+import {
+    CheckCircle2,
+    ExternalLink,
+    Filter,
+    MapPin,
+    Navigation,
+    Search,
+    ThumbsUp,
+} from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ComplaintBadge } from '@/components/features/complaint-badge';
-import { ComplaintCard } from '@/components/features/complaint-card';
 import { LeafletMap } from '@/components/features/leaflet-map';
 import {
     EmptyState,
@@ -20,6 +27,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import PublicLayout from '@/layouts/public-layout';
+import { formatIndonesianDateTime } from '@/lib/complaint-constants';
 import { cn } from '@/lib/utils';
 import { fetchMapLocations } from '@/services/complaint-service';
 import type { Complaint, ComplaintStatus } from '@/types';
@@ -42,6 +50,16 @@ export default function PublicMapPage() {
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState(false);
     const [selectedId, setSelectedId] = useState<number | null>(null);
+    const [supportedIds, setSupportedIds] = useState<Record<number, boolean>>(
+        {},
+    );
+
+    function toggleSupport(id: number) {
+        setSupportedIds((prev) => ({
+            ...prev,
+            [id]: !prev[id],
+        }));
+    }
 
     const loadMap = useCallback(async () => {
         setLoading(true);
@@ -192,32 +210,146 @@ export default function PublicMapPage() {
                             />
                         ) : (
                             <div className="space-y-3">
-                                {filtered.map((item) => (
-                                    <div
-                                        key={item.id}
-                                        onClick={() => setSelectedId(item.id)}
-                                        role="button"
-                                        tabIndex={0}
-                                        onKeyDown={(e) => {
-                                            if (
-                                                e.key === 'Enter' ||
-                                                e.key === ' '
-                                            ) {
-                                                e.preventDefault();
-                                                setSelectedId(item.id);
+                                {filtered.map((item) => {
+                                    const isSelected = selected?.id === item.id;
+                                    const isSupported = Boolean(
+                                        supportedIds[item.id],
+                                    );
+                                    const baseSupport =
+                                        (
+                                            item as Complaint & {
+                                                support_count?: number;
                                             }
-                                        }}
-                                        className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                    >
-                                        <ComplaintCard
-                                            complaint={item}
+                                        ).support_count ?? 0;
+                                    const supportCount =
+                                        baseSupport + (isSupported ? 1 : 0);
+
+                                    return (
+                                        <article
+                                            key={item.id}
+                                            onClick={() =>
+                                                setSelectedId(item.id)
+                                            }
+                                            role="button"
+                                            tabIndex={0}
+                                            onKeyDown={(e) => {
+                                                if (
+                                                    e.key === 'Enter' ||
+                                                    e.key === ' '
+                                                ) {
+                                                    e.preventDefault();
+                                                    setSelectedId(item.id);
+                                                }
+                                            }}
                                             className={cn(
-                                                selected?.id === item.id &&
-                                                    'border-2 border-primary',
+                                                'cursor-pointer space-y-2.5 rounded-xl border bg-card p-4 text-left shadow-xs transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                                                isSelected
+                                                    ? 'border-2 border-primary'
+                                                    : 'border-border',
                                             )}
-                                        />
-                                    </div>
-                                ))}
+                                        >
+                                            <div className="flex items-center justify-between gap-2">
+                                                <ComplaintBadge
+                                                    type="urgency"
+                                                    value={item.urgency}
+                                                />
+                                                <span className="text-xs text-muted-foreground">
+                                                    {formatIndonesianDateTime(
+                                                        item.submitted_at,
+                                                    )}
+                                                </span>
+                                            </div>
+
+                                            <div className="flex items-start gap-3">
+                                                {item.attachments?.[0]?.url && (
+                                                    <img
+                                                        src={
+                                                            item.attachments[0]
+                                                                .url
+                                                        }
+                                                        alt={
+                                                            item.attachments[0]
+                                                                .caption ??
+                                                            item.title
+                                                        }
+                                                        className="size-16 shrink-0 rounded-lg border border-border object-cover"
+                                                    />
+                                                )}
+                                                <div className="min-w-0 flex-1 space-y-1">
+                                                    <h3 className="font-display text-sm font-bold leading-snug text-foreground">
+                                                        {item.title}
+                                                    </h3>
+
+                                                    <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                                                        {item.description}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                                <MapPin
+                                                    className="size-3.5 shrink-0 text-primary"
+                                                    aria-hidden="true"
+                                                />
+                                                <span className="truncate">
+                                                    {item.location
+                                                        ?.address_text ??
+                                                        'Kota Makassar'}{' '}
+                                                    • {supportCount} warga
+                                                    mendukung
+                                                </span>
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-2.5 pt-1">
+                                                <Button
+                                                    asChild
+                                                    variant="outline"
+                                                    onClick={(e) =>
+                                                        e.stopPropagation()
+                                                    }
+                                                    className="min-h-[40px] border-primary font-semibold text-primary hover:bg-primary/5"
+                                                >
+                                                    <Link
+                                                        to={`/lacak?q=${encodeURIComponent(item.ticket_number)}`}
+                                                    >
+                                                        Lihat Detail
+                                                    </Link>
+                                                </Button>
+
+                                                <Button
+                                                    type="button"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        toggleSupport(item.id);
+                                                    }}
+                                                    className={cn(
+                                                        'min-h-[40px] gap-1.5 font-semibold shadow-xs transition-colors',
+                                                        isSupported
+                                                            ? 'bg-primary text-primary-foreground hover:bg-primary-hover'
+                                                            : 'bg-[#FEA619] text-[#2A1700] hover:bg-[#F59E0B]',
+                                                    )}
+                                                >
+                                                    {isSupported ? (
+                                                        <CheckCircle2
+                                                            className="size-4"
+                                                            aria-hidden="true"
+                                                        />
+                                                    ) : (
+                                                        <ThumbsUp
+                                                            className="size-4"
+                                                            aria-hidden="true"
+                                                        />
+                                                    )}
+                                                    <span>
+                                                        {isSupported
+                                                            ? `Disetujui (${supportCount})`
+                                                            : `Dukung (${supportCount})`}
+                                                    </span>
+                                                </Button>
+                                            </div>
+                                        </article>
+                                    );
+                                })}
                             </div>
                         )}
                     </div>

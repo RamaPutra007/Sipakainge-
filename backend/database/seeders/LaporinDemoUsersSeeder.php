@@ -17,6 +17,9 @@ class LaporinDemoUsersSeeder extends Seeder
     public function run(): void
     {
         $dpu = Department::query()->where('code', 'DPU')->first();
+        $dlh = Department::query()->where('code', 'DLH')->first();
+        $dishub = Department::query()->where('code', 'DISHUB')->first();
+        $diskominfo = Department::query()->where('code', 'DISKOMINFO')->first();
 
         $users = [
             [
@@ -30,6 +33,36 @@ class LaporinDemoUsersSeeder extends Seeder
                 'name' => 'Petugas DPU Makassar',
                 'role' => RoleName::Officer,
                 'department_id' => $dpu?->id,
+            ],
+            [
+                'email' => 'ahmad.fauzi@laporin.test',
+                'name' => 'Ahmad Fauzi',
+                'role' => RoleName::Officer,
+                'department_id' => $dpu?->id,
+            ],
+            [
+                'email' => 'siti.rahmawati@laporin.test',
+                'name' => 'Siti Rahmawati',
+                'role' => RoleName::Officer,
+                'department_id' => $dlh?->id ?? $dpu?->id,
+            ],
+            [
+                'email' => 'andi.pratama@laporin.test',
+                'name' => 'Andi Pratama',
+                'role' => RoleName::Officer,
+                'department_id' => $dishub?->id ?? $dpu?->id,
+            ],
+            [
+                'email' => 'budi.santoso@laporin.test',
+                'name' => 'Budi Santoso',
+                'role' => RoleName::Officer,
+                'department_id' => $dpu?->id,
+            ],
+            [
+                'email' => 'nurul.hidayah@laporin.test',
+                'name' => 'Nurul Hidayah',
+                'role' => RoleName::Officer,
+                'department_id' => $diskominfo?->id ?? $dpu?->id,
             ],
             [
                 'email' => 'admin@laporin.test',

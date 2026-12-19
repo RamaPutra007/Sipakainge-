@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Enums\AttachmentType;
 use App\Enums\ComplaintChannel;
 use App\Enums\ComplaintStatus;
 use App\Models\Complaint;
@@ -17,10 +18,6 @@ class LaporinSampleComplaintsSeeder extends Seeder
      */
     public function run(): void
     {
-        if (Complaint::query()->exists()) {
-            return;
-        }
-
         $categories = ComplaintCategory::query()->get()->keyBy('slug');
 
         $samples = [
@@ -38,6 +35,8 @@ class LaporinSampleComplaintsSeeder extends Seeder
                 'address' => 'Jl. A. P. Pettarani, Panakkukang, Makassar',
                 'note' => 'Tim Reaksi Cepat Bina Marga sedang melakukan penambalan aspal.',
                 'reason' => null,
+                'photo' => '/images/complaints/jalan-berlubang.png',
+                'photo_caption' => 'Foto kondisi jalan berlubang di Jl. A. P. Pettarani',
             ],
             [
                 'ticket_number' => 'LPR-202612-000084',
@@ -53,6 +52,8 @@ class LaporinSampleComplaintsSeeder extends Seeder
                 'address' => 'Jl. Boulevard, Panakkukang, Makassar',
                 'note' => 'Penanganan sementara ditunda menunggu jadwal armada penyedot lumpur (vactor).',
                 'reason' => 'Armada vactor sedang menyelesaikan penyedotan darurat di Kecamatan Biringkanaya.',
+                'photo' => '/images/complaints/jalan-berlubang.png',
+                'photo_caption' => 'Foto genangan dan kondisi saluran di Jl. Boulevard',
             ],
             [
                 'ticket_number' => 'LPR-202612-000078',
@@ -68,6 +69,8 @@ class LaporinSampleComplaintsSeeder extends Seeder
                 'address' => 'Jl. Penghibur, Ujung Pandang, Makassar',
                 'note' => 'Penggantian MCB panel dan 4 unit lampu LED selesai dilakukan.',
                 'reason' => null,
+                'photo' => '/images/complaints/lampu-padam.png',
+                'photo_caption' => 'Foto tiang lampu PJU padam di Jl. Penghibur',
             ],
             [
                 'ticket_number' => 'LPR-202612-000092',
@@ -83,10 +86,37 @@ class LaporinSampleComplaintsSeeder extends Seeder
                 'address' => 'Jl. Perintis Kemerdekaan KM 9, Tamalanrea, Makassar',
                 'note' => 'Laporan terverifikasi dan diteruskan ke Dinas Lingkungan Hidup.',
                 'reason' => null,
+                'photo' => '/images/complaints/sampah-menumpuk.png',
+                'photo_caption' => 'Foto tumpukan sampah di Jl. Perintis Kemerdekaan KM 9',
             ],
         ];
 
+        $alreadyHasComplaints = Complaint::query()->exists();
+
         foreach ($samples as $index => $item) {
+            $existing = Complaint::query()
+                ->where('ticket_number', $item['ticket_number'])
+                ->first();
+
+            if ($existing !== null) {
+                if (! $existing->attachments()->exists()) {
+                    $existing->attachments()->create([
+                        'type' => AttachmentType::ComplaintEvidence,
+                        'disk' => 'public_web',
+                        'path' => $item['photo'],
+                        'mime_type' => 'image/png',
+                        'size_bytes' => 0,
+                        'caption' => $item['photo_caption'],
+                    ]);
+                }
+
+                continue;
+            }
+
+            if ($alreadyHasComplaints) {
+                continue;
+            }
+
             $category = $categories->get($item['category_slug']);
             if ($category === null) {
                 continue;
@@ -116,6 +146,15 @@ class LaporinSampleComplaintsSeeder extends Seeder
                 'public_latitude' => $item['is_anonymous'] ? round($item['lat'], 3) : $item['lat'],
                 'public_longitude' => $item['is_anonymous'] ? round($item['lng'], 3) : $item['lng'],
                 'address_text' => $item['address'],
+            ]);
+
+            $complaint->attachments()->create([
+                'type' => AttachmentType::ComplaintEvidence,
+                'disk' => 'public_web',
+                'path' => $item['photo'],
+                'mime_type' => 'image/png',
+                'size_bytes' => 0,
+                'caption' => $item['photo_caption'],
             ]);
 
             $complaint->histories()->create([

@@ -1,19 +1,21 @@
 import {
-    Activity,
     BarChart3,
-    Bell,
+    BookOpen,
     Building2,
+    CheckCircle2,
     ClipboardList,
-    Copy,
     FileText,
+    Globe,
+    History,
+    Inbox,
     LayoutDashboard,
     LogOut,
+    Map,
     MapPin,
-    Plug,
-    Search,
     Settings,
     ShieldAlert,
     ShieldCheck,
+    User,
     UserCheck,
     Users,
 } from 'lucide-react';
@@ -46,93 +48,93 @@ type StaffMenuItem = {
 const ROLE_MENUS: Record<Exclude<RoleName, 'citizen'>, StaffMenuItem[]> = {
     officer: [
         {
-            label: 'Dashboard Petugas',
-            href: '/officer',
-            icon: LayoutDashboard,
-        },
-        {
             label: 'Tugas Saya',
-            href: '/officer?tab=tugas-saya',
+            href: '/officer',
             icon: ClipboardList,
         },
         {
-            label: 'Detail Penanganan',
-            href: '/officer?tab=detail-penanganan',
-            icon: FileText,
+            label: 'Peta Rute',
+            href: '/officer?tab=peta',
+            icon: Map,
         },
         {
-            label: 'Peta Tugas',
-            href: '/peta',
-            icon: MapPin,
+            label: 'Riwayat Selesai',
+            href: '/officer?tab=riwayat',
+            icon: CheckCircle2,
         },
         {
-            label: 'Notifikasi',
-            href: '/officer?tab=notifikasi',
-            icon: Bell,
+            label: 'Panduan Lapangan',
+            href: '/officer?tab=panduan',
+            icon: BookOpen,
         },
     ],
     admin: [
         {
-            label: 'Dashboard Admin',
+            label: 'Dasbor',
             href: '/admin',
             icon: LayoutDashboard,
         },
         {
-            label: 'Semua Laporan',
-            href: '/admin?tab=semua-laporan',
-            icon: FileText,
+            label: 'Laporan Masuk',
+            href: '/admin?tab=laporan-masuk',
+            icon: Inbox,
         },
         {
-            label: 'Distribusi',
-            href: '/admin?tab=distribusi',
-            icon: Building2,
-        },
-        {
-            label: 'Duplikat',
-            href: '/admin?tab=duplikat',
-            icon: Copy,
-        },
-        {
-            label: 'Kelola Petugas',
-            href: '/admin?tab=kelola-petugas',
+            label: 'Penugasan',
+            href: '/admin?tab=penugasan',
             icon: UserCheck,
         },
         {
-            label: 'Kelola Kategori/Instansi',
-            href: '/admin?tab=kategori-instansi',
-            icon: Settings,
+            label: 'Peta Wilayah',
+            href: '/peta',
+            icon: MapPin,
         },
         {
-            label: 'Audit Log',
-            href: '/admin?tab=audit-log',
-            icon: Activity,
+            label: 'Analitik',
+            href: '/admin?tab=analitik',
+            icon: BarChart3,
+        },
+        {
+            label: 'Pengaturan',
+            href: '/admin?tab=pengaturan',
+            icon: Settings,
         },
     ],
     super_admin: [
         {
-            label: 'Dashboard Super Admin',
+            label: 'Overview Wilayah',
             href: '/superadmin',
-            icon: LayoutDashboard,
+            icon: Globe,
         },
         {
-            label: 'Kelola Admin dan Hak Akses',
-            href: '/superadmin?tab=kelola-admin',
+            label: 'Manajemen Instansi',
+            href: '/superadmin?tab=instansi',
+            icon: Building2,
+        },
+        {
+            label: 'Manajemen Pengguna dan Role',
+            href: '/superadmin?tab=pengguna-role',
             icon: Users,
         },
         {
+            label: 'Semua Laporan',
+            href: '/superadmin?tab=semua-laporan',
+            icon: FileText,
+        },
+        {
+            label: 'Analitik dan Performa',
+            href: '/superadmin?tab=analitik',
+            icon: BarChart3,
+        },
+        {
+            label: 'Log Aktivitas',
+            href: '/superadmin?tab=log-aktivitas',
+            icon: History,
+        },
+        {
             label: 'Konfigurasi Sistem',
-            href: '/superadmin?tab=konfigurasi-sistem',
+            href: '/superadmin?tab=konfigurasi',
             icon: Settings,
-        },
-        {
-            label: 'Integrasi',
-            href: '/superadmin?tab=integrasi',
-            icon: Plug,
-        },
-        {
-            label: 'Keamanan dan Aktivitas',
-            href: '/superadmin?tab=keamanan-aktivitas',
-            icon: ShieldCheck,
         },
     ],
 };
@@ -326,11 +328,13 @@ export default function StaffLayout({
                             <Link
                                 to="/officer"
                                 aria-current={
-                                    pathname === '/officer' ? 'page' : undefined
+                                    pathname === '/officer' && !search
+                                        ? 'page'
+                                        : undefined
                                 }
                                 className={cn(
                                     'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
-                                    pathname === '/officer'
+                                    pathname === '/officer' && !search
                                         ? 'font-semibold text-primary'
                                         : 'text-muted-foreground hover:text-primary',
                                 )}
@@ -339,6 +343,7 @@ export default function StaffLayout({
                                     className={cn(
                                         'flex items-center justify-center rounded-full px-3 py-0.5',
                                         pathname === '/officer' &&
+                                            !search &&
                                             'bg-primary/10 text-primary',
                                     )}
                                 >
@@ -348,25 +353,52 @@ export default function StaffLayout({
                                     />
                                 </span>
                                 <span className="text-[11px] leading-tight">
-                                    Tugas
+                                    Tugas Saya
                                 </span>
                             </Link>
                             <Link
-                                to="/peta"
-                                className="flex min-h-[44px] flex-col items-center justify-center gap-1 text-muted-foreground transition-colors hover:text-primary"
+                                to="/officer?tab=peta"
+                                className={cn(
+                                    'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                    search.includes('tab=peta')
+                                        ? 'font-semibold text-primary'
+                                        : 'text-muted-foreground hover:text-primary',
+                                )}
                             >
-                                <MapPin className="size-5" aria-hidden="true" />
+                                <Map className="size-5" aria-hidden="true" />
                                 <span className="text-[11px] font-medium leading-tight">
-                                    Peta
+                                    Peta Wilayah
                                 </span>
                             </Link>
                             <Link
-                                to="/lacak"
-                                className="flex min-h-[44px] flex-col items-center justify-center gap-1 text-muted-foreground transition-colors hover:text-primary"
+                                to="/officer?tab=riwayat"
+                                className={cn(
+                                    'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                    search.includes('tab=riwayat')
+                                        ? 'font-semibold text-primary'
+                                        : 'text-muted-foreground hover:text-primary',
+                                )}
                             >
-                                <Search className="size-5" aria-hidden="true" />
+                                <History
+                                    className="size-5"
+                                    aria-hidden="true"
+                                />
                                 <span className="text-[11px] font-medium leading-tight">
-                                    Lacak
+                                    Riwayat
+                                </span>
+                            </Link>
+                            <Link
+                                to="/officer?tab=profil"
+                                className={cn(
+                                    'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                    search.includes('tab=profil')
+                                        ? 'font-semibold text-primary'
+                                        : 'text-muted-foreground hover:text-primary',
+                                )}
+                            >
+                                <User className="size-5" aria-hidden="true" />
+                                <span className="text-[11px] font-medium leading-tight">
+                                    Profil
                                 </span>
                             </Link>
                         </>
@@ -393,37 +425,37 @@ export default function StaffLayout({
                                             'bg-primary/10 text-primary',
                                     )}
                                 >
-                                    <BarChart3
+                                    <LayoutDashboard
                                         className="size-5"
                                         aria-hidden="true"
                                     />
                                 </span>
                                 <span className="text-[11px] leading-tight">
-                                    Antrean
+                                    Dasbor
                                 </span>
                             </Link>
                             <Link
-                                to="/officer"
+                                to="/admin?tab=laporan-masuk"
                                 className="flex min-h-[44px] flex-col items-center justify-center gap-1 text-muted-foreground transition-colors hover:text-primary"
                             >
-                                <ClipboardList
+                                <Inbox
                                     className="size-5"
                                     aria-hidden="true"
                                 />
                                 <span className="text-[11px] font-medium leading-tight">
-                                    Petugas
+                                    Laporan
                                 </span>
                             </Link>
                             <Link
-                                to="/admin?tab=audit-log"
+                                to="/peta"
                                 className="flex min-h-[44px] flex-col items-center justify-center gap-1 text-muted-foreground transition-colors hover:text-primary"
                             >
-                                <Activity
+                                <MapPin
                                     className="size-5"
                                     aria-hidden="true"
                                 />
                                 <span className="text-[11px] font-medium leading-tight">
-                                    Audit
+                                    Peta
                                 </span>
                             </Link>
                         </>
@@ -488,16 +520,18 @@ export default function StaffLayout({
                         </>
                     )}
 
-                    <button
-                        type="button"
-                        onClick={() => setLogoutOpen(true)}
-                        className="flex min-h-[44px] flex-col items-center justify-center gap-1 text-destructive transition-colors hover:opacity-80"
-                    >
-                        <LogOut className="size-5" aria-hidden="true" />
-                        <span className="text-[11px] font-medium leading-tight">
-                            Keluar
-                        </span>
-                    </button>
+                    {effectiveRole !== 'officer' && (
+                        <button
+                            type="button"
+                            onClick={() => setLogoutOpen(true)}
+                            className="flex min-h-[44px] flex-col items-center justify-center gap-1 text-destructive transition-colors hover:opacity-80"
+                        >
+                            <LogOut className="size-5" aria-hidden="true" />
+                            <span className="text-[11px] font-medium leading-tight">
+                                Keluar
+                            </span>
+                        </button>
+                    )}
                 </div>
             </nav>
 

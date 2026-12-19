@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Models\Complaint;
+use App\Models\ComplaintAttachment;
 use App\Models\ComplaintHistory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -51,6 +52,10 @@ class ComplaintResource extends JsonResource
                 'name' => $this->department->name,
                 'code' => $this->department->code,
             ] : null),
+            'assigned_officer' => $this->whenLoaded('assignedOfficer', fn (): ?array => $this->assignedOfficer ? [
+                'id' => $this->assignedOfficer->id,
+                'name' => $this->assignedOfficer->name,
+            ] : null),
             'location' => $this->whenLoaded('location', fn (): ?array => $this->location ? [
                 'id' => $this->location->id,
                 'latitude' => $this->is_anonymous
@@ -75,6 +80,18 @@ class ComplaintResource extends JsonResource
                         'reason' => $h->reason,
                         'estimated_follow_up_at' => $h->estimated_follow_up_at?->toIso8601String(),
                         'created_at' => $h->created_at->toIso8601String(),
+                    ])
+                    ->all();
+            }),
+            'attachments' => $this->whenLoaded('attachments', function (): array {
+                return $this->attachments
+                    ->map(fn (ComplaintAttachment $a): array => [
+                        'id' => $a->id,
+                        'type' => $a->type->value,
+                        'url' => str_starts_with($a->path, '/') || str_starts_with($a->path, 'http')
+                            ? $a->path
+                            : '/storage/'.ltrim($a->path, '/'),
+                        'caption' => $a->caption,
                     ])
                     ->all();
             }),

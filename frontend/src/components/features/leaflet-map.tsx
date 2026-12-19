@@ -255,6 +255,7 @@ export function LeafletMap(props: LeafletMapProps) {
                     animate: true,
                     duration: 0.65,
                 });
+                marker.openPopup();
             }
         }
     }, [

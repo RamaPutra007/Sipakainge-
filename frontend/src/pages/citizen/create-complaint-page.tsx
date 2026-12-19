@@ -1,13 +1,14 @@
 import axios from 'axios';
 import {
     AlertCircle,
+    AlertTriangle,
     ArrowLeft,
     ArrowRight,
     CheckCircle2,
     Construction,
     Copy,
-    Droplets,
     ExternalLink,
+    LayoutGrid,
     Lightbulb,
     LocateFixed,
     MapPin,
@@ -15,12 +16,12 @@ import {
     Save,
     Search,
     Send,
+    Shield,
     ShieldCheck,
     Trash2,
-    Trees,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ComplaintBadge } from '@/components/features/complaint-badge';
 import { LeafletMap } from '@/components/features/leaflet-map';
@@ -84,14 +85,335 @@ const FALLBACK_CATEGORIES: ComplaintCategory[] = [
     },
 ];
 
-const CATEGORY_ICONS: Record<string, typeof Construction> = {
-    construction: Construction,
-    droplets: Droplets,
-    lightbulb: Lightbulb,
-    'trash-2': Trash2,
+type QuickProblemTemplate = {
+    label: string;
+    title: string;
+    description: string;
+    urgency: ComplaintUrgency;
 };
 
+const CATEGORY_QUICK_TEMPLATES: Record<string, QuickProblemTemplate[]> = {
+    jalan: [
+        {
+            label: 'Jalan berlubang',
+            title: 'Jalan berlubang parah membahayakan pengendara',
+            description:
+                'Terdapat lubang cukup dalam dan lebar di badan jalan yang membahayakan pengendara roda dua maupun roda empat, terutama saat malam hari atau hujan.',
+            urgency: 'high',
+        },
+        {
+            label: 'Aspal rusak / terkelupas',
+            title: 'Permukaan aspal rusak dan terkelupas',
+            description:
+                'Kondisi aspal jalan rusak berat dan berkerikil sehingga menghambat arus lalu lintas dan rawan menyebabkan kecelakaan.',
+            urgency: 'medium',
+        },
+        {
+            label: 'Trotoar / gorong-gorong rusak',
+            title: 'Trotoar rusak dan penutup gorong-gorong amblas',
+            description:
+                'Penutup saluran di trotoar rusak atau berlubang sehingga membahayakan pejalan kaki di sekitar lokasi.',
+            urgency: 'high',
+        },
+    ],
+    drainase: [
+        {
+            label: 'Drainase tersumbat',
+            title: 'Saluran drainase tersumbat memicu genangan air',
+            description:
+                'Saluran drainase dipenuhi sedimen lumpur dan sampah sehingga air tidak mengalir lancar dan meluap ke jalan saat hujan.',
+            urgency: 'high',
+        },
+        {
+            label: 'Banjir / genangan tinggi',
+            title: 'Genangan air tinggi menggenangi akses jalan warga',
+            description:
+                'Air menggenangi badan jalan dan permukiman warga dengan ketinggian cukup mengganggu aktivitas serta berisiko merusak kendaraan.',
+            urgency: 'critical',
+        },
+        {
+            label: 'Gorong-gorong jebol',
+            title: 'Dinding saluran / gorong-gorong jebol',
+            description:
+                'Struktur beton saluran air mengalami keretakan atau jebol sehingga air merembes ke area sekitar.',
+            urgency: 'high',
+        },
+    ],
+    lampu: [
+        {
+            label: 'Lampu jalan padam',
+            title: 'Lampu penerangan jalan umum (PJU) padam total',
+            description:
+                'Lampu PJU di sepanjang ruas jalan ini padam total pada malam hari sehingga kondisi jalan gelap dan rawan kecelakaan maupun tindak kriminal.',
+            urgency: 'medium',
+        },
+        {
+            label: 'Tiang miring / kabel terjuntai',
+            title: 'Tiang PJU miring dan kabel listrik menjuntai',
+            description:
+                'Tiang lampu jalan tampak miring disertai kabel yang menjuntai rendah sehingga berpotensi membahayakan pengguna jalan.',
+            urgency: 'high',
+        },
+        {
+            label: 'Lampu berkedip / redup',
+            title: 'Lampu penerangan jalan berkedip dan sangat redup',
+            description:
+                'Penerangan jalan tidak stabil (berkedip-kedip) sehingga pencahayaan di sekitar lokasi tidak memadai saat malam hari.',
+            urgency: 'low',
+        },
+    ],
+    sampah: [
+        {
+            label: 'Sampah menumpuk',
+            title: 'Tumpukan sampah menumpuk belum terangkut',
+            description:
+                'Sampah rumah tangga menumpuk di pinggir jalan/TPS selama beberapa hari, menimbulkan bau menyengat dan mengganggu kenyamanan warga.',
+            urgency: 'medium',
+        },
+        {
+            label: 'TPS meluber ke jalan',
+            title: 'Bak sampah / TPS penuh hingga meluber ke badan jalan',
+            description:
+                'Kapasitas tempat penampungan sampah sudah penuh sehingga sampah berserakan ke badan jalan dan berpotensi menyumbat drainase.',
+            urgency: 'high',
+        },
+        {
+            label: 'Pembuangan sampah liar',
+            title: 'Pembuangan sampah liar di lahan kosong / bantaran saluran',
+            description:
+                'Terdapat tumpukan sampah liar yang dibuang sembarangan di area publik dan berisiko mencemari lingkungan sekitar.',
+            urgency: 'medium',
+        },
+    ],
+};
+
+function getTemplatesForCategory(
+    category?: ComplaintCategory,
+): QuickProblemTemplate[] {
+    if (!category) {
+        return CATEGORY_QUICK_TEMPLATES.jalan;
+    }
+    const key = `${category.slug} ${category.name}`.toLowerCase();
+    if (key.includes('drainase') || key.includes('banjir')) {
+        return CATEGORY_QUICK_TEMPLATES.drainase;
+    }
+    if (key.includes('lampu') || key.includes('pju')) {
+        return CATEGORY_QUICK_TEMPLATES.lampu;
+    }
+    if (key.includes('sampah') || key.includes('kebersihan')) {
+        return CATEGORY_QUICK_TEMPLATES.sampah;
+    }
+    return CATEGORY_QUICK_TEMPLATES.jalan;
+}
+
+type QuickCategoryPreset = {
+    key:
+        | 'infrastruktur'
+        | 'sampah'
+        | 'lalu-lintas'
+        | 'keamanan'
+        | 'penerangan'
+        | 'lainnya';
+    label: string;
+    icon: typeof Construction;
+    bg: string;
+    matchKeywords: string[];
+    defaultTitle: string;
+    defaultDescription: string;
+    defaultUrgency: ComplaintUrgency;
+};
+
+const QUICK_CATEGORIES: QuickCategoryPreset[] = [
+    {
+        key: 'infrastruktur',
+        label: 'Infrastruktur',
+        icon: Construction,
+        bg: 'bg-primary/10 text-primary',
+        matchKeywords: ['jalan', 'jembatan', 'infrastruktur', 'drainase'],
+        defaultTitle: 'Kerusakan jalan / infrastruktur umum di lokasi',
+        defaultDescription:
+            'Terdapat kerusakan infrastruktur (jalan berlubang / drainase tersumbat / trotoar rusak) yang mengganggu aktivitas dan membahayakan pengguna jalan.',
+        defaultUrgency: 'high',
+    },
+    {
+        key: 'sampah',
+        label: 'Sampah',
+        icon: Trash2,
+        bg: 'bg-green-100 text-green-700',
+        matchKeywords: ['sampah', 'kebersihan'],
+        defaultTitle: 'Tumpukan sampah menumpuk belum terangkut',
+        defaultDescription:
+            'Sampah menumpuk di area sekitar jalan/TPS selama beberapa hari, menimbulkan bau tidak sedap dan mengganggu kebersihan lingkungan warga.',
+        defaultUrgency: 'medium',
+    },
+    {
+        key: 'lalu-lintas',
+        label: 'Lalu Lintas',
+        icon: AlertTriangle,
+        bg: 'bg-amber-100 text-amber-700',
+        matchKeywords: ['lalu lintas', 'jalan', 'jembatan'],
+        defaultTitle: 'Gangguan lalu lintas / rambu jalan bermasalah',
+        defaultDescription:
+            'Terjadi kemacetan, rambu lalu lintas rusak/tertutup, atau hambatan di badan jalan yang mengganggu kelancaran serta keselamatan pengendara.',
+        defaultUrgency: 'high',
+    },
+    {
+        key: 'keamanan',
+        label: 'Keamanan',
+        icon: Shield,
+        bg: 'bg-red-100 text-red-700',
+        matchKeywords: ['keamanan', 'ketertiban', 'drainase', 'jalan'],
+        defaultTitle: 'Gangguan keamanan dan ketertiban lingkungan',
+        defaultDescription:
+            'Terdapat potensi gangguan keamanan/ketertiban umum di sekitar lokasi yang memerlukan peninjauan dan penanganan cepat petugas terkait.',
+        defaultUrgency: 'high',
+    },
+    {
+        key: 'penerangan',
+        label: 'Penerangan',
+        icon: Lightbulb,
+        bg: 'bg-sky-100 text-sky-700',
+        matchKeywords: ['lampu', 'pju', 'penerangan'],
+        defaultTitle: 'Lampu penerangan jalan umum (PJU) padam total',
+        defaultDescription:
+            'Lampu penerangan jalan umum di ruas jalan ini padam total pada malam hari sehingga kondisi jalan gelap dan rawan kecelakaan.',
+        defaultUrgency: 'medium',
+    },
+    {
+        key: 'lainnya',
+        label: 'Lainnya',
+        icon: LayoutGrid,
+        bg: 'bg-surface-container text-foreground',
+        matchKeywords: ['lainnya', 'umum'],
+        defaultTitle: 'Laporan fasilitas pelayanan publik memerlukan perbaikan',
+        defaultDescription:
+            'Terdapat permasalahan fasilitas publik di sekitar lokasi kejadian yang membutuhkan perhatian dan tindak lanjut dari instansi terkait.',
+        defaultUrgency: 'medium',
+    },
+];
+
 const URGENCIES: ComplaintUrgency[] = ['low', 'medium', 'high', 'critical'];
+
+const MAKASSAR_DISTRICTS = [
+    { label: 'Kec. Panakkukang, Kel. Masale', lat: -5.1582, lng: 119.4472 },
+    { label: 'Kec. Panakkukang, Kel. Pandang', lat: -5.1541, lng: 119.4422 },
+    { label: 'Kec. Rappocini, Kel. Banta-Bantaeng', lat: -5.1647, lng: 119.4316 },
+    { label: 'Kec. Rappocini, Kel. Gunung Sari', lat: -5.1745, lng: 119.4335 },
+    { label: 'Kec. Tamalanrea, Kel. Tamalanrea Jaya', lat: -5.1342, lng: 119.4875 },
+    { label: 'Kec. Tamalanrea, Kel. Buntusu', lat: -5.1298, lng: 119.5032 },
+    { label: 'Kec. Biringkanaya, Kel. Daya', lat: -5.1112, lng: 119.5125 },
+    { label: 'Kec. Biringkanaya, Kel. Sudiang', lat: -5.0868, lng: 119.5284 },
+    { label: 'Kec. Manggala, Kel. Antang', lat: -5.1642, lng: 119.4841 },
+    { label: 'Kec. Tamalate, Kel. Mannuruki', lat: -5.1764, lng: 119.4184 },
+    { label: 'Kec. Tamalate, Kel. Tanjung Merdeka', lat: -5.1752, lng: 119.3924 },
+    { label: 'Kec. Ujung Pandang, Kel. Losari', lat: -5.1436, lng: 119.4076 },
+    { label: 'Kec. Makassar, Kel. Maricaya', lat: -5.1489, lng: 119.4215 },
+    { label: 'Kec. Mamajang, Kel. Labuang Baji', lat: -5.1598, lng: 119.4142 },
+    { label: 'Kec. Mariso, Kel. Mattoangin', lat: -5.1618, lng: 119.4058 },
+    { label: 'Kec. Tallo, Kel. Kaluku Bodoa', lat: -5.1185, lng: 119.4368 },
+    { label: 'Kec. Wajo, Kel. Pattunuang', lat: -5.1295, lng: 119.4098 },
+    { label: 'Kec. Bontoala, Kel. Tompo Balang', lat: -5.1348, lng: 119.4265 },
+    { label: 'Kec. Ujung Tanah, Kel. Camba Berua', lat: -5.1114, lng: 119.4182 },
+];
+
+const MAKASSAR_PLACES = [
+    {
+        display_name: 'Jl. A.P. Pettarani, Kec. Rappocini, Kota Makassar',
+        district: 'Kec. Rappocini, Kel. Banta-Bantaeng',
+        lat: -5.1565,
+        lon: 119.4368,
+    },
+    {
+        display_name: 'Jl. Boulevard Raya, Kec. Panakkukang, Kota Makassar',
+        district: 'Kec. Panakkukang, Kel. Masale',
+        lat: -5.1582,
+        lon: 119.4472,
+    },
+    {
+        display_name: 'Jl. Perintis Kemerdekaan KM 10, Kec. Tamalanrea, Kota Makassar',
+        district: 'Kec. Tamalanrea, Kel. Tamalanrea Jaya',
+        lat: -5.1342,
+        lon: 119.4875,
+    },
+    {
+        display_name: 'Jl. Jend. Sudirman, Kec. Ujung Pandang, Kota Makassar',
+        district: 'Kec. Ujung Pandang, Kel. Sawerigading',
+        lat: -5.1408,
+        lon: 119.4152,
+    },
+    {
+        display_name: 'Jl. Penghibur (Anjungan Pantai Losari), Kec. Ujung Pandang, Kota Makassar',
+        district: 'Kec. Ujung Pandang, Kel. Losari',
+        lat: -5.1436,
+        lon: 119.4076,
+    },
+    {
+        display_name: 'Jl. Sultan Alauddin, Kec. Tamalate, Kota Makassar',
+        district: 'Kec. Tamalate, Kel. Mannuruki',
+        lat: -5.1764,
+        lon: 119.4285,
+    },
+    {
+        display_name: 'Jl. Urip Sumoharjo (Flyover / Kantor Gubernur), Kec. Panakkukang, Kota Makassar',
+        district: 'Kec. Panakkukang, Kel. Panaikang',
+        lat: -5.1402,
+        lon: 119.4426,
+    },
+    {
+        display_name: 'Jl. Ahmad Yani (Lapangan Karebosi), Kec. Wajo, Kota Makassar',
+        district: 'Kec. Wajo, Kel. Pattunuang',
+        lat: -5.1347,
+        lon: 119.4136,
+    },
+    {
+        display_name: 'Jl. Metro Tanjung Bunga (Trans Studio Mall), Kec. Tamalate, Kota Makassar',
+        district: 'Kec. Tamalate, Kel. Maccini Sombala',
+        lat: -5.1679,
+        lon: 119.3961,
+    },
+    {
+        display_name: 'Jl. Hertasning Baru (Aroepala), Kec. Rappocini, Kota Makassar',
+        district: 'Kec. Rappocini, Kel. Kassi-Kassi',
+        lat: -5.1712,
+        lon: 119.4485,
+    },
+    {
+        display_name: 'Jl. Pengayoman (Mall Panakkukang), Kec. Panakkukang, Kota Makassar',
+        district: 'Kec. Panakkukang, Kel. Masale',
+        lat: -5.1574,
+        lon: 119.4451,
+    },
+    {
+        display_name: 'Jl. Veteran Selatan, Kec. Mamajang, Kota Makassar',
+        district: 'Kec. Mamajang, Kel. Maricaya Selatan',
+        lat: -5.1561,
+        lon: 119.4214,
+    },
+    {
+        display_name: 'Pasar Terong / Jl. Masjid Raya, Kec. Bontoala, Kota Makassar',
+        district: 'Kec. Bontoala, Kel. Tompo Balang',
+        lat: -5.1355,
+        lon: 119.4252,
+    },
+    {
+        display_name: 'Terminal Regional Daya, Kec. Biringkanaya, Kota Makassar',
+        district: 'Kec. Biringkanaya, Kel. Daya',
+        lat: -5.1112,
+        lon: 119.5125,
+    },
+    {
+        display_name: 'Kampus UNHAS Tamalanrea, Kec. Tamalanrea, Kota Makassar',
+        district: 'Kec. Tamalanrea, Kel. Tamalanrea Indah',
+        lat: -5.1318,
+        lon: 119.4882,
+    },
+    {
+        display_name: 'Masjid Al-Markaz Al-Islami, Kec. Bontoala, Kota Makassar',
+        district: 'Kec. Bontoala, Kel. Timungan Lompoa',
+        lat: -5.1286,
+        lon: 119.4234,
+    },
+];
 
 const MAKASSAR_PRESETS = [
     {
@@ -133,10 +455,15 @@ const MAKASSAR_PRESETS = [
 
 export default function CreateComplaintPage() {
     const { user } = useAuth();
+    const [searchParams] = useSearchParams();
+    const quickParam = searchParams.get('quick');
     const [step, setStep] = useState<1 | 2 | 3>(1);
     const [categories, setCategories] =
         useState<ComplaintCategory[]>(FALLBACK_CATEGORIES);
     const [categoryId, setCategoryId] = useState<number>(1);
+    const [selectedQuickKey, setSelectedQuickKey] = useState<string>(
+        quickParam ?? 'infrastruktur',
+    );
     const [urgency, setUrgency] = useState<ComplaintUrgency>('high');
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
@@ -168,17 +495,77 @@ export default function CreateComplaintPage() {
     } | null>(null);
 
     useEffect(() => {
+        if (user?.role === 'citizen') {
+            const savedPref = localStorage.getItem(
+                `laporin:citizen-default-anonymous:${user.id}`,
+            );
+            setIsAnonymous(savedPref === 'true');
+        } else {
+            setIsAnonymous(true);
+        }
+    }, [user]);
+
+    const applyQuickCategory = (
+        preset: QuickCategoryPreset,
+        availableCategories: ComplaintCategory[],
+        autoFillDetails = true,
+    ) => {
+        setSelectedQuickKey(preset.key);
+        const matchedCat =
+            availableCategories.find((c) => {
+                const text = `${c.slug} ${c.name}`.toLowerCase();
+                return preset.matchKeywords.some((kw) => text.includes(kw));
+            }) ?? availableCategories[0];
+        if (matchedCat) {
+            setCategoryId(matchedCat.id);
+        }
+        if (autoFillDetails) {
+            setTitle(preset.defaultTitle);
+            setDescription(preset.defaultDescription);
+            setUrgency(preset.defaultUrgency);
+        }
+    };
+
+    useEffect(() => {
         void fetchCategories()
             .then((items) => {
                 if (items.length > 0) {
                     setCategories(items);
-                    setCategoryId(items[0].id);
+                    const initialPreset = QUICK_CATEGORIES.find(
+                        (q) => q.key === quickParam,
+                    );
+                    if (initialPreset) {
+                        applyQuickCategory(initialPreset, items, true);
+                    } else {
+                        setCategoryId(items[0].id);
+                    }
                 }
             })
             .catch(() => {
-                // Keep fallback categories when offline/unconnected
+                const initialPreset = QUICK_CATEGORIES.find(
+                    (q) => q.key === quickParam,
+                );
+                if (initialPreset) {
+                    applyQuickCategory(
+                        initialPreset,
+                        FALLBACK_CATEGORIES,
+                        true,
+                    );
+                }
             });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    useEffect(() => {
+        if (!quickParam) {
+            return;
+        }
+        const preset = QUICK_CATEGORIES.find((q) => q.key === quickParam);
+        if (preset) {
+            applyQuickCategory(preset, categories, true);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [quickParam]);
 
     const selectedCategory =
         categories.find((c) => c.id === categoryId) ?? categories[0];
@@ -237,6 +624,67 @@ export default function CreateComplaintPage() {
             // Keep coordinates even if reverse geocoding fails
         }
     }
+
+    const [showDistrictSuggestions, setShowDistrictSuggestions] =
+        useState(false);
+    const [showAddressSuggestions, setShowAddressSuggestions] = useState(false);
+
+    useEffect(() => {
+        const q = locationSearch.trim();
+        if (q.length < 2) {
+            setLocationResults([]);
+            return;
+        }
+        const lower = q.toLowerCase();
+        const localMatches = MAKASSAR_PLACES.filter(
+            (p) =>
+                p.display_name.toLowerCase().includes(lower) ||
+                p.district.toLowerCase().includes(lower),
+        ).map((p) => ({
+            display_name: p.display_name,
+            lat: String(p.lat),
+            lon: String(p.lon),
+        }));
+        setLocationResults(localMatches);
+
+        const controller = new AbortController();
+        const timer = window.setTimeout(async () => {
+            try {
+                const res = await fetch(
+                    `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(`${q}, Makassar, Indonesia`)}&limit=4&accept-language=id`,
+                    { signal: controller.signal },
+                );
+                if (!res.ok) {
+                    return;
+                }
+                const remote = (await res.json()) as Array<{
+                    display_name: string;
+                    lat: string;
+                    lon: string;
+                }>;
+                const combined = [...localMatches];
+                for (const item of remote) {
+                    if (
+                        !combined.some(
+                            (c) =>
+                                c.display_name.toLowerCase() ===
+                                item.display_name.toLowerCase(),
+                        )
+                    ) {
+                        combined.push(item);
+                    }
+                }
+                setLocationResults(combined.slice(0, 6));
+            } catch {
+                // Keep local matches if offline or aborted
+            }
+        }, 350);
+
+        return () => {
+            window.clearTimeout(timer);
+            controller.abort();
+        };
+    }, [locationSearch]);
 
     async function handleSearchLocation() {
         const q = locationSearch.trim();
@@ -689,38 +1137,45 @@ export default function CreateComplaintPage() {
                                                 *
                                             </span>
                                         </Label>
-                                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                                            {categories.map((cat) => {
-                                                const Icon =
-                                                    (cat.icon
-                                                        ? CATEGORY_ICONS[
-                                                              cat.icon
-                                                          ]
-                                                        : undefined) ?? Trees;
+                                        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+                                            {QUICK_CATEGORIES.map((preset) => {
+                                                const Icon = preset.icon;
                                                 const selected =
-                                                    categoryId === cat.id;
+                                                    selectedQuickKey ===
+                                                    preset.key;
 
                                                 return (
                                                     <button
-                                                        key={cat.id}
+                                                        key={preset.key}
                                                         type="button"
-                                                        onClick={() =>
-                                                            setCategoryId(
-                                                                cat.id,
-                                                            )
-                                                        }
+                                                        onClick={() => {
+                                                            applyQuickCategory(
+                                                                preset,
+                                                                categories,
+                                                                true,
+                                                            );
+                                                        }}
                                                         className={cn(
-                                                            'flex min-h-[48px] items-center gap-2.5 rounded-xl border p-3 text-left text-sm font-medium transition-all',
+                                                            'flex flex-col items-center justify-center gap-2 rounded-xl border p-3 text-center transition-all',
                                                             selected
-                                                                ? 'border-2 border-primary bg-primary/5 text-primary'
-                                                                : 'border-border bg-card text-foreground hover:bg-surface-dim',
+                                                                ? 'border-2 border-primary bg-primary/5 shadow-xs'
+                                                                : 'border-border bg-card hover:bg-surface-dim',
                                                         )}
                                                     >
-                                                        <Icon
-                                                            className="size-4 shrink-0"
-                                                            aria-hidden="true"
-                                                        />
-                                                        <span>{cat.name}</span>
+                                                        <span
+                                                            className={cn(
+                                                                'flex size-10 items-center justify-center rounded-full',
+                                                                preset.bg,
+                                                            )}
+                                                        >
+                                                            <Icon
+                                                                className="size-5"
+                                                                aria-hidden="true"
+                                                            />
+                                                        </span>
+                                                        <span className="text-[11px] font-semibold text-foreground">
+                                                            {preset.label}
+                                                        </span>
                                                     </button>
                                                 );
                                             })}
@@ -768,6 +1223,44 @@ export default function CreateComplaintPage() {
                                                     </button>
                                                 );
                                             })}
+                                        </div>
+                                    </div>
+
+                                    {/* Pilih Cepat Detail Masalah sesuai Kategori */}
+                                    <div className="space-y-2">
+                                        <Label>
+                                            Pilih Cepat Detail Masalah (
+                                            {selectedCategory?.name ??
+                                                'Kategori'}
+                                            )
+                                        </Label>
+                                        <div className="flex flex-wrap gap-2">
+                                            {getTemplatesForCategory(
+                                                selectedCategory,
+                                            ).map((tpl) => (
+                                                <button
+                                                    key={tpl.label}
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setTitle(tpl.title);
+                                                        setDescription(
+                                                            tpl.description,
+                                                        );
+                                                        setUrgency(tpl.urgency);
+                                                        toast.success(
+                                                            `Detail "${tpl.label}" diterapkan.`,
+                                                        );
+                                                    }}
+                                                    className={cn(
+                                                        'rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+                                                        title === tpl.title
+                                                            ? 'border-primary bg-primary/10 text-primary'
+                                                            : 'border-border bg-surface-dim text-foreground hover:border-primary hover:bg-primary/5 hover:text-primary',
+                                                    )}
+                                                >
+                                                    + {tpl.label}
+                                                </button>
+                                            ))}
                                         </div>
                                     </div>
 
@@ -993,22 +1486,82 @@ export default function CreateComplaintPage() {
                                         </div>
                                     </div>
 
-                                    <div className="space-y-1.5">
+                                    <div className="relative space-y-1.5">
                                         <Label htmlFor="kecamatan">
                                             Kecamatan / Kelurahan
                                         </Label>
                                         <Input
                                             id="kecamatan"
                                             value={district}
-                                            onChange={(e) =>
-                                                setDistrict(e.target.value)
+                                            onFocus={() =>
+                                                setShowDistrictSuggestions(true)
                                             }
-                                            placeholder="Contoh: Kec. Panakkukang, Kel. Masale"
+                                            onBlur={() =>
+                                                window.setTimeout(
+                                                    () =>
+                                                        setShowDistrictSuggestions(
+                                                            false,
+                                                        ),
+                                                    150,
+                                                )
+                                            }
+                                            onChange={(e) => {
+                                                setDistrict(e.target.value);
+                                                setShowDistrictSuggestions(
+                                                    true,
+                                                );
+                                            }}
+                                            placeholder="Ketik nama kecamatan/kelurahan (mis. Panakkukang)..."
                                             className="min-h-[44px]"
                                         />
+                                        {showDistrictSuggestions &&
+                                            district.trim().length >= 1 && (
+                                                <div className="max-h-48 divide-y divide-border overflow-y-auto rounded-lg border border-border bg-card shadow-md">
+                                                    {MAKASSAR_DISTRICTS.filter(
+                                                        (d) =>
+                                                            d.label
+                                                                .toLowerCase()
+                                                                .includes(
+                                                                    district
+                                                                        .trim()
+                                                                        .toLowerCase(),
+                                                                ),
+                                                    )
+                                                        .slice(0, 6)
+                                                        .map((d) => (
+                                                            <button
+                                                                key={d.label}
+                                                                type="button"
+                                                                onMouseDown={(
+                                                                    e,
+                                                                ) =>
+                                                                    e.preventDefault()
+                                                                }
+                                                                onClick={() => {
+                                                                    setDistrict(
+                                                                        d.label,
+                                                                    );
+                                                                    setCoords({
+                                                                        lat: d.lat,
+                                                                        lng: d.lng,
+                                                                    });
+                                                                    setShowDistrictSuggestions(
+                                                                        false,
+                                                                    );
+                                                                }}
+                                                                className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-foreground hover:bg-surface-dim"
+                                                            >
+                                                                <MapPin className="size-3.5 shrink-0 text-primary" />
+                                                                <span>
+                                                                    {d.label}
+                                                                </span>
+                                                            </button>
+                                                        ))}
+                                                </div>
+                                            )}
                                     </div>
 
-                                    <div className="space-y-1.5">
+                                    <div className="relative space-y-1.5">
                                         <Label htmlFor="alamat-lengkap">
                                             Alamat / Patokan Lokasi{' '}
                                             <span className="text-destructive">
@@ -1018,12 +1571,89 @@ export default function CreateComplaintPage() {
                                         <Input
                                             id="alamat-lengkap"
                                             value={address}
-                                            onChange={(e) =>
-                                                setAddress(e.target.value)
+                                            onFocus={() =>
+                                                setShowAddressSuggestions(true)
                                             }
-                                            placeholder="Contoh: Jl. Boulevard depan Kantor Pos"
+                                            onBlur={() =>
+                                                window.setTimeout(
+                                                    () =>
+                                                        setShowAddressSuggestions(
+                                                            false,
+                                                        ),
+                                                    150,
+                                                )
+                                            }
+                                            onChange={(e) => {
+                                                setAddress(e.target.value);
+                                                setShowAddressSuggestions(true);
+                                            }}
+                                            placeholder="Ketik jalan atau patokan (mis. Pettarani, Losari, Boulevard)..."
                                             className="min-h-[44px]"
                                         />
+                                        {showAddressSuggestions &&
+                                            address.trim().length >= 2 && (
+                                                <div className="max-h-48 divide-y divide-border overflow-y-auto rounded-lg border border-border bg-card shadow-md">
+                                                    {MAKASSAR_PLACES.filter(
+                                                        (p) =>
+                                                            p.display_name
+                                                                .toLowerCase()
+                                                                .includes(
+                                                                    address
+                                                                        .trim()
+                                                                        .toLowerCase(),
+                                                                ),
+                                                    )
+                                                        .slice(0, 5)
+                                                        .map((p) => (
+                                                            <button
+                                                                key={
+                                                                    p.display_name
+                                                                }
+                                                                type="button"
+                                                                onMouseDown={(
+                                                                    e,
+                                                                ) =>
+                                                                    e.preventDefault()
+                                                                }
+                                                                onClick={() => {
+                                                                    setAddress(
+                                                                        p.display_name
+                                                                            .split(
+                                                                                ',',
+                                                                            )
+                                                                            .slice(
+                                                                                0,
+                                                                                2,
+                                                                            )
+                                                                            .join(
+                                                                                ', ',
+                                                                            ),
+                                                                    );
+                                                                    setDistrict(
+                                                                        p.district,
+                                                                    );
+                                                                    setCoords({
+                                                                        lat: p.lat,
+                                                                        lng: Number(
+                                                                            p.lon,
+                                                                        ),
+                                                                    });
+                                                                    setShowAddressSuggestions(
+                                                                        false,
+                                                                    );
+                                                                }}
+                                                                className="flex w-full items-start gap-2 px-3 py-2 text-left text-xs text-foreground hover:bg-surface-dim"
+                                                            >
+                                                                <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                                                                <span>
+                                                                    {
+                                                                        p.display_name
+                                                                    }
+                                                                </span>
+                                                            </button>
+                                                        ))}
+                                                </div>
+                                            )}
                                     </div>
 
                                     <div className="overflow-hidden rounded-xl border border-border">
@@ -1147,39 +1777,103 @@ export default function CreateComplaintPage() {
                                         </p>
                                     </div>
 
-                                    {/* Anonymous Toggle */}
-                                    <div className="flex items-start justify-between gap-4 rounded-xl border border-primary/30 bg-primary/5 p-5">
-                                        <div className="flex items-start gap-3.5">
-                                            <div className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                                                <ShieldCheck
-                                                    className="size-5"
-                                                    aria-hidden="true"
-                                                />
-                                            </div>
+                                    {/* Anonymous Toggle / Citizen Identity Choice */}
+                                    {user && user.role === 'citizen' ? (
+                                        <div className="space-y-3 rounded-xl border border-primary/30 bg-primary/5 p-5">
                                             <div>
                                                 <h3 className="font-display text-base font-semibold text-foreground">
-                                                    Lapor secara Anonim
+                                                    Pengaturan Identitas Pelapor
                                                 </h3>
-                                                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                                                    Identitas Anda (nama &amp;
-                                                    kontak) akan disembunyikan
-                                                    dari petugas, admin, maupun
-                                                    publik. Anda tetap dapat
-                                                    melacak progres menggunakan
-                                                    kode pelacakan unik.
+                                                <p className="mt-0.5 text-xs text-muted-foreground">
+                                                    Anda masuk sebagai{' '}
+                                                    <span className="font-semibold text-foreground">
+                                                        {user.name}
+                                                    </span>
+                                                    . Pilih apakah nama Anda
+                                                    ditampilkan atau dirahasiakan
+                                                    pada laporan ini.
                                                 </p>
                                             </div>
+                                            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setIsAnonymous(false)
+                                                    }
+                                                    className={cn(
+                                                        'flex flex-col items-start gap-1 rounded-xl border p-3.5 text-left transition-all',
+                                                        !isAnonymous
+                                                            ? 'border-2 border-primary bg-background shadow-xs'
+                                                            : 'border-border bg-background/60 hover:bg-background',
+                                                    )}
+                                                >
+                                                    <span className="text-xs font-bold text-primary">
+                                                        Tampilkan Nama Saya
+                                                    </span>
+                                                    <span className="text-[11px] text-muted-foreground">
+                                                        Nama &quot;{user.name}
+                                                        &quot; tampil pada
+                                                        detail laporan.
+                                                    </span>
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setIsAnonymous(true)
+                                                    }
+                                                    className={cn(
+                                                        'flex flex-col items-start gap-1 rounded-xl border p-3.5 text-left transition-all',
+                                                        isAnonymous
+                                                            ? 'border-2 border-primary bg-background shadow-xs'
+                                                            : 'border-border bg-background/60 hover:bg-background',
+                                                    )}
+                                                >
+                                                    <span className="text-xs font-bold text-foreground">
+                                                        Lapor secara Anonim
+                                                    </span>
+                                                    <span className="text-[11px] text-muted-foreground">
+                                                        Identitas &amp; kontak
+                                                        disembunyikan penuh.
+                                                    </span>
+                                                </button>
+                                            </div>
                                         </div>
-                                        <Checkbox
-                                            id="toggle-anonymous"
-                                            checked={isAnonymous}
-                                            onCheckedChange={(val) =>
-                                                setIsAnonymous(val === true)
-                                            }
-                                            aria-label="Aktifkan pelaporan anonim"
-                                            className="mt-1 size-5"
-                                        />
-                                    </div>
+                                    ) : (
+                                        <div className="flex items-start justify-between gap-4 rounded-xl border border-primary/30 bg-primary/5 p-5">
+                                            <div className="flex items-start gap-3.5">
+                                                <div className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                                                    <ShieldCheck
+                                                        className="size-5"
+                                                        aria-hidden="true"
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <h3 className="font-display text-base font-semibold text-foreground">
+                                                        Lapor secara Anonim
+                                                    </h3>
+                                                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                                                        Identitas Anda (nama
+                                                        &amp; kontak) akan
+                                                        disembunyikan dari
+                                                        petugas, admin, maupun
+                                                        publik. Anda tetap dapat
+                                                        melacak progres
+                                                        menggunakan kode
+                                                        pelacakan unik.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <Checkbox
+                                                id="toggle-anonymous"
+                                                checked={isAnonymous}
+                                                onCheckedChange={(val) =>
+                                                    setIsAnonymous(val === true)
+                                                }
+                                                aria-label="Aktifkan pelaporan anonim"
+                                                className="mt-1 size-5"
+                                            />
+                                        </div>
+                                    )}
 
                                     {/* Notification Options */}
                                     <div className="space-y-3">

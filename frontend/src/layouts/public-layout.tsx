@@ -1,5 +1,7 @@
 import {
+    Bell,
     Bot,
+    History,
     Home,
     LogIn,
     LogOut,
@@ -10,6 +12,7 @@ import {
     Search,
     Send,
     ShieldCheck,
+    User,
 } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import { useEffect, useState } from 'react';
@@ -45,10 +48,13 @@ export default function PublicLayout({
         'https://wa.me/62882022131402?text=Lapor',
     telegramBotUrl = import.meta.env.VITE_TELEGRAM_BOT_URL || '/panduan',
 }: PublicLayoutProps) {
-    const { pathname } = useLocation();
+    const { pathname, search } = useLocation();
     const { user } = useAuth();
     const [botMenuOpen, setBotMenuOpen] = useState(false);
     const [logoutOpen, setLogoutOpen] = useState(false);
+    const isCitizen =
+        Boolean(isAuthenticatedProp ?? user) &&
+        (!user?.role || user.role === 'citizen');
 
     useEffect(() => {
         const isEditableTarget = (target: EventTarget | null): boolean => {
@@ -103,7 +109,7 @@ export default function PublicLayout({
                 <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-4 md:px-6">
                     {/* Brand */}
                     <Link
-                        to="/"
+                        to={isAuthenticated ? dashboardHref : '/'}
                         className="flex items-center gap-2.5 rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                         <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -114,30 +120,32 @@ export default function PublicLayout({
                         </span>
                     </Link>
 
-                    {/* Desktop Navigation */}
-                    <nav
-                        aria-label="Navigasi Utama"
-                        className="hidden items-center gap-6 md:flex"
-                    >
-                        {PUBLIC_NAV_ITEMS.map((item) => {
-                            const active = pathname === item.href;
+                    {/* Desktop Navigation (Guest / Homepage only) */}
+                    {!isAuthenticated && (
+                        <nav
+                            aria-label="Navigasi Utama"
+                            className="hidden items-center gap-6 md:flex"
+                        >
+                            {PUBLIC_NAV_ITEMS.map((item) => {
+                                const active = pathname === item.href;
 
-                            return (
-                                <Link
-                                    key={item.href}
-                                    to={item.href}
-                                    className={cn(
-                                        'flex min-h-[44px] items-center text-[15px] font-medium transition-colors',
-                                        active
-                                            ? 'border-b-2 border-primary font-semibold text-primary'
-                                            : 'text-muted-foreground hover:text-primary',
-                                    )}
-                                >
-                                    {item.label}
-                                </Link>
-                            );
-                        })}
-                    </nav>
+                                return (
+                                    <Link
+                                        key={item.href}
+                                        to={item.href}
+                                        className={cn(
+                                            'flex min-h-[44px] items-center text-[15px] font-medium transition-colors',
+                                            active
+                                                ? 'border-b-2 border-primary font-semibold text-primary'
+                                                : 'text-muted-foreground hover:text-primary',
+                                        )}
+                                    >
+                                        {item.label}
+                                    </Link>
+                                );
+                            })}
+                        </nav>
+                    )}
 
                     {/* Trailing Actions (Desktop) */}
                     <div className="hidden items-center gap-2.5 md:flex">
@@ -374,6 +382,68 @@ export default function PublicLayout({
                 aria-label="Navigasi Bawah Mobile"
                 className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur-md md:hidden"
             >
+                {isCitizen ? (
+                    <div className="mx-auto grid h-16 max-w-[430px] grid-cols-4 items-center px-1">
+                        {[
+                            {
+                                label: 'Beranda',
+                                href: '/dashboard',
+                                icon: Home,
+                            },
+                            {
+                                label: 'Riwayat',
+                                href: '/dashboard?tab=laporan-saya',
+                                icon: History,
+                            },
+                            {
+                                label: 'Notifikasi',
+                                href: '/dashboard?tab=notifikasi',
+                                icon: Bell,
+                            },
+                            {
+                                label: 'Profil',
+                                href: '/dashboard?tab=profil',
+                                icon: User,
+                            },
+                        ].map((item) => {
+                            const Icon = item.icon;
+                            const currentFull = `${pathname}${search}`;
+                            const active = item.href.includes('?')
+                                ? currentFull === item.href
+                                : pathname === item.href && search === '';
+
+                            return (
+                                <Link
+                                    key={item.href}
+                                    to={item.href}
+                                    aria-current={active ? 'page' : undefined}
+                                    className={cn(
+                                        'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                        active
+                                            ? 'font-semibold text-primary'
+                                            : 'text-muted-foreground hover:text-primary',
+                                    )}
+                                >
+                                    <span
+                                        className={cn(
+                                            'flex items-center justify-center rounded-full px-3 py-0.5',
+                                            active &&
+                                                'bg-primary/10 text-primary',
+                                        )}
+                                    >
+                                        <Icon
+                                            className="size-5"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                    <span className="text-[11px] leading-tight">
+                                        {item.label}
+                                    </span>
+                                </Link>
+                            );
+                        })}
+                    </div>
+                ) : (
                 <div className="mx-auto grid h-16 max-w-[430px] grid-cols-5 items-center px-1">
                     <Link
                         to="/"
@@ -509,6 +579,7 @@ export default function PublicLayout({
                         </Link>
                     )}
                 </div>
+                )}
             </nav>
 
             <LogoutDialog open={logoutOpen} onOpenChange={setLogoutOpen} />

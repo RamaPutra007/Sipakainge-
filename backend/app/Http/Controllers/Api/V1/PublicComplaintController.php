@@ -78,7 +78,7 @@ class PublicComplaintController extends Controller
     public function listPublic(Request $request): JsonResponse
     {
         $query = Complaint::query()
-            ->with(['category', 'department', 'location', 'histories'])
+            ->with(['category', 'department', 'location', 'histories', 'attachments', 'reporter:id,name'])
             ->latest('submitted_at');
 
         if ($request->filled('status')) {
@@ -116,7 +116,7 @@ class PublicComplaintController extends Controller
         $hashedCode = hash('sha256', $ticketOrCode);
 
         $complaint = Complaint::query()
-            ->with(['category', 'department', 'location', 'histories'])
+            ->with(['category', 'department', 'location', 'histories', 'attachments', 'reporter:id,name'])
             ->where('ticket_number', $ticketOrCode)
             ->orWhere('tracking_code_hash', $hashedCode)
             ->first();
@@ -135,7 +135,7 @@ class PublicComplaintController extends Controller
     public function mapLocations(Request $request): JsonResponse
     {
         $query = Complaint::query()
-            ->with(['category:id,name,slug,icon', 'location'])
+            ->with(['category:id,name,slug,icon', 'location', 'attachments', 'reporter:id,name'])
             ->latest('submitted_at')
             ->limit(100);
 

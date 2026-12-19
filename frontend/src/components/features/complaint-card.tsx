@@ -1,4 +1,4 @@
-import { Calendar, Folder, MapPin, Shield } from 'lucide-react';
+import { Calendar, Folder, MapPin, Shield, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ComplaintBadge } from '@/components/features/complaint-badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -20,25 +20,43 @@ export function ComplaintCard({
     href,
     className,
 }: ComplaintCardProps) {
+    const firstPhoto = complaint.attachments?.[0];
+
     const content = (
         <Card
             className={cn(
-                'border-border bg-card transition-shadow hover:shadow-md',
+                'overflow-hidden border-border bg-card transition-shadow hover:shadow-md',
                 href && 'cursor-pointer',
                 className,
             )}
         >
+            {firstPhoto && (
+                <div className="h-40 w-full overflow-hidden border-b border-border bg-surface-dim">
+                    <img
+                        src={firstPhoto.url}
+                        alt={firstPhoto.caption ?? complaint.title}
+                        className="h-full w-full object-cover"
+                    />
+                </div>
+            )}
             <CardHeader className="pb-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                         <span className="font-mono text-xs font-semibold text-primary">
                             {complaint.ticket_number}
                         </span>
-                        {complaint.is_anonymous && (
+                        {complaint.is_anonymous ? (
                             <span className="inline-flex items-center gap-1 rounded-full bg-surface-container px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                                 <Shield className="size-3" aria-hidden="true" />
                                 Anonim
                             </span>
+                        ) : (
+                            complaint.reporter?.name && (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+                                    <User className="size-3" aria-hidden="true" />
+                                    {complaint.reporter.name}
+                                </span>
+                            )
                         )}
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">

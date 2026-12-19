@@ -1,0 +1,764 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Laporin+ — Beranda</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-container": "#ffc9b7",
+            "inverse-surface": "#2d3133",
+            "on-primary-fixed": "#00201d",
+            "on-surface-variant": "#434655",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#565e74",
+            "surface-tint": "#006a63",
+            "on-secondary-fixed": "#131b2e",
+            "background": "#f7f9fb",
+            "tertiary": "#7f2500",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f4f6",
+            "on-error": "#ffffff",
+            "on-surface": "#191c1e",
+            "status-ditolak": "#EF4444",
+            "surface-bright": "#f7f9fb",
+            "status-selesai": "#10B981",
+            "status-menunggu": "#F59E0B",
+            "on-tertiary": "#ffffff",
+            "primary": "#005c55",
+            "on-tertiary-fixed-variant": "#832700",
+            "surface": "#f7f9fb",
+            "primary-fixed": "#9cf2e8",
+            "secondary-fixed": "#dae2fd",
+            "on-primary-container": "#a3faef",
+            "status-diproses": "#3B82F6",
+            "on-secondary-fixed-variant": "#3f465c",
+            "secondary-container": "#dae2fd",
+            "tertiary-container": "#a73400",
+            "secondary-fixed-dim": "#bec6e0",
+            "surface-dim": "#d8dadc",
+            "primary-fixed-dim": "#80d5cb",
+            "outline-variant": "#c4c5d7",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e0e3e5",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-primary-fixed-variant": "#00504a",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-variant": "#e0e3e5",
+            "inverse-primary": "#80d5cb",
+            "outline": "#747686",
+            "on-background": "#191c1e",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#e6e8ea",
+            "surface-container": "#eceef0",
+            "primary-container": "#0f766e",
+            "on-secondary-container": "#5c647a",
+            "on-tertiary-fixed": "#390c00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "kpi-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "kpi-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "kpi-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "kpi-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<div class="max-w-md mx-auto min-h-[884px] bg-surface relative pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Top Header -->
+<header class="px-4 pt-6 pb-4 flex items-start justify-between gap-3" id="appHeader">
+<div class="space-y-2">
+<p class="font-body-md text-body-md text-on-surface-variant">Selamat pagi,</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Halo, Budi</h1>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-sm text-on-surface hover:bg-surface-container-low transition-colors duration-150" id="locationBtn" type="button">
+<span class="material-symbols-outlined text-primary-container text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">location_on</span>
+<span class="font-label-sm text-label-sm text-on-surface" id="locationText">Makassar, Sulawesi Selatan</span>
+</button>
+</div>
+<button aria-label="Notifikasi" class="relative w-11 h-11 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center text-on-surface hover:bg-surface-container-low active:scale-95 transition-all duration-150" id="notifTopBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-status-ditolak ring-2 ring-surface-container-lowest" id="notifBadge"></span>
+</button>
+</header>
+<!-- TAB 1: BERANDA -->
+<main class="px-4 space-y-6" id="tab-beranda">
+<!-- Primary Action Card -->
+<section aria-label="Aksi Utama">
+<button class="w-full text-left bg-primary-container text-on-primary rounded-xl p-5 shadow-md hover:bg-primary active:scale-[0.99] transition-all duration-150 flex items-center justify-between gap-4" id="createReportBtn" type="button">
+<div class="space-y-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-on-primary/15 font-label-sm text-label-sm text-on-primary">
+              Layanan Cepat 24 Jam
+            </span>
+<h2 class="font-headline-md text-headline-md text-on-primary">Buat Laporan Baru</h2>
+<p class="font-body-md text-body-md text-on-primary-container">
+              Foto &amp; laporkan masalah di sekitar Anda
+            </p>
+</div>
+<div class="relative shrink-0 w-14 h-14 rounded-xl bg-on-primary/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px] text-on-primary">photo_camera</span>
+<span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-surface-container-lowest text-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;wght&#39; 700;">add</span>
+</span>
+</div>
+</button>
+</section>
+<!-- Quick Category Grid (3x2) -->
+<section aria-label="Kategori Cepat" class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Kategori Cepat</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pilih jenis aduan</span>
+</div>
+<div class="grid grid-cols-3 gap-3" id="categoryGrid">
+<button class="category-btn bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex flex-col items-center justify-center gap-2.5 hover:bg-surface-container-low active:scale-95 transition-all duration-150" data-category="Infrastruktur" type="button">
+<div class="w-11 h-11 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">construction</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Infrastruktur</span>
+</button>
+<button class="category-btn bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex flex-col items-center justify-center gap-2.5 hover:bg-surface-container-low active:scale-95 transition-all duration-150" data-category="Sampah" type="button">
+<div class="w-11 h-11 rounded-full bg-status-selesai/15 flex items-center justify-center text-status-selesai">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Sampah</span>
+</button>
+<button class="category-btn bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex flex-col items-center justify-center gap-2.5 hover:bg-surface-container-low active:scale-95 transition-all duration-150" data-category="Lalu Lintas" type="button">
+<div class="w-11 h-11 rounded-full bg-status-menunggu/15 flex items-center justify-center text-status-menunggu">
+<span class="material-symbols-outlined text-[22px]">traffic</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Lalu Lintas</span>
+</button>
+<button class="category-btn bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex flex-col items-center justify-center gap-2.5 hover:bg-surface-container-low active:scale-95 transition-all duration-150" data-category="Keamanan" type="button">
+<div class="w-11 h-11 rounded-full bg-status-ditolak/15 flex items-center justify-center text-status-ditolak">
+<span class="material-symbols-outlined text-[22px]">shield</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Keamanan</span>
+</button>
+<button class="category-btn bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex flex-col items-center justify-center gap-2.5 hover:bg-surface-container-low active:scale-95 transition-all duration-150" data-category="Penerangan" type="button">
+<div class="w-11 h-11 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined text-[22px]">lightbulb</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Penerangan</span>
+</button>
+<button class="category-btn bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex flex-col items-center justify-center gap-2.5 hover:bg-surface-container-low active:scale-95 transition-all duration-150" data-category="Lainnya" type="button">
+<div class="w-11 h-11 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">apps</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Lainnya</span>
+</button>
+</div>
+</section>
+<!-- Laporan Saya Terbaru -->
+<section aria-label="Laporan Saya Terbaru" class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Laporan Saya Terbaru</h2>
+<a class="font-label-lg text-label-lg text-primary-container hover:text-primary transition-colors" href="#" id="seeAllReportsBtn">Lihat Semua</a>
+</div>
+<div class="space-y-3" id="recentReportsList">
+<!-- Report Card 1 -->
+<article class="report-card cursor-pointer bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex items-center gap-3.5 hover:shadow-md transition-shadow duration-150" data-report-id="1">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="A realistic daytime street-level photograph of an asphalt road in Makassar Indonesia showing a medium pothole near the curb, framed cleanly for a modern gov-tech civic reporting app. Soft natural daylight, crisp focus, neutral urban tones with subtle blue and slate accents matching a clean light-mode interface." src="images/image_1.png">
+<div class="flex-1 min-w-0 space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-diproses/15 text-status-diproses font-label-sm text-label-sm">
+                  Diproses
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">2 jam lalu</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Jalan Berlubang Jl. Perintis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">location_on</span>
+<span>Tamalanrea, Makassar</span>
+</p>
+</div>
+</article>
+<!-- Report Card 2 -->
+<article class="report-card cursor-pointer bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex items-center gap-3.5 hover:shadow-md transition-shadow duration-150" data-report-id="2">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="A clean, well-lit photograph of a newly repaired streetlamp along a tidy Indonesian neighborhood sidewalk at dusk, symbolizing completed public service maintenance. Crisp modern gov-tech aesthetic, soft cool lighting, balanced composition with pristine whites and subtle slate-blue tones." src="images/image_2.png">
+<div class="flex-1 min-w-0 space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-selesai/15 text-status-selesai font-label-sm text-label-sm">
+                  Selesai
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">1 hari lalu</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Lampu Jalan Padam Jl. Pettarani</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">location_on</span>
+<span>Panakkukang, Makassar</span>
+</p>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- TAB 2: RIWAYAT -->
+<section class="hidden px-4 pt-2 space-y-4" id="tab-riwayat">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Riwayat Laporan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Pantau seluruh aduan yang telah Anda kirim</p>
+</div>
+</div>
+<div class="space-y-3" id="historyReportsList"></div>
+</section>
+<!-- TAB 3: NOTIFIKASI -->
+<section class="hidden px-4 pt-2 space-y-4" id="tab-notifikasi">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Notifikasi</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Pembaruan status laporan Anda</p>
+</div>
+<button class="font-label-sm text-label-sm text-primary-container hover:underline" id="markAllReadTabBtn" type="button">Tandai dibaca</button>
+</div>
+<div class="space-y-3" id="tabNotificationsList"></div>
+</section>
+<!-- TAB 4: PROFIL -->
+<section class="hidden px-4 pt-2 space-y-5" id="tab-profil">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Profil Saya</h2>
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/40 flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-primary-fixed text-primary-container flex items-center justify-center font-headline-md text-headline-md shrink-0">
+      B
+    </div>
+<div class="min-w-0 flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Budi Santoso</h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">budi.santoso@warga.makassar.id</p>
+<p class="font-label-sm text-label-sm text-primary-container mt-0.5">Warga Terverifikasi</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 text-center">
+<p class="font-headline-md text-headline-md text-on-surface" id="statTotal">2</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Total</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 text-center">
+<p class="font-headline-md text-headline-md text-status-diproses" id="statDiproses">1</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Diproses</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 text-center">
+<p class="font-headline-md text-headline-md text-status-selesai" id="statSelesai">1</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Selesai</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/40 divide-y divide-outline-variant/30">
+<button class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="openLocationModal()" type="button">
+<span class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[20px]">location_on</span>
+        Kecamatan Domisili
+      </span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+</button>
+<button class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="showToast(&#39;Pusat Bantuan Laporin+ tersedia 24 jam di 112&#39;)" type="button">
+<span class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[20px]">help</span>
+        Bantuan &amp; Layanan 112
+      </span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Fixed Bottom Navigation Bar -->
+<nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest shadow-[0_-4px_16px_rgba(15,23,42,0.06)] px-2 py-2 z-40">
+<div class="grid grid-cols-4 items-center">
+<a class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 text-primary-container" data-tab="beranda" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+<span class="font-label-sm text-label-sm">Beranda</span>
+</a>
+<a class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors" data-tab="riwayat" href="#">
+<span class="material-symbols-outlined text-[24px]">history</span>
+<span class="font-label-sm text-label-sm">Riwayat</span>
+</a>
+<a class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors" data-tab="notifikasi" href="#">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="font-label-sm text-label-sm">Notifikasi</span>
+</a>
+<a class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors" data-tab="profil" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-label-sm text-label-sm">Profil</span>
+</a>
+</div>
+</nav>
+</div>
+<!-- MODAL: NOTIFIKASI (Top Right Bell) -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-[1px] flex items-end sm:items-center justify-center" id="notifModal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-t-2xl sm:rounded-2xl p-5 shadow-xl space-y-4 max-h-[707px] flex flex-col" data-stitch-vh="max-h-[707px]===max-h-[80vh]">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Notifikasi Terbaru</h3>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="closeNotifModal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1" id="modalNotificationsList"></div>
+</div>
+</div>
+<!-- MODAL: PILIH LOKASI -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-[1px] flex items-end sm:items-center justify-center" id="locationModal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-t-2xl sm:rounded-2xl p-5 shadow-xl space-y-4 max-h-[707px] flex flex-col" data-stitch-vh="max-h-[707px]===max-h-[80vh]">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pilih Lokasi di Makassar</h3>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="closeLocationModal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-2 overflow-y-auto" id="locationOptions">
+<button class="loc-option w-full text-left px-4 py-3 rounded-xl border border-outline-variant/40 hover:bg-surface-container-low flex items-center justify-between font-body-md text-body-md text-on-surface" data-loc="Makassar, Sulawesi Selatan" type="button">
+<span>Makassar, Sulawesi Selatan</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+</button>
+<button class="loc-option w-full text-left px-4 py-3 rounded-xl border border-outline-variant/40 hover:bg-surface-container-low flex items-center justify-between font-body-md text-body-md text-on-surface" data-loc="Tamalanrea, Makassar" type="button">
+<span>Tamalanrea, Makassar</span>
+</button>
+<button class="loc-option w-full text-left px-4 py-3 rounded-xl border border-outline-variant/40 hover:bg-surface-container-low flex items-center justify-between font-body-md text-body-md text-on-surface" data-loc="Panakkukang, Makassar" type="button">
+<span>Panakkukang, Makassar</span>
+</button>
+<button class="loc-option w-full text-left px-4 py-3 rounded-xl border border-outline-variant/40 hover:bg-surface-container-low flex items-center justify-between font-body-md text-body-md text-on-surface" data-loc="Rappocini, Makassar" type="button">
+<span>Rappocini, Makassar</span>
+</button>
+<button class="loc-option w-full text-left px-4 py-3 rounded-xl border border-outline-variant/40 hover:bg-surface-container-low flex items-center justify-between font-body-md text-body-md text-on-surface" data-loc="Ujung Pandang, Makassar" type="button">
+<span>Ujung Pandang, Makassar</span>
+</button>
+</div>
+</div>
+</div>
+<!-- MODAL: BUAT LAPORAN BARU -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-[1px] flex items-end sm:items-center justify-center" id="createReportModal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-t-2xl sm:rounded-2xl p-5 shadow-xl space-y-4 max-h-[795px] overflow-y-auto" data-stitch-vh="max-h-[795px]===max-h-[90vh]">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Buat Laporan Baru</h3>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="closeCreateModal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="space-y-4" id="createReportForm">
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="reportCategoryInput">Kategori Aduan</label>
+<select class="w-full rounded-xl border-outline-variant/60 bg-surface-container-low font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-primary-container" id="reportCategoryInput">
+<option value="Infrastruktur">Infrastruktur</option>
+<option value="Sampah">Sampah</option>
+<option value="Lalu Lintas">Lalu Lintas</option>
+<option value="Keamanan">Keamanan</option>
+<option value="Penerangan">Penerangan</option>
+<option value="Lainnya">Lainnya</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="reportTitleInput">Judul Laporan</label>
+<input class="w-full rounded-xl border-outline-variant/60 bg-surface-container-low font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-primary-container" id="reportTitleInput" placeholder="Contoh: Jalan Berlubang Jl. Pettarani" required type="text">
+</div>
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="reportDescInput">Deskripsi Singkat</label>
+<textarea class="w-full rounded-xl border-outline-variant/60 bg-surface-container-low font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-primary-container" id="reportDescInput" placeholder="Jelaskan kondisi dan patokan lokasi..." required rows="3"></textarea>
+</div>
+<button class="w-full py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-[0.99] transition-all" type="submit">
+        Kirim Laporan
+      </button>
+</form>
+</div>
+</div>
+<!-- MODAL: DETAIL LAPORAN -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-[1px] flex items-end sm:items-center justify-center" id="detailReportModal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-t-2xl sm:rounded-2xl p-5 shadow-xl space-y-4 max-h-[751px] overflow-y-auto" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Detail Laporan</h3>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="closeDetailModal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-4" id="detailReportBody"></div>
+</div>
+</div>
+<!-- TOAST -->
+<div class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 max-w-xs w-[90%] bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-lg font-label-md text-label-md text-center" id="toast"></div>
+<script>
+  const reportsData = [
+    {
+      id: 1,
+      title: "Jalan Berlubang Jl. Perintis",
+      category: "Infrastruktur",
+      location: "Tamalanrea, Makassar",
+      time: "2 jam lalu",
+      status: "Diproses",
+      statusClass: "bg-status-diproses/15 text-status-diproses",
+      description: "Lubang berdiameter sekitar 60 cm di lajur kiri arah daya, membahayakan pengendara motor saat hujan.",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBVcmY0XWsTrZLu0xF1QTKdik6ES5dz83R4PoWcc3GcJ1hkscENdMp0-2h31rG8bmJC0RQuylPZeYUgqu0uegsZHBuPgpfjxItawhdIiB6NIZEgaQJoQY9sWC7AJteAYzYktvcT2OiWhiXYDwBRr7e4RVh0DO1VDGRJh61p7Vrfe-Z83Hiani8H-RMDSmi_GPsi4qnQ1puLjrhMX8GdaWM9eBcZgztZdsfF84UEMNw5",
+      timeline: [
+        { label: "Laporan Diterima", time: "2 jam lalu", done: true },
+        { label: "Verifikasi Petugas Dinas PU", time: "1 jam lalu", done: true },
+        { label: "Penanganan di Lapangan", time: "Sedang berlangsung", done: false }
+      ]
+    },
+    {
+      id: 2,
+      title: "Lampu Jalan Padam Jl. Pettarani",
+      category: "Penerangan",
+      location: "Panakkukang, Makassar",
+      time: "1 hari lalu",
+      status: "Selesai",
+      statusClass: "bg-status-selesai/15 text-status-selesai",
+      description: "Tiga titik lampu penerangan jalan umum padam sejak malam kemarin di sekitar pertigaan.",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCI4uM2zWVzc5hsY8ufqN5x0mRZmnIbUeTZM-pDjxww5dIM7P3YqKwl1e9pUOalvMwp5-i-7UY6EJjXfM7IWD5FU7Jd2iihpq7KlTOe9ZN49Nq65fgixtSD1LopoDhyloAC8g-I9QIkjNUsLFH_oPCHD2_1i5xm1nXRH0ba668EdGMdrsVVnJR0nxMom_fGlIZoVlAUY5dvDH0SM9SS6LvF8ZW6V9aTo5ncim4YRR7S",
+      timeline: [
+        { label: "Laporan Diterima", time: "1 hari lalu", done: true },
+        { label: "Tim Teknis Menuju Lokasi", time: "20 jam lalu", done: true },
+        { label: "Perbaikan Selesai", time: "16 jam lalu", done: true }
+      ]
+    }
+  ];
+
+  const notificationsData = [
+    {
+      id: 1,
+      title: "Laporan #1 Sedang Diproses",
+      message: "Petugas Dinas PU telah memverifikasi laporan Jalan Berlubang Jl. Perintis.",
+      time: "1 jam lalu",
+      unread: true
+    },
+    {
+      id: 2,
+      title: "Laporan #2 Selesai Ditangani",
+      message: "Lampu Jalan Padam Jl. Pettarani telah diperbaiki dan menyala normal.",
+      time: "16 jam lalu",
+      unread: false
+    }
+  ];
+
+  let activeCategory = null;
+
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
+  }
+
+  // Tab switching
+  const tabs = {
+    beranda: document.getElementById("tab-beranda"),
+    riwayat: document.getElementById("tab-riwayat"),
+    notifikasi: document.getElementById("tab-notifikasi"),
+    profil: document.getElementById("tab-profil")
+  };
+  const appHeader = document.getElementById("appHeader");
+
+  function switchTab(tabName) {
+    Object.keys(tabs).forEach((key) => {
+      if (key === tabName) {
+        tabs[key].classList.remove("hidden");
+      } else {
+        tabs[key].classList.add("hidden");
+      }
+    });
+    appHeader.classList.toggle("hidden", tabName !== "beranda");
+
+    document.querySelectorAll(".nav-tab").forEach((el) => {
+      const icon = el.querySelector(".material-symbols-outlined");
+      if (el.dataset.tab === tabName) {
+        el.classList.remove("text-on-surface-variant");
+        el.classList.add("text-primary-container");
+        icon.style.fontVariationSettings = "'FILL' 1";
+      } else {
+        el.classList.remove("text-primary-container");
+        el.classList.add("text-on-surface-variant");
+        icon.style.fontVariationSettings = "'FILL' 0";
+      }
+    });
+
+    if (tabName === "riwayat") renderHistoryReports();
+    if (tabName === "notifikasi") renderTabNotifications();
+    if (tabName === "profil") updateProfileStats();
+  }
+
+  document.querySelectorAll(".nav-tab").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab(el.dataset.tab);
+    });
+  });
+
+  // Render functions
+  function createReportCardHTML(report) {
+    return `
+      <article data-report-id="${report.id}" class="report-card cursor-pointer bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border border-outline-variant/40 flex items-center gap-3.5 hover:shadow-md transition-shadow duration-150">
+        <img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" src="${report.image}" alt="${report.title}"/>
+        <div class="flex-1 min-w-0 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full ${report.statusClass} font-label-sm text-label-sm">${report.status}</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">${report.time}</span>
+          </div>
+          <h3 class="font-label-lg text-label-lg text-on-surface truncate">${report.title}</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant truncate flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">location_on</span>
+            <span>${report.location}</span>
+          </p>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderRecentReports() {
+    const container = document.getElementById("recentReportsList");
+    const filtered = activeCategory
+      ? reportsData.filter((r) => r.category === activeCategory)
+      : reportsData.slice(0, 3);
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 text-center space-y-2.5">
+          <p class="font-body-md text-body-md text-on-surface-variant">Belum ada laporan untuk kategori <span class="font-semibold text-on-surface">${activeCategory}</span>.</p>
+          <button type="button" onclick="openCreateModal('${activeCategory}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            Buat Laporan ${activeCategory}
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = filtered.map(createReportCardHTML).join("");
+    attachReportCardListeners();
+  }
+
+  function renderHistoryReports() {
+    const container = document.getElementById("historyReportsList");
+    container.innerHTML = reportsData.map(createReportCardHTML).join("");
+    attachReportCardListeners();
+  }
+
+  function renderNotificationsHTML() {
+    return notificationsData.map((n) => `
+      <div class="p-3.5 rounded-xl border border-outline-variant/40 ${n.unread ? "bg-primary-fixed/30" : "bg-surface-container-lowest"} space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="font-label-lg text-label-lg text-on-surface">${n.title}</h4>
+          <span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">${n.time}</span>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant">${n.message}</p>
+      </div>
+    `).join("");
+  }
+
+  function renderTabNotifications() {
+    document.getElementById("tabNotificationsList").innerHTML = renderNotificationsHTML();
+  }
+
+  function updateProfileStats() {
+    document.getElementById("statTotal").textContent = reportsData.length;
+    document.getElementById("statDiproses").textContent = reportsData.filter(r => r.status === "Diproses" || r.status === "Menunggu").length;
+    document.getElementById("statSelesai").textContent = reportsData.filter(r => r.status === "Selesai").length;
+  }
+
+  // Notification Modal
+  const notifModal = document.getElementById("notifModal");
+  document.getElementById("notifTopBtn").addEventListener("click", () => {
+    document.getElementById("modalNotificationsList").innerHTML = renderNotificationsHTML();
+    notifModal.classList.remove("hidden");
+    document.getElementById("notifBadge").classList.add("hidden");
+  });
+  document.getElementById("closeNotifModal").addEventListener("click", () => notifModal.classList.add("hidden"));
+  document.getElementById("markAllReadTabBtn").addEventListener("click", () => {
+    notificationsData.forEach(n => n.unread = false);
+    document.getElementById("notifBadge").classList.add("hidden");
+    renderTabNotifications();
+    showToast("Semua notifikasi ditandai sudah dibaca");
+  });
+
+  // Location Modal
+  const locationModal = document.getElementById("locationModal");
+  function openLocationModal() {
+    locationModal.classList.remove("hidden");
+  }
+  document.getElementById("locationBtn").addEventListener("click", openLocationModal);
+  document.getElementById("closeLocationModal").addEventListener("click", () => locationModal.classList.add("hidden"));
+  document.querySelectorAll(".loc-option").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const loc = btn.dataset.loc;
+      document.getElementById("locationText").textContent = loc;
+      document.querySelectorAll(".loc-option").forEach((b) => {
+        const icon = b.querySelector(".material-symbols-outlined");
+        if (icon) icon.remove();
+      });
+      btn.insertAdjacentHTML("beforeend", '<span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>');
+      locationModal.classList.add("hidden");
+      showToast(`Lokasi diperbarui ke ${loc}`);
+    });
+  });
+
+  // Create Report Modal
+  const createReportModal = document.getElementById("createReportModal");
+  function openCreateModal(category = "Infrastruktur") {
+    document.getElementById("reportCategoryInput").value = category;
+    createReportModal.classList.remove("hidden");
+  }
+  document.getElementById("createReportBtn").addEventListener("click", () => openCreateModal("Infrastruktur"));
+  document.getElementById("closeCreateModal").addEventListener("click", () => createReportModal.classList.add("hidden"));
+
+  document.querySelectorAll(".category-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const clickedCategory = btn.dataset.category;
+      const isSame = activeCategory === clickedCategory;
+
+      document.querySelectorAll(".category-btn").forEach((b) => {
+        b.classList.remove("ring-2", "ring-primary-container", "bg-primary-fixed/20");
+      });
+
+      if (isSame) {
+        activeCategory = null;
+        showToast("Menampilkan semua laporan terbaru");
+      } else {
+        activeCategory = clickedCategory;
+        btn.classList.add("ring-2", "ring-primary-container", "bg-primary-fixed/20");
+        showToast(`Filter kategori: ${activeCategory}`);
+      }
+      renderRecentReports();
+    });
+  });
+
+  document.getElementById("createReportForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const category = document.getElementById("reportCategoryInput").value;
+    const title = document.getElementById("reportTitleInput").value.trim();
+    const desc = document.getElementById("reportDescInput").value.trim();
+    const loc = document.getElementById("locationText").textContent;
+
+    const newReport = {
+      id: Date.now(),
+      title,
+      category,
+      location: loc,
+      time: "Baru saja",
+      status: "Menunggu",
+      statusClass: "bg-status-menunggu/15 text-status-menunggu",
+      description: desc,
+      image: reportsData[0].image,
+      timeline: [
+        { label: "Laporan Terkirim", time: "Baru saja", done: true },
+        { label: "Menunggu Verifikasi Petugas", time: "Dalam antrean", done: false }
+      ]
+    };
+    reportsData.unshift(newReport);
+    renderRecentReports();
+    e.target.reset();
+    createReportModal.classList.add("hidden");
+    showToast("Laporan berhasil dikirim!");
+  });
+
+  // Report Detail Modal
+  const detailReportModal = document.getElementById("detailReportModal");
+  document.getElementById("closeDetailModal").addEventListener("click", () => detailReportModal.classList.add("hidden"));
+
+  function openReportDetail(id) {
+    const report = reportsData.find((r) => r.id === Number(id));
+    if (!report) return;
+    const timelineHTML = report.timeline.map((step) => `
+      <div class="flex items-start gap-3">
+        <span class="w-2.5 h-2.5 mt-1.5 rounded-full shrink-0 ${step.done ? "bg-status-selesai" : "bg-outline-variant"}"></span>
+        <div>
+          <p class="font-label-md text-label-md text-on-surface">${step.label}</p>
+          <p class="font-label-sm text-label-sm text-on-surface-variant">${step.time}</p>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("detailReportBody").innerHTML = `
+      <img src="${report.image}" alt="${report.title}" class="w-full h-44 object-cover rounded-xl bg-surface-container"/>
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full ${report.statusClass} font-label-sm text-label-sm">${report.status}</span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant">${report.category} • ${report.time}</span>
+      </div>
+      <div>
+        <h4 class="font-headline-sm text-headline-sm text-on-surface">${report.title}</h4>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1">${report.description}</p>
+      </div>
+      <div class="pt-2 border-t border-outline-variant/40 space-y-2.5">
+        <p class="font-label-lg text-label-lg text-on-surface">Linimasa Progres</p>
+        ${timelineHTML}
+      </div>
+    `;
+    detailReportModal.classList.remove("hidden");
+  }
+
+  function attachReportCardListeners() {
+    document.querySelectorAll(".report-card").forEach((card) => {
+      card.addEventListener("click", () => openReportDetail(card.dataset.reportId));
+    });
+  }
+
+  // Lihat Semua
+  document.getElementById("seeAllReportsBtn").addEventListener("click", (e) => {
+    e.preventDefault();
+    switchTab("riwayat");
+  });
+
+  // Close modals on backdrop click
+  [notifModal, locationModal, createReportModal, detailReportModal].forEach((modal) => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+  });
+
+  attachReportCardListeners();
+</script>
+</body></html>

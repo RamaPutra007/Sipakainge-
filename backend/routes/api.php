@@ -57,7 +57,13 @@ Route::prefix('v1')->group(function (): void {
             ->middleware('role:super_admin');
         Route::post('/super-admin/staff-users', [DashboardController::class, 'createStaffUser'])
             ->middleware('role:super_admin');
+        Route::put('/super-admin/staff-users/{staffUser}', [DashboardController::class, 'updateStaffUser'])
+            ->middleware('role:super_admin');
         Route::delete('/super-admin/staff-users/{staffUser}', [DashboardController::class, 'deleteStaffUser'])
+            ->middleware('role:super_admin');
+        Route::post('/super-admin/departments', [DashboardController::class, 'createDepartment'])
+            ->middleware('role:super_admin');
+        Route::post('/super-admin/settings', [DashboardController::class, 'updateSystemSettings'])
             ->middleware('role:super_admin');
         Route::patch('/super-admin/staff-users/{staffUser}/status', [DashboardController::class, 'toggleStaffUserStatus'])
             ->middleware('role:super_admin');

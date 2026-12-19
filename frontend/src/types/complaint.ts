@@ -99,6 +99,10 @@ export type Complaint = {
     duplicate_of_id: number | null;
     category?: ComplaintCategory;
     department?: Department;
+    assigned_officer?: {
+        id: number;
+        name: string;
+    } | null;
     location?: ComplaintLocation;
     attachments?: ComplaintAttachment[];
     histories?: ComplaintHistoryItem[];

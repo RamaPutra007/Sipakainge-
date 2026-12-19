@@ -33,27 +33,53 @@ import {
     formatIndonesianDateTime,
 } from '@/lib/complaint-constants';
 import { cn } from '@/lib/utils';
-import { fetchPublicComplaints } from '@/services/complaint-service';
-import type { Complaint, ComplaintStatus, ComplaintUrgency } from '@/types';
+import {
+    fetchCategories,
+    fetchPublicComplaints,
+} from '@/services/complaint-service';
+import type {
+    Complaint,
+    ComplaintCategory,
+    ComplaintStatus,
+    ComplaintUrgency,
+} from '@/types';
 
-const STATUS_FILTER_TABS: Array<{ value: 'all' | ComplaintStatus; label: string }> = [
+const STATUS_FILTER_TABS: Array<{
+    value: 'all' | ComplaintStatus;
+    label: string;
+}> = [
     { value: 'all', label: 'Semua' },
-    { value: 'pending', label: 'Menunggu' },
-    { value: 'verified', label: 'Diverifikasi' },
-    { value: 'in_progress', label: 'Diproses' },
-    { value: 'on_hold', label: 'Tertunda' },
+    { value: 'verified', label: 'Ditugaskan' },
+    { value: 'in_progress', label: 'Dalam Proses' },
     { value: 'resolved', label: 'Selesai' },
+    { value: 'on_hold', label: 'Ditunda' },
 ];
 
 export default function TrackComplaintPage() {
     const [searchParams, setSearchParams] = useSearchParams();
     const [query, setQuery] = useState(searchParams.get('q') ?? '');
-    const [statusFilter, setStatusFilter] = useState<'all' | ComplaintStatus>('all');
-    const [urgencyFilter, setUrgencyFilter] = useState<'all' | ComplaintUrgency>('all');
+    const [statusFilter, setStatusFilter] = useState<'all' | ComplaintStatus>(
+        'all',
+    );
+    const [categoryFilter, setCategoryFilter] = useState<string>(
+        searchParams.get('kategori') ?? 'all',
+    );
+    const [urgencyFilter, setUrgencyFilter] = useState<
+        'all' | ComplaintUrgency
+    >('all');
+    const [categories, setCategories] = useState<ComplaintCategory[]>([]);
     const [complaints, setComplaints] = useState<Complaint[]>([]);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState(false);
     const [selectedId, setSelectedId] = useState<number | null>(null);
+
+    useEffect(() => {
+        void fetchCategories()
+            .then(setCategories)
+            .catch(() => {
+                // Keep empty categories list when unavailable
+            });
+    }, []);
 
     const loadComplaints = useCallback(async () => {
         setLoading(true);
@@ -61,21 +87,15 @@ export default function TrackComplaintPage() {
         try {
             const data = await fetchPublicComplaints({
                 q: query.trim() || undefined,
-                status: statusFilter,
                 urgency: urgencyFilter,
             });
             setComplaints(data);
-            setSelectedId((prev) =>
-                prev && data.some((d) => d.id === prev)
-                    ? prev
-                    : (data[0]?.id ?? null),
-            );
         } catch {
             setLoadError(true);
         } finally {
             setLoading(false);
         }
-    }, [query, statusFilter, urgencyFilter]);
+    }, [query, urgencyFilter]);
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -84,7 +104,19 @@ export default function TrackComplaintPage() {
         return () => clearTimeout(timer);
     }, [loadComplaints]);
 
-    const filteredComplaints = complaints;
+    const categoryFiltered =
+        categoryFilter === 'all'
+            ? complaints
+            : complaints.filter(
+                  (c) =>
+                      c.category?.name?.toLowerCase() ===
+                      categoryFilter.toLowerCase(),
+              );
+
+    const filteredComplaints =
+        statusFilter === 'all'
+            ? categoryFiltered
+            : categoryFiltered.filter((c) => c.status === statusFilter);
 
     const selectedComplaint =
         filteredComplaints.find((c) => c.id === selectedId) ??
@@ -93,6 +125,7 @@ export default function TrackComplaintPage() {
 
     function handleReset() {
         setQuery('');
+        setCategoryFilter('all');
         setStatusFilter('all');
         setUrgencyFilter('all');
         setSearchParams({});
@@ -132,18 +165,23 @@ export default function TrackComplaintPage() {
                     {/* Search & Filter Card */}
                     <Card className="border-border bg-card shadow-sm">
                         <CardContent className="p-5">
-                            <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
-                                <div className="lg:col-span-6">
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    void loadComplaints();
+                                }}
+                                className="grid grid-cols-1 items-end gap-3 lg:grid-cols-12"
+                            >
+                                <div className="lg:col-span-5">
                                     <label
                                         htmlFor="search-ticket"
                                         className="mb-1.5 block text-xs font-semibold text-foreground"
                                     >
-                                        Cari Nomor Tiket, Kode Pelacakan, atau
-                                        Kata Kunci
+                                        Cari Nomor Tiket atau Kata Kunci
                                     </label>
-                                    <div className="relative">
+                                    <div className="relative flex items-center">
                                         <Search
-                                            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                                            className="pointer-events-none absolute left-3.5 size-4 text-muted-foreground"
                                             aria-hidden="true"
                                         />
                                         <Input
@@ -152,13 +190,47 @@ export default function TrackComplaintPage() {
                                             onChange={(e) =>
                                                 setQuery(e.target.value)
                                             }
-                                            placeholder="Contoh: LPR-202604-000084 atau Pettarani..."
-                                            className="min-h-[44px] pl-10"
+                                            placeholder="#LPR-2026- atau kata kunci..."
+                                            className="min-h-[44px] pl-10 pr-16"
                                         />
+                                        <Button
+                                            type="submit"
+                                            size="sm"
+                                            className="absolute right-1.5 h-8 bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary-hover"
+                                        >
+                                            Cari
+                                        </Button>
                                     </div>
                                 </div>
 
-                                <div className="lg:col-span-4">
+                                <div className="lg:col-span-3">
+                                    <label className="mb-1.5 block text-xs font-semibold text-foreground">
+                                        Kategori Masalah
+                                    </label>
+                                    <Select
+                                        value={categoryFilter}
+                                        onValueChange={setCategoryFilter}
+                                    >
+                                        <SelectTrigger className="min-h-[44px]">
+                                            <SelectValue placeholder="Semua Kategori" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="all">
+                                                Semua Kategori
+                                            </SelectItem>
+                                            {categories.map((cat) => (
+                                                <SelectItem
+                                                    key={cat.id}
+                                                    value={cat.name}
+                                                >
+                                                    {cat.name}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+
+                                <div className="lg:col-span-2">
                                     <label className="mb-1.5 block text-xs font-semibold text-foreground">
                                         Tingkat Urgensi
                                     </label>
@@ -207,7 +279,7 @@ export default function TrackComplaintPage() {
                                         <span>Reset</span>
                                     </Button>
                                 </div>
-                            </div>
+                            </form>
 
                             {/* Status Filter Tabs */}
                             <div
@@ -217,6 +289,12 @@ export default function TrackComplaintPage() {
                             >
                                 {STATUS_FILTER_TABS.map((tab) => {
                                     const active = statusFilter === tab.value;
+                                    const count =
+                                        tab.value === 'all'
+                                            ? categoryFiltered.length
+                                            : categoryFiltered.filter(
+                                                  (c) => c.status === tab.value,
+                                              ).length;
 
                                     return (
                                         <button
@@ -228,13 +306,23 @@ export default function TrackComplaintPage() {
                                                 setStatusFilter(tab.value)
                                             }
                                             className={cn(
-                                                'min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors',
+                                                'inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors',
                                                 active
                                                     ? 'bg-primary text-primary-foreground'
-                                                    : 'bg-surface-container text-muted-foreground hover:text-foreground',
+                                                    : 'bg-surface-container text-foreground hover:bg-surface-dim',
                                             )}
                                         >
-                                            {tab.label}
+                                            <span>{tab.label}</span>
+                                            <span
+                                                className={cn(
+                                                    'rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums',
+                                                    active
+                                                        ? 'bg-white/20 text-primary-foreground'
+                                                        : 'bg-background text-muted-foreground',
+                                                )}
+                                            >
+                                                {count}
+                                            </span>
                                         </button>
                                     );
                                 })}
@@ -337,6 +425,42 @@ export default function TrackComplaintPage() {
                                 </CardHeader>
 
                                 <CardContent className="space-y-6 pt-5">
+                                    {selectedComplaint.attachments &&
+                                        selectedComplaint.attachments.length >
+                                            0 && (
+                                            <div className="space-y-2">
+                                                <p className="text-xs font-semibold text-foreground">
+                                                    Foto Bukti Laporan
+                                                </p>
+                                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                                    {selectedComplaint.attachments.map(
+                                                        (att) => (
+                                                            <div
+                                                                key={att.id}
+                                                                className="overflow-hidden rounded-xl border border-border bg-surface-dim"
+                                                            >
+                                                                <img
+                                                                    src={att.url}
+                                                                    alt={
+                                                                        att.caption ??
+                                                                        selectedComplaint.title
+                                                                    }
+                                                                    className="h-44 w-full object-cover"
+                                                                />
+                                                                {att.caption && (
+                                                                    <p className="px-3 py-1.5 text-[11px] text-muted-foreground">
+                                                                        {
+                                                                            att.caption
+                                                                        }
+                                                                    </p>
+                                                                )}
+                                                            </div>
+                                                        ),
+                                                    )}
+                                                </div>
+                                            </div>
+                                        )}
+
                                     {/* Meta grid */}
                                     <div className="grid grid-cols-1 gap-3 rounded-xl bg-surface-dim p-4 text-xs sm:grid-cols-2">
                                         <div className="flex items-start gap-2">

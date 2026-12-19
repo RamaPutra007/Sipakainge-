@@ -1,4 +1,21 @@
-import { CheckCircle2, Clock, FileText, LogOut, PlusCircle } from 'lucide-react';
+import {
+    AlertTriangle,
+    Bell,
+    Camera,
+    CheckCircle2,
+    ChevronRight,
+    Clock,
+    Construction,
+    FileText,
+    HelpCircle,
+    LayoutGrid,
+    Lightbulb,
+    LogOut,
+    MapPin,
+    PlusCircle,
+    Shield,
+    Trash2,
+} from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ComplaintCard } from '@/components/features/complaint-card';
@@ -30,6 +47,27 @@ export default function CitizenDashboardPage() {
         'all',
     );
     const [logoutOpen, setLogoutOpen] = useState(false);
+    const [defaultAnonymous, setDefaultAnonymous] = useState(false);
+
+    useEffect(() => {
+        if (user?.id) {
+            setDefaultAnonymous(
+                localStorage.getItem(
+                    `laporin:citizen-default-anonymous:${user.id}`,
+                ) === 'true',
+            );
+        }
+    }, [user?.id]);
+
+    function handleToggleDefaultAnonymous(nextValue: boolean) {
+        setDefaultAnonymous(nextValue);
+        if (user?.id) {
+            localStorage.setItem(
+                `laporin:citizen-default-anonymous:${user.id}`,
+                String(nextValue),
+            );
+        }
+    }
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -59,30 +97,140 @@ export default function CitizenDashboardPage() {
     return (
         <PublicLayout isAuthenticated>
             <div className="mx-auto w-full max-w-[1200px] space-y-6 px-4 py-5 md:space-y-8 md:px-6 md:py-8">
-                {/* Mobile Profile Welcome Card (mirrors dashboard_masyarakat_laporin) */}
-                <div className="flex items-center justify-between gap-3 rounded-xl bg-primary p-4 text-primary-foreground shadow-sm sm:hidden">
-                    <div className="min-w-0">
-                        <p className="text-xs opacity-90">
+                {/* Mobile Header Greeting & Location (mirrors beranda_aplikasi_masyarakat_laporin) */}
+                <div className="flex items-start justify-between gap-3 sm:hidden">
+                    <div className="space-y-1.5">
+                        <p className="text-xs text-muted-foreground">
                             Selamat datang kembali,
                         </p>
-                        <h1 className="mt-0.5 truncate font-display text-lg font-bold">
-                            {user?.name ?? 'Warga Makassar'}
+                        <h1 className="font-display text-2xl font-bold text-foreground">
+                            Halo, {user?.name?.split(' ')[0] ?? 'Warga'}
                         </h1>
-                        <p className="mt-0.5 text-[11px] opacity-90">
-                            Warga Kota Makassar
-                        </p>
+                        <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 shadow-xs">
+                            <MapPin
+                                className="size-3.5 text-primary"
+                                aria-hidden="true"
+                            />
+                            <span className="text-xs font-medium text-muted-foreground">
+                                Makassar, Sulawesi Selatan
+                            </span>
+                        </div>
                     </div>
-                    <Button
-                        asChild
-                        size="sm"
-                        className="min-h-[40px] shrink-0 gap-1.5 bg-[#FEA619] px-3.5 font-semibold text-[#2A1700] hover:bg-[#F59E0B]"
+                    <Link
+                        to="/dashboard?tab=notifikasi"
+                        aria-label="Notifikasi"
+                        className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-xs hover:bg-surface-container"
                     >
-                        <Link to="/buat-laporan">
-                            <PlusCircle className="size-4" aria-hidden="true" />
-                            <span>Lapor</span>
-                        </Link>
-                    </Button>
+                        <Bell className="size-5" aria-hidden="true" />
+                        {data && data.summary.in_progress > 0 && (
+                            <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-destructive ring-2 ring-card" />
+                        )}
+                    </Link>
                 </div>
+
+                {/* Mobile Primary CTA & Quick Categories (mirrors beranda_mobile_masyarakat_interaktif_laporin) */}
+                {activeTab === null && (
+                    <div className="space-y-5 sm:hidden">
+                        <Link
+                            to="/buat-laporan"
+                            className="flex w-full items-center justify-between gap-4 rounded-xl bg-primary p-5 text-primary-foreground shadow-md transition-transform active:scale-[0.99]"
+                        >
+                            <div className="space-y-1">
+                                <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold">
+                                    Layanan Cepat 24 Jam
+                                </span>
+                                <p className="font-display text-lg font-bold">
+                                    Buat Laporan Baru
+                                </p>
+                                <p className="text-xs text-primary-foreground/85">
+                                    Foto &amp; laporkan masalah di sekitar Anda
+                                </p>
+                            </div>
+                            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/15">
+                                <Camera
+                                    className="size-6"
+                                    aria-hidden="true"
+                                />
+                            </div>
+                        </Link>
+
+                        <div className="space-y-2.5">
+                            <div className="flex items-center justify-between">
+                                <h2 className="font-display text-base font-bold text-foreground">
+                                    Kategori Cepat
+                                </h2>
+                                <span className="text-xs text-muted-foreground">
+                                    Pilih jenis aduan
+                                </span>
+                            </div>
+                            <div className="grid grid-cols-3 gap-2.5">
+                                {[
+                                    {
+                                        key: 'infrastruktur',
+                                        label: 'Infrastruktur',
+                                        icon: Construction,
+                                        bg: 'bg-primary/10 text-primary',
+                                    },
+                                    {
+                                        key: 'sampah',
+                                        label: 'Sampah',
+                                        icon: Trash2,
+                                        bg: 'bg-green-100 text-green-700',
+                                    },
+                                    {
+                                        key: 'lalu-lintas',
+                                        label: 'Lalu Lintas',
+                                        icon: AlertTriangle,
+                                        bg: 'bg-amber-100 text-amber-700',
+                                    },
+                                    {
+                                        key: 'keamanan',
+                                        label: 'Keamanan',
+                                        icon: Shield,
+                                        bg: 'bg-red-100 text-red-700',
+                                    },
+                                    {
+                                        key: 'penerangan',
+                                        label: 'Penerangan',
+                                        icon: Lightbulb,
+                                        bg: 'bg-sky-100 text-sky-700',
+                                    },
+                                    {
+                                        key: 'lainnya',
+                                        label: 'Lainnya',
+                                        icon: LayoutGrid,
+                                        bg: 'bg-surface-container text-foreground',
+                                    },
+                                ].map((cat) => {
+                                    const Icon = cat.icon;
+
+                                    return (
+                                        <Link
+                                            key={cat.label}
+                                            to={`/buat-laporan?quick=${cat.key}`}
+                                            className="flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-3 text-center shadow-xs transition-transform active:scale-95"
+                                        >
+                                            <span
+                                                className={cn(
+                                                    'flex size-10 items-center justify-center rounded-full',
+                                                    cat.bg,
+                                                )}
+                                            >
+                                                <Icon
+                                                    className="size-5"
+                                                    aria-hidden="true"
+                                                />
+                                            </span>
+                                            <span className="text-[11px] font-semibold text-foreground">
+                                                {cat.label}
+                                            </span>
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                 {/* Desktop Header */}
                 <div className="hidden flex-col justify-between gap-4 sm:flex sm:flex-row sm:items-center">
@@ -176,39 +324,165 @@ export default function CitizenDashboardPage() {
                 ) : (
                     <>
                         {activeTab === 'profil' && (
-                            <Card className="border-border bg-card">
-                                <CardContent className="space-y-3 p-5">
-                                    <h2 className="font-display text-lg font-bold text-foreground">
-                                        Profil Warga
-                                    </h2>
-                                    <div className="space-y-1 text-sm">
-                                        <p>
-                                            <span className="text-muted-foreground">
-                                                Nama:{' '}
-                                            </span>
-                                            <span className="font-semibold text-foreground">
+                            <div className="space-y-4">
+                                <Card className="border-border bg-card">
+                                    <CardContent className="flex items-center gap-4 p-4">
+                                        <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/10 font-display text-xl font-bold text-primary">
+                                            {(user?.name ?? 'W')
+                                                .charAt(0)
+                                                .toUpperCase()}
+                                        </div>
+                                        <div className="min-w-0 flex-1">
+                                            <h2 className="truncate font-display text-base font-bold text-foreground">
                                                 {user?.name ?? 'Warga Makassar'}
-                                            </span>
-                                        </p>
-                                        <p>
-                                            <span className="text-muted-foreground">
-                                                Email:{' '}
-                                            </span>
-                                            <span className="font-semibold text-foreground">
+                                            </h2>
+                                            <p className="truncate text-xs text-muted-foreground">
                                                 {user?.email ?? '-'}
+                                            </p>
+                                            <p className="mt-0.5 text-xs font-semibold text-primary">
+                                                Warga Terverifikasi
+                                            </p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+
+                                <div className="grid grid-cols-3 gap-2.5">
+                                    <Card className="border-border bg-card">
+                                        <CardContent className="p-3.5 text-center">
+                                            <p className="font-display text-xl font-bold text-foreground">
+                                                {data.summary.total}
+                                            </p>
+                                            <p className="text-[11px] text-muted-foreground">
+                                                Total
+                                            </p>
+                                        </CardContent>
+                                    </Card>
+                                    <Card className="border-border bg-card">
+                                        <CardContent className="p-3.5 text-center">
+                                            <p className="font-display text-xl font-bold text-secondary">
+                                                {data.summary.in_progress}
+                                            </p>
+                                            <p className="text-[11px] text-muted-foreground">
+                                                Diproses
+                                            </p>
+                                        </CardContent>
+                                    </Card>
+                                    <Card className="border-border bg-card">
+                                        <CardContent className="p-3.5 text-center">
+                                            <p className="font-display text-xl font-bold text-primary">
+                                                {data.summary.resolved}
+                                            </p>
+                                            <p className="text-[11px] text-muted-foreground">
+                                                Selesai
+                                            </p>
+                                        </CardContent>
+                                    </Card>
+                                </div>
+
+                                <Card className="border-border bg-card">
+                                    <CardContent className="space-y-3 p-4">
+                                        <div>
+                                            <p className="font-display text-sm font-semibold text-foreground">
+                                                Preferensi Identitas Saat
+                                                Melapor
+                                            </p>
+                                            <p className="mt-0.5 text-xs text-muted-foreground">
+                                                Atur tampilan default nama Anda
+                                                saat membuat laporan baru.
+                                            </p>
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    handleToggleDefaultAnonymous(
+                                                        false,
+                                                    )
+                                                }
+                                                className={cn(
+                                                    'rounded-lg border px-3 py-2 text-xs font-semibold transition-colors',
+                                                    !defaultAnonymous
+                                                        ? 'border-primary bg-primary text-primary-foreground'
+                                                        : 'border-border bg-surface-dim text-foreground',
+                                                )}
+                                            >
+                                                Tampilkan Nama
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    handleToggleDefaultAnonymous(
+                                                        true,
+                                                    )
+                                                }
+                                                className={cn(
+                                                    'rounded-lg border px-3 py-2 text-xs font-semibold transition-colors',
+                                                    defaultAnonymous
+                                                        ? 'border-primary bg-primary text-primary-foreground'
+                                                        : 'border-border bg-surface-dim text-foreground',
+                                                )}
+                                            >
+                                                Selalu Anonim
+                                            </button>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+
+                                <Card className="divide-y divide-border border-border bg-card">
+                                    <Link
+                                        to="/peta"
+                                        className="flex items-center justify-between px-4 py-3.5 text-sm font-medium text-foreground hover:bg-surface-dim"
+                                    >
+                                        <span className="flex items-center gap-3">
+                                            <MapPin
+                                                className="size-4 text-primary"
+                                                aria-hidden="true"
+                                            />
+                                            <span>Peta Kejadian Makassar</span>
+                                        </span>
+                                        <ChevronRight
+                                            className="size-4 text-muted-foreground"
+                                            aria-hidden="true"
+                                        />
+                                    </Link>
+                                    <a
+                                        href="tel:112"
+                                        className="flex items-center justify-between px-4 py-3.5 text-sm font-medium text-foreground hover:bg-surface-dim"
+                                    >
+                                        <span className="flex items-center gap-3">
+                                            <HelpCircle
+                                                className="size-4 text-primary"
+                                                aria-hidden="true"
+                                            />
+                                            <span>
+                                                Bantuan &amp; Layanan Darurat
+                                                112
                                             </span>
-                                        </p>
-                                        <p>
-                                            <span className="text-muted-foreground">
-                                                Peran:{' '}
-                                            </span>
-                                            <span className="font-semibold text-primary">
-                                                Masyarakat (Warga)
-                                            </span>
-                                        </p>
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                        </span>
+                                        <ChevronRight
+                                            className="size-4 text-muted-foreground"
+                                            aria-hidden="true"
+                                        />
+                                    </a>
+                                    <button
+                                        type="button"
+                                        onClick={() => setLogoutOpen(true)}
+                                        className="flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-semibold text-destructive hover:bg-red-50"
+                                    >
+                                        <span className="flex items-center gap-3">
+                                            <LogOut
+                                                className="size-4"
+                                                aria-hidden="true"
+                                            />
+                                            <span>Keluar dari Akun</span>
+                                        </span>
+                                        <ChevronRight
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
+                                    </button>
+                                </Card>
+                            </div>
                         )}
 
                         {activeTab === 'notifikasi' && (

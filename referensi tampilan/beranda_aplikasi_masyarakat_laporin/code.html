@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Laporin+ - Beranda</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#0f766e",
+            "outline-variant": "#c4c5d7",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#00201d",
+            "surface-dim": "#d8dadc",
+            "on-tertiary-fixed-variant": "#832700",
+            "surface-variant": "#e0e3e5",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#131b2e",
+            "status-ditolak": "#EF4444",
+            "inverse-primary": "#80d5cb",
+            "secondary-fixed-dim": "#bec6e0",
+            "surface-bright": "#f7f9fb",
+            "tertiary-fixed-dim": "#ffb59c",
+            "status-menunggu": "#F59E0B",
+            "on-primary-container": "#a3faef",
+            "on-tertiary": "#ffffff",
+            "surface": "#f7f9fb",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-tint": "#006a63",
+            "surface-container-high": "#e6e8ea",
+            "secondary-container": "#dae2fd",
+            "on-secondary-fixed-variant": "#3f465c",
+            "status-selesai": "#10B981",
+            "on-primary-fixed-variant": "#00504a",
+            "primary-fixed-dim": "#80d5cb",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f2f4f6",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed": "#390c00",
+            "secondary": "#565e74",
+            "tertiary": "#7f2500",
+            "on-surface-variant": "#434655",
+            "surface-container": "#eceef0",
+            "background": "#f7f9fb",
+            "on-background": "#191c1e",
+            "on-secondary-container": "#5c647a",
+            "on-tertiary-container": "#ffc9b7",
+            "on-error": "#ffffff",
+            "tertiary-container": "#a73400",
+            "outline": "#747686",
+            "primary": "#005c55",
+            "primary-fixed": "#9cf2e8",
+            "error": "#ba1a1a",
+            "status-diproses": "#3B82F6",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#dae2fd",
+            "inverse-surface": "#2d3133",
+            "on-surface": "#191c1e",
+            "surface-container-highest": "#e0e3e5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "kpi-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "kpi-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "kpi-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "kpi-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="max-w-md mx-auto min-h-[884px] bg-surface relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- 1. Header Sapaan & Lokasi -->
+<header class="px-space-md pt-6 pb-4 flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Laporin+</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Selamat pagi, Budi</h1>
+<div class="inline-flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant/50 rounded-full px-3 py-1 w-fit shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">location_on</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Makassar, Sulawesi Selatan</span>
+</div>
+</div>
+<button aria-label="Notifikasi" class="relative w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant/50 shadow-sm flex items-center justify-center text-on-surface hover:bg-surface-container-low active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-status-ditolak ring-2 ring-surface-container-lowest"></span>
+</button>
+</header>
+<main class="px-space-md flex flex-col gap-space-lg">
+<!-- 2. Tombol Cepat / Kartu Aksi Utama -->
+<section aria-label="Aksi Utama">
+<button class="w-full text-left bg-primary-container hover:bg-primary text-on-primary rounded-xl p-5 shadow-md active:scale-[0.98] transition-all duration-150 flex items-center justify-between gap-4 relative overflow-hidden" type="button">
+<div class="flex flex-col gap-1 z-10">
+<span class="font-headline-md text-headline-md font-bold text-on-primary">Buat Laporan Baru</span>
+<span class="font-body-md text-body-md text-on-primary-container">Foto &amp; laporkan masalah di sekitar Anda</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-on-primary/15 flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[26px] text-on-primary">add_a_photo</span>
+</div>
+</button>
+</section>
+<!-- 3. Kategori Cepat (Grid 3x2) -->
+<section aria-label="Kategori Cepat" class="flex flex-col gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Kategori Cepat</h2>
+<div class="grid grid-cols-3 gap-3">
+<button class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md active:scale-95 transition-all duration-150 flex flex-col items-center justify-center gap-2 text-center" type="button">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">construction</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Infrastruktur</span>
+</button>
+<button class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md active:scale-95 transition-all duration-150 flex flex-col items-center justify-center gap-2 text-center" type="button">
+<div class="w-10 h-10 rounded-lg bg-status-selesai/15 flex items-center justify-center text-status-selesai">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Sampah</span>
+</button>
+<button class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md active:scale-95 transition-all duration-150 flex flex-col items-center justify-center gap-2 text-center" type="button">
+<div class="w-10 h-10 rounded-lg bg-status-menunggu/15 flex items-center justify-center text-status-menunggu">
+<span class="material-symbols-outlined text-[22px]">traffic</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Lalu Lintas</span>
+</button>
+<button class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md active:scale-95 transition-all duration-150 flex flex-col items-center justify-center gap-2 text-center" type="button">
+<div class="w-10 h-10 rounded-lg bg-status-ditolak/15 flex items-center justify-center text-status-ditolak">
+<span class="material-symbols-outlined text-[22px]">shield</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Keamanan</span>
+</button>
+<button class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md active:scale-95 transition-all duration-150 flex flex-col items-center justify-center gap-2 text-center" type="button">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">lightbulb</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Penerangan</span>
+</button>
+<button class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md active:scale-95 transition-all duration-150 flex flex-col items-center justify-center gap-2 text-center" type="button">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">grid_view</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Lainnya</span>
+</button>
+</div>
+</section>
+<!-- 4. Daftar "Laporan Saya Terbaru" -->
+<section aria-label="Laporan Saya Terbaru" class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Laporan Saya Terbaru</h2>
+<a class="font-label-lg text-label-lg text-primary-container hover:text-primary transition-colors" href="#">Lihat Semua</a>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Kartu Laporan 1 -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-150 flex items-center gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="A realistic daytime photograph of a damaged asphalt city road with a noticeable pothole in Makassar, Indonesia, surrounded by urban sidewalks and tropical trees under bright natural sunlight. The image has a clean, documentary gov-tech aesthetic with balanced contrast and crisp details." src="images/image_1.png">
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Jalan Berlubang Jl. Perintis</h3>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="font-label-md text-label-md truncate">Tamalanrea, Makassar</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-outline">2 jam lalu</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-status-diproses/15 text-status-diproses">Diproses</span>
+</div>
+</div>
+</article>
+<!-- Kartu Laporan 2 -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-150 flex items-center gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="A realistic dusk photograph of an urban streetlamp pole along a main boulevard in Makassar, Indonesia, with the streetlamp turned off while nearby traffic lights glow softly in the background. Clean, crisp documentary style with cool evening tones and high clarity." src="images/image_2.png">
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Lampu Jalan Padam Jl. Pettarani</h3>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="font-label-md text-label-md truncate">Panakkukang, Makassar</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-outline">Kemarin</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-status-selesai/15 text-status-selesai">Selesai</span>
+</div>
+</div>
+</article>
+<!-- Kartu Laporan 3 -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-150 flex items-center gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="A realistic daytime photograph of an overflowing municipal trash bin on a city street corner in Indonesia, with neatly bagged waste beside it on a concrete sidewalk. Bright, natural daylight with a clean, objective civic reporting aesthetic." src="images/image_3.png">
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Tumpukan Sampah Jl. Boulevard</h3>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="font-label-md text-label-md truncate">Panakkukang, Makassar</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-outline">3 hari lalu</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-status-menunggu/15 text-status-menunggu">Menunggu</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- 5. Bottom Navigation Bar Tetap -->
+<nav aria-label="Navigasi Utama" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container-lowest shadow-[0_-4px_12px_rgba(15,23,42,0.06)] z-50">
+<div class="grid grid-cols-4 h-16">
+<a class="flex flex-col items-center justify-center gap-1 text-primary-container" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+<span class="font-label-sm text-label-sm">Beranda</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">history</span>
+<span class="font-label-sm text-label-sm">Riwayat</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors relative" href="#">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="font-label-sm text-label-sm">Notifikasi</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-label-sm text-label-sm">Profil</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

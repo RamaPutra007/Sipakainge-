@@ -19,6 +19,13 @@ export type OfficerDashboardData = {
     complaints: Complaint[];
 };
 
+export type AdminOfficerOption = {
+    id: number;
+    name: string;
+    department_id: number | null;
+    department_name: string | null;
+};
+
 export type AdminDashboardData = {
     summary: {
         overdue: number;
@@ -27,6 +34,7 @@ export type AdminDashboardData = {
     };
     complaints: Complaint[];
     departments: Department[];
+    officers: AdminOfficerOption[];
     audit_logs: Array<{
         id: number;
         action: string;
@@ -53,7 +61,7 @@ export type StaffUserItem = {
     name: string;
     email: string;
     phone: string | null;
-    role: 'admin' | 'officer';
+    role: 'super_admin' | 'admin' | 'officer' | 'citizen';
     is_active: boolean;
     department: {
         id: number;
@@ -79,6 +87,45 @@ export type SuperAdminDashboardData = {
         name: string;
     }>;
     recent_complaints: Complaint[];
+    audit_logs: Array<{
+        id: number;
+        action: string;
+        auditable_type: string | null;
+        auditable_id: number | null;
+        created_at: string;
+    }>;
+    overview?: {
+        kpis: {
+            total_reports: number;
+            reports_growth_pct: number;
+            completion_rate: number;
+            completion_growth_pct: number;
+            active_departments: number;
+            new_departments_30d: number;
+            total_users: number;
+            users_growth_pct: number;
+        };
+        trend: Array<{
+            label: string;
+            incoming: number;
+            resolved: number;
+        }>;
+        category_distribution: Array<{
+            id: number;
+            name: string;
+            count: number;
+            percentage: number;
+        }>;
+        department_performance: Array<{
+            id: number;
+            name: string;
+            total_tickets: number;
+            resolved_tickets: number;
+            completion_rate: number;
+            avg_sla_hours: number;
+            status: 'Aktif' | 'Review';
+        }>;
+    };
     integrations: IntegrationItem[];
 };
 
@@ -124,6 +171,20 @@ export async function fetchAdminDashboard(): Promise<AdminDashboardData> {
     );
     if (!res.data?.data || !Array.isArray(res.data.data.complaints)) {
         throw new Error('Respons dashboard admin tidak valid.');
+    }
+    return res.data.data;
+}
+
+export async function assignComplaintOfficer(
+    complaintId: number,
+    officerId: number,
+): Promise<Complaint> {
+    const res = await api.post<{ data?: Complaint }>(
+        `/admin/complaints/${complaintId}/assign`,
+        { officer_id: officerId },
+    );
+    if (!res.data?.data) {
+        throw new Error('Respons penugasan petugas tidak valid.');
     }
     return res.data.data;
 }
@@ -209,11 +270,30 @@ export async function createStaffUser(payload: {
     email: string;
     phone?: string;
     password: string;
-    role: 'admin' | 'officer';
+    role: 'super_admin' | 'admin' | 'officer' | 'citizen';
     department_id?: number | null;
 }): Promise<StaffUserItem> {
     const res = await api.post<{ data: StaffUserItem }>(
         '/super-admin/staff-users',
+        payload,
+    );
+    return res.data.data;
+}
+
+export async function updateStaffUser(
+    userId: number,
+    payload: {
+        name: string;
+        email: string;
+        phone?: string | null;
+        password?: string;
+        role: 'super_admin' | 'admin' | 'officer' | 'citizen';
+        department_id?: number | null;
+        is_active: boolean;
+    },
+): Promise<StaffUserItem> {
+    const res = await api.put<{ data: StaffUserItem }>(
+        `/super-admin/staff-users/${userId}`,
         payload,
     );
     return res.data.data;
@@ -232,4 +312,25 @@ export async function toggleStaffUserStatus(
 
 export async function deleteStaffUser(userId: number): Promise<void> {
     await api.delete(`/super-admin/staff-users/${userId}`);
+}
+
+export async function createDepartment(payload: {
+    name: string;
+    code: string;
+}): Promise<{ id: number; name: string }> {
+    const res = await api.post<{ data: { id: number; name: string } }>(
+        '/super-admin/departments',
+        payload,
+    );
+    return res.data.data;
+}
+
+export async function updateSystemSettings(
+    settings: Record<string, string>,
+): Promise<string> {
+    const res = await api.post<{ message?: string }>(
+        '/super-admin/settings',
+        { settings },
+    );
+    return res.data?.message ?? 'Konfigurasi sistem berhasil diperbarui.';
 }

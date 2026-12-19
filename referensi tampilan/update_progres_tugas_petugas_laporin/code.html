@@ -1,0 +1,400 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Update Progres Tugas - Laporin+</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#dae2fd",
+            "secondary-container": "#fea619",
+            "tertiary": "#7f4025",
+            "tertiary-fixed": "#ffdbce",
+            "inverse-primary": "#80d5cb",
+            "primary-fixed-dim": "#80d5cb",
+            "primary": "#005c55",
+            "surface-container-highest": "#dae2fd",
+            "on-surface-variant": "#3e4947",
+            "on-tertiary-fixed": "#370e00",
+            "surface-container": "#eaedff",
+            "on-secondary-fixed-variant": "#653e00",
+            "primary-fixed": "#9cf2e8",
+            "on-surface": "#131b2e",
+            "surface-container-high": "#e2e7ff",
+            "tertiary-container": "#9c573a",
+            "on-secondary-container": "#684000",
+            "on-secondary-fixed": "#2a1700",
+            "on-primary": "#ffffff",
+            "secondary": "#855300",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#d2d9f4",
+            "outline-variant": "#bdc9c6",
+            "on-tertiary-container": "#ffe5db",
+            "inverse-on-surface": "#eef0ff",
+            "tertiary-fixed-dim": "#ffb598",
+            "inverse-surface": "#283044",
+            "secondary-fixed": "#ffddb8",
+            "surface-container-low": "#f2f3ff",
+            "surface-tint": "#006a63",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#00201d",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#72361b",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#00504a",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#0f766e",
+            "surface-bright": "#faf8ff",
+            "outline": "#6e7977",
+            "on-primary-container": "#a3faef",
+            "on-background": "#131b2e",
+            "surface": "#faf8ff",
+            "background": "#faf8ff",
+            "secondary-fixed-dim": "#ffb95f",
+            "status-selesai": "#10B981",
+            "status-menunggu": "#F59E0B",
+            "status-ditolak": "#EF4444",
+            "status-diproses": "#0f766e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "kpi-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "kpi-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "kpi-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "kpi-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+<div class="w-full max-w-md mx-auto min-h-[884px] flex flex-col bg-surface relative shadow-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Top Header -->
+<header class="sticky top-0 z-20 bg-surface-container-lowest/95 backdrop-blur-md px-space-md pt-space-md pb-space-md shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Kembali" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" id="back-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<div class="flex-1 min-w-0">
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">Update Progres Tugas</h1>
+</div>
+</div>
+<!-- Ticket ID Badge -->
+<div class="mt-3 pl-1">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-fixed/60 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">confirmation_number</span>
+<span class="font-label-sm text-label-sm truncate">#LP-2026-084 • Jalan Berlubang Jl. Perintis</span>
+</div>
+</div>
+</header>
+<!-- Main Form Content -->
+<main class="flex-1 px-space-md py-space-lg space-y-space-lg pb-28">
+<!-- Section 1: Status Pengerjaan -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+<div class="flex items-center justify-between mb-3.5">
+<h2 class="font-label-lg text-label-lg text-on-surface">Status Pengerjaan</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Wajib dipilih</span>
+</div>
+<div aria-label="Status Pengerjaan" class="grid grid-cols-1 gap-3" role="radiogroup">
+<!-- Option 1: Sedang Dikerjakan (Active by default) -->
+<label class="status-card relative flex items-start gap-3.5 p-4 rounded-xl border-2 border-primary-container bg-primary-fixed/25 cursor-pointer transition-all duration-150 active:scale-[0.99]" data-status="diproses">
+<input checked class="sr-only" name="status_pengerjaan" type="radio" value="diproses">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">engineering</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-lg text-label-lg text-on-surface">Sedang Dikerjakan</span>
+<span class="status-check material-symbols-outlined text-[20px] text-primary-container" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Tim berada di lokasi dan sedang melakukan penanganan.</p>
+</div>
+</label>
+<!-- Option 2: Selesai -->
+<label class="status-card relative flex items-start gap-3.5 p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all duration-150 active:scale-[0.99]" data-status="selesai">
+<input class="sr-only" name="status_pengerjaan" type="radio" value="selesai">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 mt-0.5 status-icon-box">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-lg text-label-lg text-on-surface">Selesai</span>
+<span class="status-check material-symbols-outlined text-[20px] text-outline-variant">radio_button_unchecked</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Pekerjaan telah rampung dan siap diverifikasi.</p>
+</div>
+</label>
+</div>
+</section>
+<!-- Section 2: Foto Bukti Penanganan -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+<div class="flex items-center justify-between mb-3.5">
+<h2 class="font-label-lg text-label-lg text-on-surface">Foto Bukti Penanganan</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Maks. 5 MB</span>
+</div>
+<input accept="image/*" class="hidden" id="foto-bukti-input" type="file">
+<div class="border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low/60 p-6 flex flex-col items-center text-center transition-colors hover:border-primary-container/60 cursor-pointer" id="upload-dropzone">
+<div class="w-12 h-12 rounded-full bg-primary-fixed text-primary-container flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[26px]">photo_camera</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4" id="upload-filename">
+            Format JPG/PNG, maks 5 MB
+          </p>
+<button class="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low active:scale-95 transition-all" id="upload-trigger-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container">add_a_photo</span>
+<span>Ambil / Unggah Foto Bukti</span>
+</button>
+</div>
+<!-- Photo Preview Container (hidden by default) -->
+<div class="hidden rounded-xl border border-outline-variant bg-surface-container-low/40 p-3 space-y-3" id="upload-preview">
+<div class="relative rounded-lg overflow-hidden bg-surface-container aspect-video">
+<img alt="Preview Foto Bukti" class="w-full h-full object-cover" id="preview-img" src>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate" id="preview-filename">foto-bukti.jpg</span>
+<div class="flex items-center gap-2 shrink-0">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low active:scale-95 transition-all" id="change-photo-btn" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-container">refresh</span>
+<span>Ganti Foto</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-error/30 bg-error-container/40 text-error font-label-sm text-label-sm hover:bg-error-container active:scale-95 transition-all" id="remove-photo-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Hapus Foto</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Catatan Petugas -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+<div class="flex items-center justify-between mb-2.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="catatan-petugas">
+          Catatan Petugas
+        </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="char-counter">0 / 500</span>
+</div>
+<textarea class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none transition-all resize-none" id="catatan-petugas" maxlength="500" placeholder="Tuliskan catatan penanganan di lapangan..." rows="4"></textarea>
+</section>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant/50 px-space-md py-3.5 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+<button class="w-full min-h-[44px] rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all" id="submit-progres-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="submit-icon">save</span>
+<span id="submit-text">Simpan Progres</span>
+</button>
+</div>
+<!-- Toast Notification -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-lg max-w-[90%]" id="toast-notification">
+<span class="material-symbols-outlined text-[20px] text-status-selesai" id="toast-icon" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+<span class="font-label-md text-label-md" id="toast-message">Progres tugas #LP-2026-084 berhasil disimpan!</span>
+</div>
+</div>
+<script>
+    // Toast helper
+    const toast = document.getElementById('toast-notification');
+    const toastMessage = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+    let toastTimeout;
+
+    function showToast(message, icon = 'check_circle', iconColorClass = 'text-status-selesai') {
+      toastMessage.textContent = message;
+      toastIcon.textContent = icon;
+      toastIcon.className = `material-symbols-outlined text-[20px] ${iconColorClass}`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Back button
+    const backBtn = document.getElementById('back-btn');
+    backBtn.addEventListener('click', () => {
+      showToast('Kembali ke daftar tugas...', 'arrow_back', 'text-inverse-primary');
+      setTimeout(() => {
+        if (window.history.length > 1) {
+          window.history.back();
+        }
+      }, 600);
+    });
+
+    // Radio card selection logic
+    const statusCards = document.querySelectorAll('.status-card');
+    statusCards.forEach(card => {
+      card.addEventListener('click', () => {
+        statusCards.forEach(c => {
+          const input = c.querySelector('input[type="radio"]');
+          const checkIcon = c.querySelector('.status-check');
+          const iconBox = c.querySelector('.w-10');
+          input.checked = false;
+          c.classList.remove('border-2', 'border-primary-container', 'bg-primary-fixed/25');
+          c.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+          checkIcon.textContent = 'radio_button_unchecked';
+          checkIcon.classList.remove('text-primary-container');
+          checkIcon.classList.add('text-outline-variant');
+          checkIcon.style.fontVariationSettings = "'FILL' 0";
+          iconBox.classList.remove('bg-primary-container', 'text-on-primary');
+          iconBox.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+
+        const selectedInput = card.querySelector('input[type="radio"]');
+        const selectedCheck = card.querySelector('.status-check');
+        const selectedIconBox = card.querySelector('.w-10');
+        selectedInput.checked = true;
+        card.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+        card.classList.add('border-2', 'border-primary-container', 'bg-primary-fixed/25');
+        selectedCheck.textContent = 'check_circle';
+        selectedCheck.classList.remove('text-outline-variant');
+        selectedCheck.classList.add('text-primary-container');
+        selectedCheck.style.fontVariationSettings = "'FILL' 1";
+        selectedIconBox.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        selectedIconBox.classList.add('bg-primary-container', 'text-on-primary');
+      });
+    });
+
+    // File upload & preview
+    const fileInput = document.getElementById('foto-bukti-input');
+    const uploadDropzone = document.getElementById('upload-dropzone');
+    const uploadPreview = document.getElementById('upload-preview');
+    const previewImg = document.getElementById('preview-img');
+    const previewFilename = document.getElementById('preview-filename');
+    const changePhotoBtn = document.getElementById('change-photo-btn');
+    const removePhotoBtn = document.getElementById('remove-photo-btn');
+
+    uploadDropzone.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    changePhotoBtn.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      fileInput.value = '';
+      previewImg.src = '';
+      uploadPreview.classList.add('hidden');
+      uploadDropzone.classList.remove('hidden');
+      showToast('Foto bukti dihapus', 'delete', 'text-status-menunggu');
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('Ukuran foto melebihi 5 MB', 'error', 'text-status-ditolak');
+          fileInput.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          previewImg.src = event.target.result;
+          previewFilename.textContent = file.name;
+          uploadDropzone.classList.add('hidden');
+          uploadPreview.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Textarea character counter
+    const catatanTextarea = document.getElementById('catatan-petugas');
+    const charCounter = document.getElementById('char-counter');
+
+    catatanTextarea.addEventListener('input', () => {
+      const len = catatanTextarea.value.length;
+      charCounter.textContent = `${len} / 500`;
+    });
+
+    // Submit feedback with validation & loading state
+    const submitBtn = document.getElementById('submit-progres-btn');
+    const submitIcon = document.getElementById('submit-icon');
+    const submitText = document.getElementById('submit-text');
+
+    submitBtn.addEventListener('click', () => {
+      const selectedStatus = document.querySelector('input[name="status_pengerjaan"]:checked');
+      if (!selectedStatus) {
+        showToast('Pilih status pengerjaan terlebih dahulu', 'warning', 'text-status-menunggu');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+      submitIcon.textContent = 'progress_activity';
+      submitIcon.classList.add('animate-spin');
+      submitText.textContent = 'Menyimpan...';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+        submitIcon.textContent = 'save';
+        submitIcon.classList.remove('animate-spin');
+        submitText.textContent = 'Simpan Progres';
+        showToast('Progres tugas #LP-2026-084 berhasil disimpan!');
+      }, 900);
+    });
+  </script>
+</body></html>
