@@ -9,6 +9,7 @@ use Database\Seeders\LaporinDemoUsersSeeder;
 use Database\Seeders\LaporinReferenceSeeder;
 use Database\Seeders\LaporinSampleComplaintsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 
 uses(RefreshDatabase::class);
 
@@ -77,6 +78,15 @@ it('allows officers to update complaint status and enforces mandatory reason for
             'status' => 'in_progress',
             'note' => 'Petugas menuju lokasi.',
         ])
+        ->assertUnprocessable();
+
+    $this->withToken($officerToken)
+        ->post("/api/v1/complaints/{$complaint->id}/status", [
+            '_method' => 'PATCH',
+            'status' => 'in_progress',
+            'note' => 'Petugas menuju lokasi.',
+            'photos' => [UploadedFile::fake()->image('bukti.jpg')],
+        ], ['Accept' => 'application/json'])
         ->assertOk()
         ->assertJsonPath('data.status', 'in_progress');
 });

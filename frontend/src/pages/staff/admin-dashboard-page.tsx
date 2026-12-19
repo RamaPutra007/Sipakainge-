@@ -6,7 +6,6 @@ import {
     Filter,
     Inbox,
     MapPin,
-    Plus,
     Search,
     User,
     UserCheck,
@@ -17,6 +16,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ComplaintBadge } from '@/components/features/complaint-badge';
+import { LeafletMap } from '@/components/features/leaflet-map';
 import { ErrorState, LoadingState } from '@/components/features/state-feedback';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -38,6 +38,7 @@ import {
     updateComplaintStatus,
     type AdminDashboardData,
 } from '@/services/dashboard-service';
+import type { ComplaintStatus } from '@/types';
 
 export default function AdminDashboardPage() {
     const [searchParams] = useSearchParams();
@@ -50,19 +51,16 @@ export default function AdminDashboardPage() {
     >('all');
     const [showAdvancedFilter, setShowAdvancedFilter] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
+    const [categoryFilter, setCategoryFilter] = useState<string>('all');
+    const [urgencyFilter, setUrgencyFilter] = useState<string>('all');
+    const [officerFilter, setOfficerFilter] = useState<string>('all');
     const [selectedId, setSelectedId] = useState<number | null>(null);
     const [assignDeptId, setAssignDeptId] = useState<string>('');
+    const [assignStatus, setAssignStatus] =
+        useState<ComplaintStatus>('verified');
+    const [assignReason, setAssignReason] = useState('');
     const [assignNote, setAssignNote] = useState('');
     const [assigning, setAssigning] = useState(false);
-    const [assignmentFilter, setAssignmentFilter] = useState<
-        'all' | 'unassigned' | 'assigned'
-    >('all');
-    const [inlineAssignMap, setInlineAssignMap] = useState<
-        Record<number, string>
-    >({});
-    const [inlineAssigningId, setInlineAssigningId] = useState<number | null>(
-        null,
-    );
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -108,6 +106,25 @@ export default function AdminDashboardPage() {
             if (statusFilter === 'resolved' && item.status !== 'resolved') {
                 return false;
             }
+            if (
+                categoryFilter !== 'all' &&
+                String(item.category?.id ?? '') !== categoryFilter
+            ) {
+                return false;
+            }
+            if (urgencyFilter !== 'all' && item.urgency !== urgencyFilter) {
+                return false;
+            }
+            if (officerFilter === 'unassigned' && item.assigned_officer) {
+                return false;
+            }
+            if (
+                officerFilter !== 'all' &&
+                officerFilter !== 'unassigned' &&
+                String(item.assigned_officer?.id ?? '') !== officerFilter
+            ) {
+                return false;
+            }
             if (searchQuery.trim()) {
                 const q = searchQuery.toLowerCase();
                 const match =
@@ -122,7 +139,24 @@ export default function AdminDashboardPage() {
             }
             return true;
         });
-    }, [data?.complaints, statusFilter, searchQuery]);
+    }, [
+        data?.complaints,
+        statusFilter,
+        categoryFilter,
+        urgencyFilter,
+        officerFilter,
+        searchQuery,
+    ]);
+
+    const categoryOptions = useMemo(() => {
+        const map = new Map<number, string>();
+        for (const item of data?.complaints ?? []) {
+            if (item.category) {
+                map.set(item.category.id, item.category.name);
+            }
+        }
+        return Array.from(map.entries()).map(([id, name]) => ({ id, name }));
+    }, [data?.complaints]);
 
     const selected =
         filteredComplaints.find((c) => c.id === selectedId) ??
@@ -135,52 +169,55 @@ export default function AdminDashboardPage() {
                     ? String(selected.assigned_officer.id)
                     : '',
             );
+            setAssignStatus(selected.status);
+            setAssignReason('');
         }
     }, [selected]);
-
-    async function handleAssign(complaintId: number, officerId: string) {
-        try {
-            const updated = await assignComplaintOfficer(
-                complaintId,
-                Number(officerId),
-            );
-            setData((prev) =>
-                prev
-                    ? {
-                          ...prev,
-                          complaints: prev.complaints.map((c) =>
-                              c.id === updated.id ? updated : c,
-                          ),
-                      }
-                    : prev,
-            );
-            toast.success('Penugasan petugas lapangan berhasil diperbarui.');
-        } catch {
-            toast.error('Gagal menugaskan petugas lapangan.');
-        }
-    }
 
     async function handleVerifyAndAssign(e: React.FormEvent) {
         e.preventDefault();
         if (!selected) {
             return;
         }
-        if (!assignDeptId) {
-            toast.error('Pilih Petugas Lapangan terlebih dahulu.');
+        const statusChanged = assignStatus !== selected.status;
+        if (!assignDeptId && !statusChanged) {
+            toast.error(
+                'Pilih Petugas Lapangan atau ubah Status Laporan terlebih dahulu.',
+            );
+            return;
+        }
+        if (
+            (assignStatus === 'on_hold' || assignStatus === 'rejected') &&
+            !assignReason.trim()
+        ) {
+            toast.error(
+                'Alasan wajib diisi saat mengubah status ke Tertunda atau Ditolak.',
+            );
             return;
         }
         setAssigning(true);
         try {
-            let updated = await assignComplaintOfficer(
-                selected.id,
-                Number(assignDeptId),
-            );
-            if (selected.status === 'pending') {
+            let updated = selected;
+            if (assignDeptId) {
+                updated = await assignComplaintOfficer(
+                    selected.id,
+                    Number(assignDeptId),
+                );
+            }
+            const targetStatus =
+                statusChanged
+                    ? assignStatus
+                    : selected.status === 'pending' && assignDeptId
+                      ? 'verified'
+                      : null;
+
+            if (targetStatus) {
                 updated = await updateComplaintStatus(selected.id, {
-                    status: 'verified',
+                    status: targetStatus,
                     note:
                         assignNote.trim() ||
-                        'Laporan diverifikasi dan ditugaskan ke OPD terkait.',
+                        'Diperbarui oleh Admin melalui Manajemen Laporan Masuk.',
+                    reason: assignReason.trim() || undefined,
                 });
             }
             setData((prev) =>
@@ -194,11 +231,12 @@ export default function AdminDashboardPage() {
                     : prev,
             );
             setAssignNote('');
+            setAssignReason('');
             toast.success(
-                `Tiket ${selected.ticket_number} diverifikasi dan ditugaskan.`,
+                `Tiket ${selected.ticket_number} berhasil diperbarui.`,
             );
         } catch {
-            toast.error('Gagal memverifikasi dan menugaskan tiket.');
+            toast.error('Gagal memperbarui status atau penugasan tiket.');
         } finally {
             setAssigning(false);
         }
@@ -218,8 +256,8 @@ export default function AdminDashboardPage() {
                         <h1 className="font-display text-2xl font-bold text-foreground">
                             {activeTab === 'laporan-masuk'
                                 ? 'Manajemen Laporan Masuk'
-                                : activeTab === 'penugasan'
-                                  ? 'Penugasan & Distribusi Instansi'
+                                : activeTab === 'peta'
+                                  ? 'Peta Wilayah Kejadian'
                                   : activeTab === 'analitik'
                                     ? 'Analitik Kinerja & SLA'
                                     : activeTab === 'pengaturan'
@@ -228,9 +266,9 @@ export default function AdminDashboardPage() {
                         </h1>
                         <p className="text-sm text-muted-foreground">
                             {activeTab === 'laporan-masuk'
-                                ? 'Pantau, verifikasi, dan tinjau laporan infrastruktur masyarakat secara real-time.'
-                                : activeTab === 'penugasan'
-                                  ? 'Distribusikan tiket laporan ke Instansi / OPD pelaksana secara cepat dan terukur.'
+                                ? 'Pantau, verifikasi, dan tugaskan laporan infrastruktur masyarakat secara real-time.'
+                                : activeTab === 'peta'
+                                  ? 'Pantau sebaran titik lokasi pengaduan masyarakat di Kota Makassar.'
                                   : activeTab === 'analitik'
                                     ? 'Pantau kepatuhan SLA, laporan tertunda, dan deteksi duplikasi.'
                                     : activeTab === 'pengaturan'
@@ -250,31 +288,116 @@ export default function AdminDashboardPage() {
                             <Filter className="size-4" aria-hidden="true" />
                             <span>Filter Lanjutan</span>
                         </Button>
-                        <Button
-                            asChild
-                            className="min-h-[40px] gap-2 bg-primary text-primary-foreground hover:bg-primary-hover"
-                        >
-                            <Link to="/buat-laporan">
-                                <Plus className="size-4" aria-hidden="true" />
-                                <span>Buat Laporan</span>
-                            </Link>
-                        </Button>
                     </div>
                 </div>
 
                 {showAdvancedFilter && (
-                    <div className="relative">
-                        <Search
-                            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                            aria-hidden="true"
-                        />
-                        <Input
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Cari nomor tiket, judul laporan, atau lokasi..."
-                            className="min-h-[44px] bg-card pl-10"
-                        />
-                    </div>
+                    <Card className="border-border bg-card shadow-xs">
+                        <CardContent className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
+                            <div className="relative lg:col-span-2">
+                                <Search
+                                    className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                                    aria-hidden="true"
+                                />
+                                <Input
+                                    value={searchQuery}
+                                    onChange={(e) =>
+                                        setSearchQuery(e.target.value)
+                                    }
+                                    placeholder="Cari nomor tiket, judul laporan, atau lokasi..."
+                                    className="min-h-[40px] bg-background pl-10 text-xs"
+                                />
+                            </div>
+
+                            <Select
+                                value={categoryFilter}
+                                onValueChange={setCategoryFilter}
+                            >
+                                <SelectTrigger className="min-h-[40px] bg-background text-xs">
+                                    <SelectValue placeholder="Semua Kategori" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">
+                                        Semua Kategori
+                                    </SelectItem>
+                                    {categoryOptions.map((cat) => (
+                                        <SelectItem
+                                            key={cat.id}
+                                            value={String(cat.id)}
+                                        >
+                                            {cat.name}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+
+                            <Select
+                                value={urgencyFilter}
+                                onValueChange={setUrgencyFilter}
+                            >
+                                <SelectTrigger className="min-h-[40px] bg-background text-xs">
+                                    <SelectValue placeholder="Semua Urgensi" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">
+                                        Semua Urgensi
+                                    </SelectItem>
+                                    <SelectItem value="low">Rendah</SelectItem>
+                                    <SelectItem value="medium">
+                                        Sedang
+                                    </SelectItem>
+                                    <SelectItem value="high">Tinggi</SelectItem>
+                                    <SelectItem value="critical">
+                                        Kritis / Darurat
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+
+                            <div className="flex gap-2">
+                                <Select
+                                    value={officerFilter}
+                                    onValueChange={setOfficerFilter}
+                                >
+                                    <SelectTrigger className="min-h-[40px] flex-1 bg-background text-xs">
+                                        <SelectValue placeholder="Semua Petugas" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="all">
+                                            Semua Petugas
+                                        </SelectItem>
+                                        <SelectItem value="unassigned">
+                                            Belum Ditugaskan
+                                        </SelectItem>
+                                        {(data?.officers ?? []).map(
+                                            (officer) => (
+                                                <SelectItem
+                                                    key={officer.id}
+                                                    value={String(officer.id)}
+                                                >
+                                                    {officer.name}
+                                                </SelectItem>
+                                            ),
+                                        )}
+                                    </SelectContent>
+                                </Select>
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                        setSearchQuery('');
+                                        setCategoryFilter('all');
+                                        setUrgencyFilter('all');
+                                        setOfficerFilter('all');
+                                        setStatusFilter('all');
+                                    }}
+                                    className="min-h-[40px] shrink-0 text-xs"
+                                >
+                                    Reset
+                                </Button>
+                            </div>
+                        </CardContent>
+                    </Card>
                 )}
 
                 {loading ? (
@@ -413,7 +536,7 @@ export default function AdminDashboardPage() {
                                             className="shrink-0 text-xs"
                                         >
                                             <Link to="/admin?tab=laporan-masuk">
-                                                Kelola Laporan Masuk →
+                                                Kelola Laporan Masuk â†’
                                             </Link>
                                         </Button>
                                     </CardHeader>
@@ -455,13 +578,17 @@ export default function AdminDashboardPage() {
                                                                 {item.title}
                                                             </p>
                                                             <p className="truncate text-xs text-muted-foreground">
-                                                                {item.department
+                                                                {item
+                                                                    .assigned_officer
                                                                     ?.name ??
+                                                                    item
+                                                                        .department
+                                                                        ?.name ??
                                                                     'Belum Ditugaskan'}
                                                             </p>
                                                         </div>
                                                         <Link
-                                                            to="/admin?tab=penugasan"
+                                                            to="/admin?tab=laporan-masuk"
                                                             className="shrink-0 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-primary hover:bg-primary/5"
                                                         >
                                                             Tugaskan
@@ -479,10 +606,10 @@ export default function AdminDashboardPage() {
                                                 Kesiapan OPD &amp; Petugas
                                             </CardTitle>
                                             <Link
-                                                to="/admin?tab=penugasan"
+                                                to="/admin?tab=laporan-masuk"
                                                 className="text-xs font-semibold text-primary hover:underline"
                                             >
-                                                Buka Penugasan →
+                                                Kelola Laporan â†’
                                             </Link>
                                         </CardHeader>
                                         <CardContent className="grid grid-cols-2 gap-3">
@@ -651,7 +778,7 @@ export default function AdminDashboardPage() {
                                                                 {row.category
                                                                     ?.name ??
                                                                     '-'}{' '}
-                                                                •{' '}
+                                                                â€¢{' '}
                                                                 {row.location
                                                                     ?.address_text ??
                                                                     '-'}
@@ -660,41 +787,74 @@ export default function AdminDashboardPage() {
                                                     </div>
                                                     <Select
                                                         value={
-                                                            row.department?.id
+                                                            row.assigned_officer
+                                                                ?.id
                                                                 ? String(
                                                                       row
-                                                                          .department
+                                                                          .assigned_officer
                                                                           .id,
                                                                   )
                                                                 : undefined
                                                         }
-                                                        onValueChange={(val) =>
-                                                            void handleAssign(
-                                                                row.id,
-                                                                val,
-                                                            )
-                                                        }
+                                                        onValueChange={async (
+                                                            val,
+                                                        ) => {
+                                                            try {
+                                                                const updated =
+                                                                    await assignComplaintOfficer(
+                                                                        row.id,
+                                                                        Number(
+                                                                            val,
+                                                                        ),
+                                                                    );
+                                                                setData((prev) =>
+                                                                    prev
+                                                                        ? {
+                                                                              ...prev,
+                                                                              complaints:
+                                                                                  prev.complaints.map(
+                                                                                      (
+                                                                                          c,
+                                                                                      ) =>
+                                                                                          c.id ===
+                                                                                          updated.id
+                                                                                              ? updated
+                                                                                              : c,
+                                                                                  ),
+                                                                          }
+                                                                        : prev,
+                                                                );
+                                                                toast.success(
+                                                                    'Penugasan petugas berhasil diperbarui.',
+                                                                );
+                                                            } catch {
+                                                                toast.error(
+                                                                    'Gagal menugaskan petugas.',
+                                                                );
+                                                            }
+                                                        }}
                                                     >
                                                         <SelectTrigger className="min-h-[44px] w-full bg-background">
-                                                            <SelectValue placeholder="Tugaskan Instansi / OPD" />
+                                                            <SelectValue placeholder="-- Pilih Petugas Lapangan --" />
                                                         </SelectTrigger>
                                                         <SelectContent>
-                                                            {data.departments.map(
-                                                                (dept) => (
-                                                                    <SelectItem
-                                                                        key={
-                                                                            dept.id
-                                                                        }
-                                                                        value={String(
-                                                                            dept.id,
-                                                                        )}
-                                                                    >
-                                                                        {
-                                                                            dept.name
-                                                                        }
-                                                                    </SelectItem>
-                                                                ),
-                                                            )}
+                                                            {(
+                                                                data.officers ??
+                                                                []
+                                                            ).map((officer) => (
+                                                                <SelectItem
+                                                                    key={
+                                                                        officer.id
+                                                                    }
+                                                                    value={String(
+                                                                        officer.id,
+                                                                    )}
+                                                                >
+                                                                    {
+                                                                        officer.name
+                                                                    }
+                                                                </SelectItem>
+                                                            ))}
                                                         </SelectContent>
                                                     </Select>
                                                 </article>
@@ -889,7 +1049,7 @@ export default function AdminDashboardPage() {
                                                                       .reporter
                                                                       ?.name ??
                                                                   'Warga')}{' '}
-                                                            •{' '}
+                                                            â€¢{' '}
                                                             {formatIndonesianDateTime(
                                                                 selected.submitted_at,
                                                             )}
@@ -902,6 +1062,72 @@ export default function AdminDashboardPage() {
                                                 onSubmit={handleVerifyAndAssign}
                                                 className="space-y-3"
                                             >
+                                                <div className="space-y-1.5">
+                                                    <Label>Status Laporan</Label>
+                                                    <Select
+                                                        value={assignStatus}
+                                                        onValueChange={(val) =>
+                                                            setAssignStatus(
+                                                                val as ComplaintStatus,
+                                                            )
+                                                        }
+                                                    >
+                                                        <SelectTrigger className="min-h-[42px]">
+                                                            <SelectValue />
+                                                        </SelectTrigger>
+                                                        <SelectContent>
+                                                            <SelectItem value="pending">
+                                                                Menunggu
+                                                            </SelectItem>
+                                                            <SelectItem value="verified">
+                                                                Diverifikasi
+                                                            </SelectItem>
+                                                            <SelectItem value="in_progress">
+                                                                Diproses
+                                                            </SelectItem>
+                                                            <SelectItem value="on_hold">
+                                                                Tertunda
+                                                            </SelectItem>
+                                                            <SelectItem value="resolved">
+                                                                Selesai
+                                                            </SelectItem>
+                                                            <SelectItem value="rejected">
+                                                                Ditolak
+                                                            </SelectItem>
+                                                        </SelectContent>
+                                                    </Select>
+                                                </div>
+
+                                                {(assignStatus === 'on_hold' ||
+                                                    assignStatus ===
+                                                        'rejected') && (
+                                                    <div className="space-y-1.5">
+                                                        <Label htmlFor="admin-assign-reason">
+                                                            Alasan{' '}
+                                                            {assignStatus ===
+                                                            'on_hold'
+                                                                ? 'Penundaan'
+                                                                : 'Penolakan'}{' '}
+                                                            <span className="text-destructive">
+                                                                *
+                                                            </span>
+                                                        </Label>
+                                                        <textarea
+                                                            id="admin-assign-reason"
+                                                            rows={2}
+                                                            value={assignReason}
+                                                            onChange={(e) =>
+                                                                setAssignReason(
+                                                                    e.target
+                                                                        .value,
+                                                                )
+                                                            }
+                                                            placeholder="Jelaskan alasan perubahan status..."
+                                                            className="w-full rounded-lg border border-input bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                                        />
+                                                    </div>
+                                                )}
+
                                                 <div className="space-y-1.5">
                                                     <Label>
                                                         Petugas Lapangan
@@ -971,7 +1197,7 @@ export default function AdminDashboardPage() {
                                                     <span>
                                                         {assigning
                                                             ? 'Memproses...'
-                                                            : 'Verifikasi & Tugaskan'}
+                                                            : 'Simpan Status & Penugasan'}
                                                     </span>
                                                 </Button>
                                             </form>
@@ -981,258 +1207,67 @@ export default function AdminDashboardPage() {
                             </div>
                         )}
 
-                        {/* Penugasan & Distribusi Instansi (activeTab === 'penugasan') */}
-                        {activeTab === 'penugasan' && (
-                            <div className="space-y-5">
-                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-                                    <Card className="border-border bg-card shadow-xs">
-                                        <CardContent className="flex items-center justify-between p-4">
-                                            <div>
-                                                <p className="text-xs text-muted-foreground">
-                                                    Belum Ditugaskan
-                                                </p>
-                                                <p className="mt-1 font-display text-2xl font-bold text-amber-600">
-                                                    {
-                                                        data.complaints.filter(
-                                                            (c) =>
-                                                                !c.assigned_officer,
-                                                        ).length
-                                                    }
-                                                </p>
-                                            </div>
-                                            <AlertTriangle className="size-5 text-amber-600" />
-                                        </CardContent>
-                                    </Card>
-                                    <Card className="border-border bg-card shadow-xs">
-                                        <CardContent className="flex items-center justify-between p-4">
-                                            <div>
-                                                <p className="text-xs text-muted-foreground">
-                                                    Sudah Ditugaskan
-                                                </p>
-                                                <p className="mt-1 font-display text-2xl font-bold text-emerald-600">
-                                                    {
-                                                        data.complaints.filter(
-                                                            (c) =>
-                                                                !!c.assigned_officer,
-                                                        ).length
-                                                    }
-                                                </p>
-                                            </div>
-                                            <UserCheck className="size-5 text-emerald-600" />
-                                        </CardContent>
-                                    </Card>
-                                    <Card className="border-border bg-card shadow-xs">
-                                        <CardContent className="flex items-center justify-between p-4">
-                                            <div>
-                                                <p className="text-xs text-muted-foreground">
-                                                    Instansi / OPD Aktif
-                                                </p>
-                                                <p className="mt-1 font-display text-2xl font-bold text-primary">
-                                                    {data.departments.length}
-                                                </p>
-                                            </div>
-                                            <Building2 className="size-5 text-primary" />
-                                        </CardContent>
-                                    </Card>
-                                </div>
-
-                                <Card className="border-border bg-card shadow-xs">
-                                    <CardHeader className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
-                                        <div>
-                                            <CardTitle className="font-display text-base">
-                                                Daftar Penugasan Tiket ke
-                                                Petugas Lapangan
-                                            </CardTitle>
-                                            <p className="mt-0.5 text-xs text-muted-foreground">
-                                                Pilih nama petugas lapangan dan
-                                                klik Tugaskan secara langsung.
-                                            </p>
-                                        </div>
-                                        <div className="flex flex-wrap items-center gap-1.5">
-                                            {(
-                                                [
-                                                    {
-                                                        key: 'all',
-                                                        label: 'Semua',
-                                                    },
-                                                    {
-                                                        key: 'unassigned',
-                                                        label: 'Belum Ditugaskan',
-                                                    },
-                                                    {
-                                                        key: 'assigned',
-                                                        label: 'Sudah Ditugaskan',
-                                                    },
-                                                ] as const
-                                            ).map((pill) => (
-                                                <button
-                                                    key={pill.key}
-                                                    type="button"
-                                                    onClick={() =>
-                                                        setAssignmentFilter(
-                                                            pill.key,
-                                                        )
-                                                    }
-                                                    className={cn(
-                                                        'rounded-full px-3 py-1 text-xs font-medium transition-colors',
-                                                        assignmentFilter ===
-                                                            pill.key
-                                                            ? 'bg-primary text-primary-foreground'
-                                                            : 'bg-surface-dim text-muted-foreground hover:text-foreground',
-                                                    )}
-                                                >
-                                                    {pill.label}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </CardHeader>
-                                    <CardContent className="divide-y divide-border p-0">
-                                        {filteredComplaints
-                                            .filter((item) => {
-                                                if (
-                                                    assignmentFilter ===
-                                                    'unassigned'
-                                                ) {
-                                                    return !item.assigned_officer;
-                                                }
-                                                if (
-                                                    assignmentFilter ===
-                                                    'assigned'
-                                                ) {
-                                                    return !!item.assigned_officer;
-                                                }
-                                                return true;
-                                            })
-                                            .map((item) => {
-                                                const currentOfficer =
-                                                    inlineAssignMap[item.id] ??
-                                                    (item.assigned_officer?.id
-                                                        ? String(
-                                                              item
-                                                                  .assigned_officer
-                                                                  .id,
-                                                          )
-                                                        : '');
-                                                return (
-                                                    <div
-                                                        key={item.id}
-                                                        className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
-                                                    >
-                                                        <div className="min-w-0 space-y-1">
-                                                            <div className="flex flex-wrap items-center gap-2">
-                                                                <span className="font-mono text-xs font-bold text-primary">
-                                                                    {
-                                                                        item.ticket_number
-                                                                    }
-                                                                </span>
-                                                                <ComplaintBadge
-                                                                    type="status"
-                                                                    value={
-                                                                        item.status
-                                                                    }
-                                                                />
-                                                                <ComplaintBadge
-                                                                    type="urgency"
-                                                                    value={
-                                                                        item.urgency
-                                                                    }
-                                                                />
-                                                            </div>
-                                                            <p className="font-display text-sm font-semibold text-foreground">
-                                                                {item.title}
-                                                            </p>
-                                                            <p className="text-xs text-muted-foreground">
-                                                                {item.location
-                                                                    ?.address_text ??
-                                                                    '-'}{' '}
-                                                                • Petugas:{' '}
-                                                                <strong className="text-foreground">
-                                                                    {item
-                                                                        .assigned_officer
-                                                                        ?.name ??
-                                                                        'Belum Ditugaskan'}
-                                                                </strong>
-                                                            </p>
-                                                        </div>
-
-                                                        <div className="flex shrink-0 items-center gap-2">
-                                                            <Select
-                                                                value={
-                                                                    currentOfficer
-                                                                }
-                                                                onValueChange={(
-                                                                    val,
-                                                                ) =>
-                                                                    setInlineAssignMap(
-                                                                        (
-                                                                            prev,
-                                                                        ) => ({
-                                                                            ...prev,
-                                                                            [item.id]:
-                                                                                val,
-                                                                        }),
-                                                                    )
-                                                                }
-                                                            >
-                                                                <SelectTrigger className="w-56 bg-background text-xs">
-                                                                    <SelectValue placeholder="-- Pilih Petugas Lapangan --" />
-                                                                </SelectTrigger>
-                                                                <SelectContent>
-                                                                    {(
-                                                                        data.officers ??
-                                                                        []
-                                                                    ).map(
-                                                                        (
-                                                                            officer,
-                                                                        ) => (
-                                                                            <SelectItem
-                                                                                key={
-                                                                                    officer.id
-                                                                                }
-                                                                                value={String(
-                                                                                    officer.id,
-                                                                                )}
-                                                                            >
-                                                                                {
-                                                                                    officer.name
-                                                                                }
-                                                                            </SelectItem>
-                                                                        ),
-                                                                    )}
-                                                                </SelectContent>
-                                                            </Select>
-                                                            <Button
-                                                                type="button"
-                                                                disabled={
-                                                                    !currentOfficer ||
-                                                                    inlineAssigningId ===
-                                                                        item.id
-                                                                }
-                                                                onClick={async () => {
-                                                                    setInlineAssigningId(
-                                                                        item.id,
-                                                                    );
-                                                                    await handleAssign(
-                                                                        item.id,
-                                                                        currentOfficer,
-                                                                    );
-                                                                    setInlineAssigningId(
-                                                                        null,
-                                                                    );
-                                                                }}
-                                                                className="bg-primary text-xs font-semibold text-primary-foreground hover:bg-primary-hover"
-                                                            >
-                                                                {inlineAssigningId ===
-                                                                item.id
-                                                                    ? 'Menyimpan...'
-                                                                    : 'Tugaskan'}
-                                                            </Button>
-                                                        </div>
-                                                    </div>
-                                                );
-                                            })}
+                        {/* Peta Wilayah (activeTab === 'peta') */}
+                        {activeTab === 'peta' && (
+                            <div className="space-y-4">
+                                <Card className="overflow-hidden border-border bg-card shadow-xs">
+                                    <CardContent className="p-0">
+                                        <LeafletMap
+                                            mode="viewer"
+                                            complaints={filteredComplaints}
+                                            selectedId={selected?.id ?? null}
+                                            onSelectComplaint={(id) =>
+                                                setSelectedId(id)
+                                            }
+                                            className="h-[440px] w-full"
+                                        />
                                     </CardContent>
                                 </Card>
+
+                                {selected && (
+                                    <Card className="border-border bg-card shadow-xs">
+                                        <CardContent className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
+                                            <div className="min-w-0 space-y-1">
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <span className="font-mono text-xs font-bold text-primary">
+                                                        {selected.ticket_number}
+                                                    </span>
+                                                    <ComplaintBadge
+                                                        type="status"
+                                                        value={selected.status}
+                                                    />
+                                                    <ComplaintBadge
+                                                        type="urgency"
+                                                        value={selected.urgency}
+                                                    />
+                                                </div>
+                                                <p className="font-display text-base font-bold text-foreground">
+                                                    {selected.title}
+                                                </p>
+                                                <p className="text-xs text-muted-foreground">
+                                                    {selected.location
+                                                        ?.address_text ??
+                                                        'Alamat belum tersedia'}{' '}
+                                                    • Petugas:{' '}
+                                                    <strong className="text-foreground">
+                                                        {selected
+                                                            .assigned_officer
+                                                            ?.name ??
+                                                            'Belum Ditugaskan'}
+                                                    </strong>
+                                                </p>
+                                            </div>
+                                            <Button
+                                                asChild
+                                                className="shrink-0 bg-primary text-primary-foreground hover:bg-primary-hover"
+                                            >
+                                                <Link to="/admin?tab=laporan-masuk">
+                                                    Kelola &amp; Tugaskan
+                                                </Link>
+                                            </Button>
+                                        </CardContent>
+                                    </Card>
+                                )}
                             </div>
                         )}
 

@@ -19,6 +19,7 @@ import {
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ComplaintCard } from '@/components/features/complaint-card';
+import { LeafletMap } from '@/components/features/leaflet-map';
 import { LogoutDialog } from '@/components/features/logout-dialog';
 import {
     EmptyState,
@@ -28,7 +29,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/contexts/auth-context';
-import PublicLayout from '@/layouts/public-layout';
+import StaffLayout from '@/layouts/staff-layout';
 import { cn } from '@/lib/utils';
 import {
     fetchCitizenDashboard,
@@ -48,6 +49,7 @@ export default function CitizenDashboardPage() {
     );
     const [logoutOpen, setLogoutOpen] = useState(false);
     const [defaultAnonymous, setDefaultAnonymous] = useState(false);
+    const [selectedMapId, setSelectedMapId] = useState<number | null>(null);
 
     useEffect(() => {
         if (user?.id) {
@@ -95,8 +97,8 @@ export default function CitizenDashboardPage() {
     }, [data, statusFilter]);
 
     return (
-        <PublicLayout isAuthenticated>
-            <div className="mx-auto w-full max-w-[1200px] space-y-6 px-4 py-5 md:space-y-8 md:px-6 md:py-8">
+        <StaffLayout role="citizen">
+            <div className="space-y-6">
                 {/* Mobile Header Greeting & Location (mirrors beranda_aplikasi_masyarakat_laporin) */}
                 <div className="flex items-start justify-between gap-3 sm:hidden">
                     <div className="space-y-1.5">
@@ -271,10 +273,10 @@ export default function CitizenDashboardPage() {
                     </div>
                 </div>
 
-                {/* Citizen Quick Menu (Dashboard · Buat Laporan · Laporan Saya · Detail · Peta · Notifikasi · Profil) */}
+                {/* Citizen Quick Menu (Mobile only; Desktop uses Sidebar in StaffLayout) */}
                 <nav
                     aria-label="Menu Masyarakat"
-                    className="flex items-center gap-2 overflow-x-auto pb-1"
+                    className="flex items-center gap-2 overflow-x-auto pb-1 lg:hidden"
                 >
                     {[
                         { label: 'Dashboard', href: '/dashboard', tab: null },
@@ -285,7 +287,11 @@ export default function CitizenDashboardPage() {
                             tab: 'laporan-saya',
                         },
                         { label: 'Detail Laporan', href: '/lacak', tab: '__route__' },
-                        { label: 'Peta', href: '/peta', tab: '__route__' },
+                        {
+                            label: 'Peta',
+                            href: '/dashboard?tab=peta',
+                            tab: 'peta',
+                        },
                         {
                             label: 'Notifikasi',
                             href: '/dashboard?tab=notifikasi',
@@ -323,6 +329,28 @@ export default function CitizenDashboardPage() {
                     <ErrorState onRetry={() => void load()} />
                 ) : (
                     <>
+                        {activeTab === 'peta' && (
+                            <div className="space-y-4">
+                                <Card className="overflow-hidden border-border bg-card shadow-xs">
+                                    <CardContent className="p-0">
+                                        <LeafletMap
+                                            mode="viewer"
+                                            complaints={data.complaints}
+                                            selectedId={
+                                                selectedMapId ??
+                                                data.complaints[0]?.id ??
+                                                null
+                                            }
+                                            onSelectComplaint={(id) =>
+                                                setSelectedMapId(id)
+                                            }
+                                            className="h-[420px] w-full"
+                                        />
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        )}
+
                         {activeTab === 'profil' && (
                             <div className="space-y-4">
                                 <Card className="border-border bg-card">
@@ -660,6 +688,6 @@ export default function CitizenDashboardPage() {
             </div>
 
             <LogoutDialog open={logoutOpen} onOpenChange={setLogoutOpen} />
-        </PublicLayout>
+        </StaffLayout>
     );
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\AttachmentType;
 use App\Enums\ComplaintChannel;
 use App\Enums\ComplaintStatus;
 use App\Enums\RoleName;
@@ -12,6 +13,7 @@ use App\Http\Resources\ComplaintResource;
 use App\Models\ApiToken;
 use App\Models\AuditLog;
 use App\Models\Complaint;
+use App\Models\ComplaintAttachment;
 use App\Models\ComplaintCategory;
 use App\Models\Department;
 use App\Models\SystemSetting;
@@ -23,6 +25,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Throwable;
 
@@ -97,17 +100,23 @@ class DashboardController extends Controller
 
     public function updateStatus(Request $request, Complaint $complaint): JsonResponse
     {
+        /** @var User $actor */
+        $actor = $request->user();
+        $actor->loadMissing('department');
+
         $validated = $request->validate([
             'status' => ['required', 'string', Rule::enum(ComplaintStatus::class)],
             'note' => ['nullable', 'string', 'max:2000'],
             'reason' => ['nullable', 'string', 'max:1000'],
             'estimated_follow_up_at' => ['nullable', 'date'],
             'visibility' => ['nullable', 'string', Rule::in(['public', 'internal'])],
+            'photos' => [Rule::requiredIf($actor->role === RoleName::Officer), 'array', 'min:1'],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ], [
+            'photos.required' => 'Bukti foto wajib dilampirkan saat petugas memperbarui status laporan.',
+            'photos.min' => 'Minimal 1 bukti foto wajib dilampirkan.',
+            'photos.*.image' => 'Bukti harus berupa file gambar (JPG, PNG, atau WEBP).',
         ]);
-
-        /** @var User $actor */
-        $actor = $request->user();
-        $actor->loadMissing('department');
 
         $updated = $this->trackingService->transitionStatus(
             complaint: $complaint,
@@ -120,6 +129,24 @@ class DashboardController extends Controller
                 : null,
             visibility: $validated['visibility'] ?? 'public',
         );
+
+        foreach ($request->file('photos', []) as $file) {
+            $storedPath = Storage::disk('public')->putFile("complaints/{$complaint->id}/resolution", $file);
+            if (is_string($storedPath)) {
+                ComplaintAttachment::query()->create([
+                    'complaint_id' => $complaint->id,
+                    'uploaded_by_user_id' => $actor->id,
+                    'type' => AttachmentType::ResolutionEvidence,
+                    'disk' => 'public',
+                    'path' => $storedPath,
+                    'mime_type' => $file->getMimeType(),
+                    'size_bytes' => $file->getSize(),
+                    'caption' => 'Bukti penanganan petugas ('.$validated['status'].')',
+                ]);
+            }
+        }
+
+        $updated->load('attachments');
 
         return response()->json([
             'data' => new ComplaintResource($updated),

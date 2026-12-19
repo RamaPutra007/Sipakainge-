@@ -1,5 +1,6 @@
 import {
     BarChart3,
+    Bell,
     BookOpen,
     Building2,
     CheckCircle2,
@@ -7,16 +8,19 @@ import {
     FileText,
     Globe,
     History,
+    Home,
     Inbox,
     LayoutDashboard,
     LogOut,
     Map,
     MapPin,
+    Plus,
+    PlusCircle,
+    Search,
     Settings,
     ShieldAlert,
     ShieldCheck,
     User,
-    UserCheck,
     Users,
 } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
@@ -29,11 +33,12 @@ import { useAuth } from '@/contexts/auth-context';
 import type { RoleName } from '@/types';
 
 type StaffLayoutProps = PropsWithChildren<{
-    role: Exclude<RoleName, 'citizen'>;
+    role: RoleName;
     userName?: string;
 }>;
 
-const ROLE_LABELS: Record<Exclude<RoleName, 'citizen'>, string> = {
+const ROLE_LABELS: Record<RoleName, string> = {
+    citizen: 'Masyarakat',
     officer: 'Petugas Lapangan',
     admin: 'Admin Pengaduan',
     super_admin: 'Super Admin',
@@ -45,7 +50,44 @@ type StaffMenuItem = {
     icon: typeof ClipboardList;
 };
 
-const ROLE_MENUS: Record<Exclude<RoleName, 'citizen'>, StaffMenuItem[]> = {
+const ROLE_MENUS: Record<RoleName, StaffMenuItem[]> = {
+    citizen: [
+        {
+            label: 'Dashboard',
+            href: '/dashboard',
+            icon: LayoutDashboard,
+        },
+        {
+            label: 'Buat Laporan',
+            href: '/buat-laporan',
+            icon: PlusCircle,
+        },
+        {
+            label: 'Laporan Saya',
+            href: '/dashboard?tab=laporan-saya',
+            icon: FileText,
+        },
+        {
+            label: 'Detail Laporan',
+            href: '/lacak',
+            icon: Search,
+        },
+        {
+            label: 'Peta Kejadian',
+            href: '/dashboard?tab=peta',
+            icon: MapPin,
+        },
+        {
+            label: 'Notifikasi',
+            href: '/dashboard?tab=notifikasi',
+            icon: Bell,
+        },
+        {
+            label: 'Profil',
+            href: '/dashboard?tab=profil',
+            icon: User,
+        },
+    ],
     officer: [
         {
             label: 'Tugas Saya',
@@ -80,13 +122,8 @@ const ROLE_MENUS: Record<Exclude<RoleName, 'citizen'>, StaffMenuItem[]> = {
             icon: Inbox,
         },
         {
-            label: 'Penugasan',
-            href: '/admin?tab=penugasan',
-            icon: UserCheck,
-        },
-        {
             label: 'Peta Wilayah',
-            href: '/peta',
+            href: '/admin?tab=peta',
             icon: MapPin,
         },
         {
@@ -191,9 +228,8 @@ export default function StaffLayout({
             document.removeEventListener('focusin', handleFocusIn);
         };
     }, []);
-    const effectiveRole =
-        user?.role && user.role !== 'citizen' ? user.role : role;
-    const displayName = user?.name ?? userName ?? 'Staf Laporin+';
+    const effectiveRole = user?.role ?? role;
+    const displayName = user?.name ?? userName ?? 'Pengguna Laporin+';
     const visibleLinks = ROLE_MENUS[effectiveRole];
 
     const sidebarNav = (
@@ -317,12 +353,98 @@ export default function StaffLayout({
                 </main>
             </div>
 
-            {/* Mobile Bottom Navigation Bar for Staff Roles */}
+            {/* Mobile Bottom Navigation Bar */}
             <nav
                 aria-label={`Navigasi Bawah ${ROLE_LABELS[effectiveRole]}`}
                 className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur-md lg:hidden"
             >
-                <div className="mx-auto grid h-16 max-w-[430px] grid-cols-4 items-center px-1">
+                <div
+                    className={cn(
+                        'mx-auto grid h-16 max-w-[430px] items-center px-1',
+                        effectiveRole === 'citizen'
+                            ? 'grid-cols-5'
+                            : 'grid-cols-4',
+                    )}
+                >
+                    {effectiveRole === 'citizen' && (
+                        <>
+                            <Link
+                                to="/dashboard"
+                                aria-current={
+                                    pathname === '/dashboard' && !search
+                                        ? 'page'
+                                        : undefined
+                                }
+                                className={cn(
+                                    'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                    pathname === '/dashboard' && !search
+                                        ? 'font-semibold text-primary'
+                                        : 'text-muted-foreground hover:text-primary',
+                                )}
+                            >
+                                <Home className="size-5" aria-hidden="true" />
+                                <span className="text-[11px] leading-tight">
+                                    Beranda
+                                </span>
+                            </Link>
+                            <Link
+                                to="/dashboard?tab=peta"
+                                className={cn(
+                                    'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                    search.includes('tab=peta')
+                                        ? 'font-semibold text-primary'
+                                        : 'text-muted-foreground hover:text-primary',
+                                )}
+                            >
+                                <MapPin className="size-5" aria-hidden="true" />
+                                <span className="text-[11px] font-medium leading-tight">
+                                    Peta
+                                </span>
+                            </Link>
+                            <Link
+                                to="/buat-laporan"
+                                className="flex flex-col items-center justify-center gap-0.5"
+                            >
+                                <span className="-mt-4 flex size-11 items-center justify-center rounded-full bg-[#FEA619] text-[#2A1700] shadow-md">
+                                    <Plus className="size-5" aria-hidden="true" />
+                                </span>
+                                <span className="text-[11px] font-semibold text-foreground">
+                                    Lapor
+                                </span>
+                            </Link>
+                            <Link
+                                to="/dashboard?tab=laporan-saya"
+                                className={cn(
+                                    'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                    search.includes('tab=laporan-saya')
+                                        ? 'font-semibold text-primary'
+                                        : 'text-muted-foreground hover:text-primary',
+                                )}
+                            >
+                                <FileText
+                                    className="size-5"
+                                    aria-hidden="true"
+                                />
+                                <span className="text-[11px] font-medium leading-tight">
+                                    Laporan
+                                </span>
+                            </Link>
+                            <Link
+                                to="/dashboard?tab=profil"
+                                className={cn(
+                                    'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                    search.includes('tab=profil')
+                                        ? 'font-semibold text-primary'
+                                        : 'text-muted-foreground hover:text-primary',
+                                )}
+                            >
+                                <User className="size-5" aria-hidden="true" />
+                                <span className="text-[11px] font-medium leading-tight">
+                                    Profil
+                                </span>
+                            </Link>
+                        </>
+                    )}
                     {effectiveRole === 'officer' && (
                         <>
                             <Link
@@ -447,8 +569,13 @@ export default function StaffLayout({
                                 </span>
                             </Link>
                             <Link
-                                to="/peta"
-                                className="flex min-h-[44px] flex-col items-center justify-center gap-1 text-muted-foreground transition-colors hover:text-primary"
+                                to="/admin?tab=peta"
+                                className={cn(
+                                    'flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors',
+                                    search.includes('tab=peta')
+                                        ? 'font-semibold text-primary'
+                                        : 'text-muted-foreground hover:text-primary',
+                                )}
                             >
                                 <MapPin
                                     className="size-5"
@@ -520,7 +647,8 @@ export default function StaffLayout({
                         </>
                     )}
 
-                    {effectiveRole !== 'officer' && (
+                    {effectiveRole !== 'officer' &&
+                        effectiveRole !== 'citizen' && (
                         <button
                             type="button"
                             onClick={() => setLogoutOpen(true)}

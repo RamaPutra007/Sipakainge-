@@ -156,8 +156,40 @@ export async function updateComplaintStatus(
         note?: string;
         reason?: string;
         estimated_follow_up_at?: string;
+        photos?: File[];
     },
 ): Promise<Complaint> {
+    if (payload.photos && payload.photos.length > 0) {
+        const formData = new FormData();
+        formData.append('_method', 'PATCH');
+        formData.append('status', payload.status);
+        if (payload.note) {
+            formData.append('note', payload.note);
+        }
+        if (payload.reason) {
+            formData.append('reason', payload.reason);
+        }
+        if (payload.estimated_follow_up_at) {
+            formData.append(
+                'estimated_follow_up_at',
+                payload.estimated_follow_up_at,
+            );
+        }
+        for (const file of payload.photos) {
+            formData.append('photos[]', file);
+        }
+        const res = await api.post<{ data: Complaint }>(
+            `/complaints/${complaintId}/status`,
+            formData,
+            {
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                },
+            },
+        );
+        return res.data.data;
+    }
+
     const res = await api.patch<{ data: Complaint }>(
         `/complaints/${complaintId}/status`,
         payload,

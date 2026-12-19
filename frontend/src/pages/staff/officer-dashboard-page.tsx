@@ -109,6 +109,12 @@ export default function OfficerDashboardPage() {
             );
             return;
         }
+        if (proofFiles.length === 0) {
+            toast.error(
+                'Foto bukti penanganan wajib dilampirkan saat memperbarui status laporan.',
+            );
+            return;
+        }
 
         setUpdating(true);
         try {
@@ -117,6 +123,7 @@ export default function OfficerDashboardPage() {
                 note: note.trim() || undefined,
                 reason: reason.trim() || undefined,
                 estimated_follow_up_at: followUpDate || undefined,
+                photos: proofFiles,
             });
             setData((prev) =>
                 prev
@@ -1356,10 +1363,11 @@ export default function OfficerDashboardPage() {
                         <CardContent className="space-y-3 p-4">
                             <div className="flex items-center justify-between">
                                 <p className="font-display text-sm font-bold text-foreground">
-                                    Foto Bukti Penanganan
+                                    Foto Bukti Penanganan{' '}
+                                    <span className="text-destructive">*</span>
                                 </p>
-                                <span className="text-xs text-muted-foreground">
-                                    Maks. 5 MB
+                                <span className="text-xs font-medium text-amber-700">
+                                    Wajib • Maks. 5 MB
                                 </span>
                             </div>
 
