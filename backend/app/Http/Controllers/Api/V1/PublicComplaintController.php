@@ -14,6 +14,7 @@ use App\Models\ComplaintCategory;
 use App\Services\Complaint\ComplaintService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PublicComplaintController extends Controller
 {
@@ -51,6 +52,29 @@ class PublicComplaintController extends Controller
         ], 201);
     }
 
+    public function storeAuthenticated(StoreAnonymousComplaintRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+        $channel = isset($validated['channel'])
+            ? ComplaintChannel::from($validated['channel'])
+            : ComplaintChannel::Web;
+
+        $result = $this->complaintService->create(
+            data: array_merge($validated, [
+                'is_anonymous' => $request->boolean('is_anonymous', false),
+            ]),
+            actor: $request->user(),
+            channel: $channel,
+        );
+
+        return response()->json([
+            'data' => new ComplaintResource($result['complaint']),
+            'meta' => [
+                'tracking_code' => $result['tracking_code'],
+            ],
+        ], 201);
+    }
+
     public function listPublic(Request $request): JsonResponse
     {
         $query = Complaint::query()
@@ -68,13 +92,14 @@ class PublicComplaintController extends Controller
         if ($request->filled('q')) {
             $term = $request->string('q')->trim()->toString();
             $hashed = hash('sha256', $term);
+            $likeOp = DB::connection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
 
-            $query->where(function ($q) use ($term, $hashed): void {
-                $q->where('ticket_number', 'like', "%{$term}%")
+            $query->where(function ($q) use ($term, $hashed, $likeOp): void {
+                $q->where('ticket_number', $likeOp, "%{$term}%")
                     ->orWhere('tracking_code_hash', $hashed)
-                    ->orWhere('title', 'like', "%{$term}%")
-                    ->orWhereHas('location', function ($locQuery) use ($term): void {
-                        $locQuery->where('address_text', 'like', "%{$term}%");
+                    ->orWhere('title', $likeOp, "%{$term}%")
+                    ->orWhereHas('location', function ($locQuery) use ($term, $likeOp): void {
+                        $locQuery->where('address_text', $likeOp, "%{$term}%");
                     });
             });
         }
@@ -120,11 +145,12 @@ class PublicComplaintController extends Controller
 
         if ($request->filled('q')) {
             $term = $request->string('q')->trim()->toString();
-            $query->where(function ($q) use ($term): void {
-                $q->where('ticket_number', 'like', "%{$term}%")
-                    ->orWhere('title', 'like', "%{$term}%")
-                    ->orWhereHas('location', function ($locQuery) use ($term): void {
-                        $locQuery->where('address_text', 'like', "%{$term}%");
+            $likeOp = DB::connection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
+            $query->where(function ($q) use ($term, $likeOp): void {
+                $q->where('ticket_number', $likeOp, "%{$term}%")
+                    ->orWhere('title', $likeOp, "%{$term}%")
+                    ->orWhereHas('location', function ($locQuery) use ($term, $likeOp): void {
+                        $locQuery->where('address_text', $likeOp, "%{$term}%");
                     });
             });
         }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\RoleName;
 use App\Models\Complaint;
+use App\Models\ComplaintCategory;
 use Database\Seeders\LaporinDemoUsersSeeder;
 use Database\Seeders\LaporinReferenceSeeder;
 use Database\Seeders\LaporinSampleComplaintsSeeder;
@@ -78,4 +79,34 @@ it('allows officers to update complaint status and enforces mandatory reason for
         ])
         ->assertOk()
         ->assertJsonPath('data.status', 'in_progress');
+});
+
+it('registers a citizen, creates an authenticated complaint, and shows it on citizen dashboard', function (): void {
+    $regRes = $this->postJson('/api/v1/auth/register', [
+        'name' => 'Warga Baru',
+        'email' => 'wargabaru@laporin.test',
+        'password' => 'password123',
+        'password_confirmation' => 'password123',
+    ])->assertCreated();
+
+    $token = $regRes->json('data.token');
+    $categoryId = ComplaintCategory::query()->firstOrFail()->id;
+
+    $this->withToken($token)
+        ->postJson('/api/v1/complaints', [
+            'category_id' => $categoryId,
+            'title' => 'Lampu jalan mati di Jl. Racing Centre',
+            'description' => 'Lampu penerangan jalan mati total sepanjang 200 meter.',
+            'urgency' => 'medium',
+            'latitude' => -5.141,
+            'longitude' => 119.441,
+            'address_text' => 'Jl. Racing Centre, Panakkukang, Makassar',
+        ])
+        ->assertCreated()
+        ->assertJsonPath('data.is_anonymous', false);
+
+    $this->withToken($token)
+        ->getJson('/api/v1/dashboard/citizen')
+        ->assertOk()
+        ->assertJsonPath('data.summary.total', 1);
 });

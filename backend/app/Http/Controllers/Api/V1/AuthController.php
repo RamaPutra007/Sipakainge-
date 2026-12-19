@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\RoleName;
 use App\Http\Controllers\Controller;
 use App\Models\ApiToken;
 use App\Models\AuditLog;
@@ -15,6 +16,51 @@ use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
+    public function register(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:150'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'phone' => ['nullable', 'string', 'max:20', 'unique:users,phone'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user = User::query()->create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'password' => $validated['password'],
+            'role' => RoleName::Citizen,
+            'is_active' => true,
+        ]);
+
+        $plainToken = Str::random(64);
+
+        ApiToken::query()->create([
+            'user_id' => $user->id,
+            'name' => 'spa',
+            'token_hash' => hash('sha256', $plainToken),
+            'expires_at' => now()->addDays(7),
+            'created_at' => now(),
+        ]);
+
+        AuditLog::query()->create([
+            'actor_user_id' => $user->id,
+            'action' => 'auth.register',
+            'auditable_type' => User::class,
+            'auditable_id' => $user->id,
+            'ip_address' => $request->ip(),
+            'created_at' => now(),
+        ]);
+
+        return response()->json([
+            'data' => [
+                'token' => $plainToken,
+                'user' => $this->formatUser($user),
+            ],
+        ], 201);
+    }
+
     public function login(Request $request): JsonResponse
     {
         $validated = $request->validate([

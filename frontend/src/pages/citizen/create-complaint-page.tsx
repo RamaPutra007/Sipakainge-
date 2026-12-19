@@ -30,11 +30,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useAuth } from '@/contexts/auth-context';
 import PublicLayout from '@/layouts/public-layout';
 import { COMPLAINT_URGENCY_META } from '@/lib/complaint-constants';
 import { cn } from '@/lib/utils';
 import {
     createAnonymousComplaint,
+    createAuthenticatedComplaint,
     fetchCategories,
 } from '@/services/complaint-service';
 import type { ComplaintCategory, ComplaintUrgency } from '@/types';
@@ -130,6 +132,7 @@ const MAKASSAR_PRESETS = [
 ];
 
 export default function CreateComplaintPage() {
+    const { user } = useAuth();
     const [step, setStep] = useState<1 | 2 | 3>(1);
     const [categories, setCategories] =
         useState<ComplaintCategory[]>(FALLBACK_CATEGORIES);
@@ -414,7 +417,7 @@ export default function CreateComplaintPage() {
                 ? `${address.trim()}, ${district.trim()}`
                 : address.trim();
 
-            const res = await createAnonymousComplaint({
+            const payload = {
                 category_id: categoryId,
                 title: title.trim(),
                 description: description.trim(),
@@ -422,7 +425,15 @@ export default function CreateComplaintPage() {
                 latitude: coords.lat,
                 longitude: coords.lng,
                 address_text: fullAddress,
-            });
+            };
+
+            const res =
+                user && user.role === 'citizen' && !isAnonymous
+                    ? await createAuthenticatedComplaint({
+                          ...payload,
+                          is_anonymous: false,
+                      })
+                    : await createAnonymousComplaint(payload);
 
             setSubmittedResult({
                 ticketNumber: res.data.ticket_number,

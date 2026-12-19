@@ -2,8 +2,18 @@ import axios from 'axios';
 
 export const AUTH_TOKEN_KEY = 'laporin_auth_token';
 
+function resolveApiBaseUrl(): string {
+    const raw =
+        import.meta.env.VITE_API_URL ??
+        import.meta.env.VITE_API_BASE_URL ??
+        '/api/v1';
+
+    const trimmed = raw.replace(/\/+$/, '');
+    return trimmed.endsWith('/v1') ? trimmed : `${trimmed}/v1`;
+}
+
 export const api = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL ?? '/api/v1',
+    baseURL: resolveApiBaseUrl(),
     headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
