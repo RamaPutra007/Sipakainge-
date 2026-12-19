@@ -1,0 +1,645 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Beranda — Laporin+ Kota Makassar</title>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#faf8ff",
+            "on-surface-variant": "#3e4947",
+            "inverse-on-surface": "#eef0ff",
+            "on-background": "#131b2e",
+            "secondary": "#855300",
+            "primary-container": "#0f766e",
+            "secondary-container": "#fea619",
+            "background": "#faf8ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#72361b",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#9cf2e8",
+            "surface-variant": "#dae2fd",
+            "primary": "#005c55",
+            "on-surface": "#131b2e",
+            "surface-dim": "#d2d9f4",
+            "on-secondary-fixed": "#2a1700",
+            "on-secondary-fixed-variant": "#653e00",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#00504a",
+            "surface-tint": "#006a63",
+            "on-tertiary-container": "#ffe5db",
+            "secondary-fixed": "#ffddb8",
+            "surface-container-highest": "#dae2fd",
+            "outline": "#6e7977",
+            "tertiary": "#7f4025",
+            "on-secondary-container": "#684000",
+            "primary-fixed-dim": "#80d5cb",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#370e00",
+            "outline-variant": "#bdc9c6",
+            "on-primary-container": "#a3faef",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb598",
+            "surface-container-low": "#f2f3ff",
+            "surface-container-high": "#e2e7ff",
+            "tertiary-fixed": "#ffdbce",
+            "secondary-fixed-dim": "#ffb95f",
+            "on-primary-fixed": "#00201d",
+            "tertiary-container": "#9c573a",
+            "inverse-surface": "#283044",
+            "surface-container": "#eaedff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#80d5cb",
+            "surface-bright": "#faf8ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf8ff;
+      color: #131b2e;
+    }
+    h1, h2, h3, h4, .font-display-lg, .font-headline-lg, .font-headline-md, .font-headline-sm {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .ambient-shadow {
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .ambient-shadow-lg {
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-[1024px] flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full max-w-[1200px] mx-auto px-4 md:px-6 h-16">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-1 py-1" href="#">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<i class="w-5 h-5" data-lucide="shield-check" stroke-width="2"></i>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">Laporin+</span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-6">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary font-semibold pb-1 min-h-[44px] flex items-center transition-all duration-200" href="#">Beranda</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary min-h-[44px] flex items-center transition-all duration-200" href="#lacak">Lacak Laporan</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary min-h-[44px] flex items-center transition-all duration-200" href="#peta">Peta Kejadian</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary min-h-[44px] flex items-center transition-all duration-200" href="#statistik">Statistik Transparansi</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary min-h-[44px] flex items-center transition-all duration-200" href="#panduan">Panduan &amp; FAQ</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-2.5">
+<button aria-label="Notifikasi" class="hidden sm:flex items-center justify-center w-11 h-11 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all duration-200" data-icon="notifications" type="button">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<a class="hidden sm:inline-flex items-center justify-center px-4 min-h-[44px] rounded-lg border border-primary-container text-primary-container text-label-lg font-label-lg hover:bg-surface-container-low active:scale-95 transition-all duration-200" href="#masuk">
+          Masuk
+        </a>
+<a class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 min-h-[44px] rounded-lg bg-secondary-container text-on-secondary-fixed text-label-lg font-label-lg hover:bg-secondary-fixed-dim active:scale-95 transition-all duration-200 shadow-sm" href="#buat-laporan">
+<i class="w-4 h-4" data-lucide="plus-circle" stroke-width="2"></i>
+<span>Buat Laporan</span>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-surface-container-lowest pt-10 pb-14 md:pt-14 md:pb-20">
+<!-- Subtle decorative background -->
+<div class="absolute inset-0 pointer-events-none opacity-40">
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary-fixed blur-3xl"></div>
+<div class="absolute top-1/2 -left-24 w-72 h-72 rounded-full bg-secondary-fixed blur-3xl"></div>
+</div>
+<div class="relative max-w-[1200px] mx-auto px-4 md:px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<!-- Left Column: Copy, Search & CTAs -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-md font-label-md">
+<i class="w-4 h-4" data-lucide="map-pin" stroke-width="2"></i>
+<span>Layanan Pengaduan Resmi Pemerintah Kota Makassar</span>
+</div>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg text-on-surface tracking-tight">
+              Sampaikan Aduan Kota Makassar dengan Cepat &amp; Transparan
+            </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">
+              Laporkan jalan rusak, lampu jalan padam, sampah menumpuk, atau kendala fasilitas umum lainnya. Pantau proses penanganan secara langsung hingga tuntas.
+            </p>
+<!-- Quick Ticket Search Box -->
+<div class="bg-surface-container-lowest p-4 sm:p-5 rounded-xl border border-outline-variant ambient-shadow space-y-3" id="lacak">
+<label class="block text-label-lg font-label-lg text-on-surface" for="ticket-search">
+                Lacak Status Laporan Anda
+              </label>
+<form class="flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault(); handleTicketSearch();">
+<div class="relative flex-1">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
+<i class="w-5 h-5" data-lucide="search" stroke-width="1.75"></i>
+</div>
+<input class="w-full min-h-[44px] pl-11 pr-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="ticket-search" placeholder="Masukkan Nomor Tiket (contoh: #LPR-2026-042)" type="text">
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-6 min-h-[44px] rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary active:scale-95 transition-all duration-200 whitespace-nowrap" type="submit">
+<i class="w-4 h-4" data-lucide="search-check" stroke-width="2"></i>
+<span>Lacak Laporan</span>
+</button>
+</form>
+<p class="hidden text-label-md font-label-md text-primary-container bg-primary-fixed/40 px-3 py-2 rounded-lg" id="ticket-feedback"></p>
+</div>
+<!-- 2 Primary CTAs -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+<a class="inline-flex items-center justify-center gap-2.5 px-6 min-h-[48px] rounded-lg bg-secondary-container text-on-secondary-fixed text-label-lg font-label-lg hover:bg-secondary-fixed-dim active:scale-95 transition-all duration-200 shadow-sm" href="#buat-laporan">
+<i class="w-5 h-5" data-lucide="megaphone" stroke-width="2"></i>
+<span>Buat Laporan Sekarang</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2.5 px-6 min-h-[48px] rounded-lg border-2 border-primary-container bg-surface-container-lowest text-primary-container text-label-lg font-label-lg hover:bg-surface-container-low active:scale-95 transition-all duration-200" href="#laporan-terbaru">
+<i class="w-5 h-5" data-lucide="clipboard-list" stroke-width="2"></i>
+<span>Lihat Laporan Sekitar</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Warm Civic Illustration / Photo -->
+<div class="lg:col-span-5">
+<div class="relative rounded-xl overflow-hidden border border-outline-variant ambient-shadow-lg bg-surface-container-low">
+<img class="w-full h-[320px] sm:h-[380px] object-cover" data-alt="A warm, inviting, sunlit photograph of Makassar city public service officers and friendly local residents collaborating near Losari Beach waterfront promenade in Indonesia. Clean modern civic atmosphere, bright natural daylight, soft teal and warm amber accents matching a modern minimalist light-mode civic platform aesthetic. People smiling, holding a tablet showing a city map, conveying trust, transparency, and community empowerment." src="images/image_1.png">
+<div class="absolute bottom-4 left-4 right-4 bg-surface-container-lowest/95 backdrop-blur-sm p-4 rounded-xl border border-outline-variant ambient-shadow flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<i class="w-5 h-5" data-lucide="check-circle-2" stroke-width="2"></i>
+</div>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface">100% Transparan &amp; Terpantau</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Terhubung langsung ke OPD Kota Makassar</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4 KPI Cards: Ringkasan Angka Transparansi Real-Time -->
+<section class="py-10 md:py-12 bg-surface" id="statistik">
+<div class="max-w-[1200px] mx-auto px-4 md:px-6">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Transparansi Kinerja Real-Time</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Data penanganan laporan warga Kota Makassar yang diperbarui secara otomatis.</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-label-sm font-label-sm text-on-surface-variant self-start sm:self-auto">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+            Diperbarui Hari Ini
+          </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-5 md:p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Total Laporan Masuk</span>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="inbox" stroke-width="1.75"></i>
+</div>
+</div>
+<div>
+<p class="text-display-lg font-display-lg text-on-surface">12.480</p>
+<p class="text-label-md font-label-md text-primary-container mt-1 flex items-center gap-1">
+<i class="w-4 h-4" data-lucide="trending-up" stroke-width="2"></i>
+<span>+142 laporan minggu ini</span>
+</p>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-5 md:p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Dalam Penanganan</span>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/60 flex items-center justify-center text-secondary">
+<i class="w-5 h-5" data-lucide="clock" stroke-width="1.75"></i>
+</div>
+</div>
+<div>
+<p class="text-display-lg font-display-lg text-on-surface">318</p>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">
+                Sedang ditindaklanjuti petugas
+              </p>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-5 md:p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Selesai</span>
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="check-circle" stroke-width="1.75"></i>
+</div>
+</div>
+<div>
+<p class="text-display-lg font-display-lg text-on-surface">11.940</p>
+<p class="text-label-md font-label-md text-primary-container mt-1">
+                95,6% tingkat penyelesaian
+              </p>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-5 md:p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface-variant">Rata-rata Waktu Respons</span>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="zap" stroke-width="1.75"></i>
+</div>
+</div>
+<div>
+<p class="text-display-lg font-display-lg text-on-surface">2,4 Jam</p>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">
+                Verifikasi awal &amp; disposisi
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Banner Kanal Cepat: Bot WhatsApp & Bot Telegram -->
+<section class="py-10 md:py-12 bg-surface-container-low">
+<div class="max-w-[1200px] mx-auto px-4 md:px-6">
+<div class="mb-6">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Lapor Lebih Cepat Tanpa Buka Web</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Kirim foto, lokasi, dan keluhan Anda langsung melalui aplikasi pesan yang Anda gunakan sehari-hari.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Bot WhatsApp Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+<div class="space-y-4 flex-1">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm">
+<i class="w-4 h-4" data-lucide="message-circle" stroke-width="2"></i>
+<span>Kanal Cepat WhatsApp</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Bot WhatsApp Laporin+</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">
+                  Cukup ketik <span class="font-semibold text-on-surface">&#34;Lapor&#34;</span>, kirim foto lokasi kejadian, dan dapatkan nomor tiket otomatis dalam hitungan detik.
+                </p>
+</div>
+<a class="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary active:scale-95 transition-all duration-200" href="#bot-wa">
+<i class="w-4 h-4" data-lucide="message-square" stroke-width="2"></i>
+<span>Buka Bot WhatsApp</span>
+</a>
+</div>
+<!-- QR Code -->
+<div class="shrink-0 flex flex-col items-center gap-2 p-3 rounded-xl bg-surface-container-low border border-outline-variant self-center sm:self-auto">
+<div class="w-24 h-24 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface">
+<i class="w-16 h-16 text-primary" data-lucide="qr-code" stroke-width="1.5"></i>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Pindai QR WhatsApp</span>
+</div>
+</div>
+<!-- Bot Telegram Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+<div class="space-y-4 flex-1">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm">
+<i class="w-4 h-4 text-primary" data-lucide="send" stroke-width="2"></i>
+<span>Kanal Cepat Telegram</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Bot Telegram Laporin+</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">
+                  Laporkan kendala kota dengan cepat via Telegram, lengkap dengan notifikasi status real-time setiap ada pembaruan.
+                </p>
+</div>
+<a class="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-lg border-2 border-primary-container bg-surface-container-lowest text-primary-container text-label-lg font-label-lg hover:bg-surface-container-low active:scale-95 transition-all duration-200" href="#bot-telegram">
+<i class="w-4 h-4" data-lucide="send" stroke-width="2"></i>
+<span>Buka Bot Telegram</span>
+</a>
+</div>
+<!-- QR Code -->
+<div class="shrink-0 flex flex-col items-center gap-2 p-3 rounded-xl bg-surface-container-low border border-outline-variant self-center sm:self-auto">
+<div class="w-24 h-24 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface">
+<i class="w-16 h-16 text-on-surface" data-lucide="qr-code" stroke-width="1.5"></i>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Pindai QR Telegram</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Daftar Kategori Laporan Populer -->
+<section class="py-10 md:py-14 bg-surface">
+<div class="max-w-[1200px] mx-auto px-4 md:px-6">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Kategori Laporan Populer</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Pilih kategori masalah yang paling sering dilaporkan warga Kota Makassar.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+<a class="group bg-surface-container-lowest p-5 rounded-xl border border-outline-variant ambient-shadow hover:border-primary-container transition-all duration-200 flex flex-col items-center text-center gap-3 min-h-[44px]" href="#buat-laporan">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low group-hover:bg-primary-fixed flex items-center justify-center text-primary transition-colors">
+<i class="w-6 h-6" data-lucide="construction" stroke-width="1.75"></i>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface group-hover:text-primary">Jalan Rusak</span>
+</a>
+<a class="group bg-surface-container-lowest p-5 rounded-xl border border-outline-variant ambient-shadow hover:border-primary-container transition-all duration-200 flex flex-col items-center text-center gap-3 min-h-[44px]" href="#buat-laporan">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low group-hover:bg-primary-fixed flex items-center justify-center text-primary transition-colors">
+<i class="w-6 h-6" data-lucide="lightbulb" stroke-width="1.75"></i>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface group-hover:text-primary">Lampu Jalan</span>
+</a>
+<a class="group bg-surface-container-lowest p-5 rounded-xl border border-outline-variant ambient-shadow hover:border-primary-container transition-all duration-200 flex flex-col items-center text-center gap-3 min-h-[44px]" href="#buat-laporan">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low group-hover:bg-primary-fixed flex items-center justify-center text-primary transition-colors">
+<i class="w-6 h-6" data-lucide="trash-2" stroke-width="1.75"></i>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface group-hover:text-primary">Sampah</span>
+</a>
+<a class="group bg-surface-container-lowest p-5 rounded-xl border border-outline-variant ambient-shadow hover:border-primary-container transition-all duration-200 flex flex-col items-center text-center gap-3 min-h-[44px]" href="#buat-laporan">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low group-hover:bg-primary-fixed flex items-center justify-center text-primary transition-colors">
+<i class="w-6 h-6" data-lucide="cloud-rain" stroke-width="1.75"></i>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface group-hover:text-primary">Drainase/Banjir</span>
+</a>
+<a class="group bg-surface-container-lowest p-5 rounded-xl border border-outline-variant ambient-shadow hover:border-primary-container transition-all duration-200 flex flex-col items-center text-center gap-3 min-h-[44px]" href="#buat-laporan">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low group-hover:bg-primary-fixed flex items-center justify-center text-primary transition-colors">
+<i class="w-6 h-6" data-lucide="droplets" stroke-width="1.75"></i>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface group-hover:text-primary">Air Bersih</span>
+</a>
+<a class="group bg-surface-container-lowest p-5 rounded-xl border border-outline-variant ambient-shadow hover:border-primary-container transition-all duration-200 flex flex-col items-center text-center gap-3 min-h-[44px]" href="#buat-laporan">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low group-hover:bg-primary-fixed flex items-center justify-center text-primary transition-colors">
+<i class="w-6 h-6" data-lucide="building-2" stroke-width="1.75"></i>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface group-hover:text-primary">Fasilitas Umum</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Cuplikan 3 Laporan Terbaru di Sekitar -->
+<section class="py-10 md:py-14 bg-surface-container-low" id="laporan-terbaru">
+<div class="max-w-[1200px] mx-auto px-4 md:px-6">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Laporan Terbaru di Sekitar Anda</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Pantau aduan warga Makassar yang sedang aktif ditangani oleh dinas terkait.</p>
+</div>
+<a class="inline-flex items-center gap-1.5 text-label-lg font-label-lg text-primary hover:underline min-h-[44px]" href="#peta">
+<span>Lihat Peta Kejadian</span>
+<i class="w-4 h-4" data-lucide="arrow-right" stroke-width="2"></i>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Report Card 1: Darurat -->
+<article class="bg-surface-container-lowest p-5 md:p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col justify-between gap-4">
+<div class="space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm font-semibold">
+<i class="w-3.5 h-3.5" data-lucide="alert-triangle" stroke-width="2"></i>
+                  Darurat
+                </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm font-semibold">
+                  Dalam Penanganan
+                </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">
+                Pohon Tumbang Menutup Sebagian Badan Jalan A. P. Pettarani
+              </h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                Dahan pohon besar patah akibat angin kencang dan menghalangi jalur lambat di depan gedung perkantoran.
+              </p>
+</div>
+<div class="pt-3 border-t border-outline-variant/60 space-y-2 text-label-md font-label-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<i class="w-4 h-4 text-primary shrink-0" data-lucide="map-pin" stroke-width="1.75"></i>
+<span>Kec. Panakkukang, Kota Makassar</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<i class="w-4 h-4 text-outline shrink-0" data-lucide="calendar-clock" stroke-width="1.75"></i>
+<span>Tenggat: 24 Apr 2026</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">#LPR-2026-089</span>
+</div>
+</div>
+</article>
+<!-- Report Card 2: Tinggi -->
+<article class="bg-surface-container-lowest p-5 md:p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col justify-between gap-4">
+<div class="space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm font-semibold">
+<i class="w-3.5 h-3.5" data-lucide="flame" stroke-width="2"></i>
+                  Tinggi
+                </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm font-semibold">
+                  Terverifikasi
+                </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">
+                Saluran Drainase Tersumbat Menimbulkan Genangan di Jl. Perintis
+              </h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                Air hujan tidak mengalir lancar ke gorong-gorong utama sehingga menggenangi akses masuk permukiman warga.
+              </p>
+</div>
+<div class="pt-3 border-t border-outline-variant/60 space-y-2 text-label-md font-label-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<i class="w-4 h-4 text-primary shrink-0" data-lucide="map-pin" stroke-width="1.75"></i>
+<span>Kec. Tamalanrea, Kota Makassar</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<i class="w-4 h-4 text-outline shrink-0" data-lucide="calendar-clock" stroke-width="1.75"></i>
+<span>Tenggat: 26 Apr 2026</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">#LPR-2026-084</span>
+</div>
+</div>
+</article>
+<!-- Report Card 3: Sedang -->
+<article class="bg-surface-container-lowest p-5 md:p-6 rounded-xl border border-outline-variant ambient-shadow flex flex-col justify-between gap-4">
+<div class="space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm font-semibold">
+<i class="w-3.5 h-3.5" data-lucide="info" stroke-width="2"></i>
+                  Sedang
+                </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm font-semibold">
+                  Selesai
+                </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">
+                Lampu Penerangan Jalan Umum Padam di Sekitar Jl. Penghibur
+              </h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                Tiga tiang lampu jalan padam sejak dua malam terakhir, membuat area trotoar pejalan kaki menjadi gelap.
+              </p>
+</div>
+<div class="pt-3 border-t border-outline-variant/60 space-y-2 text-label-md font-label-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<i class="w-4 h-4 text-primary shrink-0" data-lucide="map-pin" stroke-width="1.75"></i>
+<span>Kec. Ujung Pandang, Kota Makassar</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<i class="w-4 h-4 text-primary shrink-0" data-lucide="calendar-check" stroke-width="1.75"></i>
+<span>Selesai: 22 Apr 2026</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">#LPR-2026-071</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full mt-auto bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="w-full max-w-[1200px] mx-auto px-4 md:px-6 py-8 md:py-12">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-outline-variant/60">
+<!-- Brand & Mission -->
+<div class="md:col-span-5 space-y-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<i class="w-4 h-4" data-lucide="shield-check" stroke-width="2"></i>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">Laporin+</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-sm">
+            Platform pengaduan publik terintegrasi Pemerintah Kota Makassar untuk mewujudkan kota yang lebih nyaman, aman, dan transparan.
+          </p>
+</div>
+<!-- Links Grid -->
+<div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6">
+<div class="space-y-2.5">
+<h4 class="text-headline-sm font-headline-sm text-on-surface">Navigasi</h4>
+<ul class="space-y-2 text-body-md font-body-md">
+<li><a class="text-primary dark:text-inverse-primary font-semibold hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#">Beranda</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#buat-laporan">Buat Laporan</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#lacak">Lacak Laporan</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#peta">Peta Kejadian</a></li>
+</ul>
+</div>
+<div class="space-y-2.5">
+<h4 class="text-headline-sm font-headline-sm text-on-surface">Informasi</h4>
+<ul class="space-y-2 text-body-md font-body-md">
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#statistik">Statistik Transparansi</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#panduan">Panduan &amp; FAQ</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#privasi">Kebijakan Privasi Pelapor Anonim</a></li>
+</ul>
+</div>
+<div class="space-y-2.5 col-span-2 sm:col-span-1">
+<h4 class="text-headline-sm font-headline-sm text-on-surface">Kanal Cepat</h4>
+<ul class="space-y-2 text-body-md font-body-md">
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#bot-wa">Bot WhatsApp</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary rounded" href="#bot-telegram">Bot Telegram</a></li>
+<li><a class="text-error font-semibold hover:underline focus-visible:ring-2 focus-visible:ring-primary rounded" href="tel:112">Layanan Darurat 112</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-label-sm font-label-sm text-on-surface-variant">
+<p>© 2025 Laporin+ Kota Makassar • Powered by Lontara+ x DevFest • Presented by Sipakainge&#39;</p>
+</div>
+</div>
+</footer>
+<!-- Floating Action Widget: Lapor via Bot -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+<!-- Popover Menu -->
+<div class="hidden w-64 bg-surface-container-lowest rounded-xl border border-outline-variant ambient-shadow-lg p-3 space-y-2" id="bot-widget-menu">
+<p class="text-label-md font-label-md text-on-surface-variant px-2 pt-1">Pilih Kanal Bot Resmi:</p>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg hover:bg-surface-container-low text-on-surface text-label-lg font-label-lg transition-colors" href="#bot-wa">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<i class="w-4 h-4" data-lucide="message-circle" stroke-width="2"></i>
+</div>
+<span>Bot WhatsApp</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg hover:bg-surface-container-low text-on-surface text-label-lg font-label-lg transition-colors" href="#bot-telegram">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+<i class="w-4 h-4" data-lucide="send" stroke-width="2"></i>
+</div>
+<span>Bot Telegram</span>
+</a>
+</div>
+<!-- Trigger Button -->
+<button aria-controls="bot-widget-menu" aria-expanded="false" class="inline-flex items-center gap-2.5 px-5 min-h-[48px] rounded-full bg-primary-container text-on-primary text-label-lg font-label-lg ambient-shadow-lg hover:bg-primary active:scale-95 transition-all duration-200" onclick="toggleBotWidget()" type="button">
+<i class="w-5 h-5" data-lucide="bot" stroke-width="2"></i>
+<span>Lapor via Bot</span>
+</button>
+</div>
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    function toggleBotWidget() {
+      const menu = document.getElementById('bot-widget-menu');
+      const btn = document.querySelector('[aria-controls="bot-widget-menu"]');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    function handleTicketSearch() {
+      const input = document.getElementById('ticket-search');
+      const feedback = document.getElementById('ticket-feedback');
+      const val = input.value.trim();
+      feedback.classList.remove('hidden');
+      if (!val) {
+        feedback.textContent = 'Silakan masukkan nomor tiket Anda terlebih dahulu, misalnya #LPR-2026-089.';
+      } else {
+        feedback.textContent = 'Mencari status untuk tiket "' + val + '"... Status terkini: Sedang dalam penanganan tim lapangan.';
+      }
+    }
+  </script>
+</body></html>
